@@ -511,7 +511,7 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
               <button type="button" class="btn-primary" id="btnRollBoard" onclick="rollDice()">🎲 주사위 2개 굴리기!</button>
               <button type="button" class="btn-soft" onclick="undoLast()" id="btnUndoBoard">↩️ 되돌리기</button>
             </div>
-            <div class="arena-hint" id="arenaHint">같은 PC에서는 새 탭으로 #host · #team=0~3 을 열면 실시간으로 함께 움직여요! (다른 기기는 🌐 설정)</div>
+            <div class="arena-hint" id="arenaHint">🌐 설정에서 QR을 띄우면 팀장 스마트폰도 바로 실시간 참여! (같은 PC는 새 탭으로 #host · #team=0~3)</div>
           </div>
         </div>
       </div>
@@ -738,6 +738,9 @@ const CFG_KEY = 'promised-land-cfg-v2';
 const SOUND_KEY = 'promised-land-sound-v2';
 const CHAN_NAME = 'promised-land-chan-v2';
 const RTDB_NS = 'promised-land-game-v1';
+// 이 게임 전용 Firebase Realtime Database (Spark 무료 · asia-southeast1).
+// 웹(http/https)에서 별도 설정 없이 기본으로 붙는 실시간 서버이며, 이 게임의 RTDB_NS 경로만 읽고 쓴다.
+const DEFAULT_RTDB_URL = 'https://promised-land-game-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 /* ---------- 2. 작은 도우미 ---------- */
 function $(id){ return document.getElementById(id); }
@@ -784,7 +787,7 @@ function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 function isMobileView(){ return currentView === 'team'; }
 
 /* ---------- 3. 상태 ---------- */
-let CFG = { db:'', room:'' };
+let CFG = { db:'', room:'', localOff:false };
 let S = null;
 let soundOn = true;
 let audioCtx = null;
@@ -878,12 +881,19 @@ function pushHistory(){
 function loadCfg(){
   try{
     const raw = localStorage.getItem(CFG_KEY);
-    if(raw){ const p = JSON.parse(raw); const db = normalizeDbUrl(p.db || ''); return { db: db || '', room: /^\d{4,6}$/.test(p.room || '') ? p.room : '' }; }
+    if(raw){ const p = JSON.parse(raw); const db = normalizeDbUrl(p.db || ''); return { db: db || '', room: /^\d{4,6}$/.test(p.room || '') ? p.room : '', localOff: p.localOff === true }; }
   }catch(e){}
-  return { db:'', room:'' };
+  return { db:'', room:'', localOff:false };
 }
 function saveCfg(){
   try{ localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); }catch(e){}
+}
+// 웹(http/https)으로 열었는지 — 이때는 설정 없이도 기본 실시간 서버(DEFAULT_RTDB_URL)에 붙는다.
+function isWebMode(){ return location.protocol === 'http:' || location.protocol === 'https:'; }
+function isDefaultDb(){ return CFG.db === DEFAULT_RTDB_URL; }
+// 기본 서버일 때는 링크·QR에서 db= 파라미터를 생략해 짧고 잘 읽히게 한다.
+function dbQuerySuffix(){
+  return (CFG.db && CFG.room && CFG.db !== DEFAULT_RTDB_URL) ? ('&db=' + encodeURIComponent(CFG.db)) : '';
 }
 function stateKey(){
   return (CFG.db && CFG.room) ? (STORE_KEY + ':room:' + CFG.room) : STORE_KEY;
@@ -1000,7 +1010,7 @@ function roomUrl(){
 }
 function connLabel(){
   if(conn.kind === 'local') return '🟢 로컬(같은 기기 탭끼리)';
-  if(conn.kind === 'connected') return '🌐 Firebase 방 ' + CFG.room + ' 연결됨';
+  if(conn.kind === 'connected') return '🟢 온라인(실시간) · 방 ' + CFG.room + ' 연결됨';
   if(conn.kind === 'connecting') return '🟡 연결 중…';
   if(conn.kind === 'waiting') return '🟡 방 ' + CFG.room + ' 기다리는 중';
   if(conn.kind === 'error') return '⚠️ ' + (conn.msg || '연결 오류');
@@ -1015,9 +1025,9 @@ function updateConnPill(){
   if(!el) return;
   let txt = '🟢 로컬';
   el.className = 'conn-pill';
-  if(conn.kind === 'connected'){ txt = '🌐 연결됨'; el.classList.add('remote'); }
+  if(conn.kind === 'connected'){ txt = '🟢 온라인(실시간)'; el.classList.add('remote'); }
   else if(conn.kind === 'connecting' || conn.kind === 'waiting'){ txt = '🟡 연결 중'; el.classList.add('warn'); }
-  else if(conn.kind === 'error'){ txt = '⚠️ 오류'; el.classList.add('err'); }
+  else if(conn.kind === 'error'){ txt = '⚠️ 연결 오류'; el.classList.add('err'); }
   el.textContent = txt;
   el.title = connLabel() + ' · 누르면 멀티 기기 설정';
   const se = $('setConnState');
@@ -1235,7 +1245,7 @@ function hashForView(v){
   let h = (v === 'team') ? ('team=' + (myTeamId == null ? 0 : myTeamId)) : v;
   const room = displayRoom();
   if(room) h += '&room=' + encodeURIComponent(room);
-  if(CFG.db && CFG.room) h += '&db=' + encodeURIComponent(CFG.db);
+  h += dbQuerySuffix();
   return h;
 }
 function writeHash(){
@@ -1264,7 +1274,7 @@ function buildLink(target){
   let h = target;
   const room = displayRoom();
   if(room) h += '&room=' + encodeURIComponent(room);
-  if(CFG.db && CFG.room) h += '&db=' + encodeURIComponent(CFG.db);
+  h += dbQuerySuffix();
   return base + '#' + h;
 }
 
@@ -1798,7 +1808,7 @@ function openHelp(){
   openLocal(
     '<div class="modal-head"><span class="modal-tag">진행 안내</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
     '<h2>⛺ 약속의 땅으로 진행 방법</h2>' +
-    '<p><b>1. 세 가지 화면</b><br>상단 탭에서 <b>📺 말판(LED) · 🎤 사회자 · 📱 팀장</b>을 오가거나, 사회자 화면의 <b>다른 화면으로 열기</b>로 새 창/새 탭을 띄우면 <b>같은 기기에서는 저절로 실시간 동기화</b>돼요. 다른 기기(스마트폰)는 🌐 멀티 기기 설정에서 Firebase RTDB 주소와 방 코드를 넣고 <b>QR/링크</b>로 들어오면 돼요.</p>' +
+    '<p><b>1. 세 가지 화면</b><br>상단 탭에서 <b>📺 말판(LED) · 🎤 사회자 · 📱 팀장</b>을 오가거나, 사회자 화면의 <b>다른 화면으로 열기</b>로 새 창/새 탭을 띄우면 <b>같은 기기에서는 저절로 실시간 동기화</b>돼요. 웹 주소로 열면 이 게임 전용 실시간 서버에 <b>자동 연결</b>되고, 🌐 멀티 기기 설정의 <b>QR/링크</b>를 팀장 스마트폰으로 찍으면 바로 들어와요.</p>' +
     '<p><b>2. 말판 20칸</b><br>0번 고센 땅(출발)에서 시작해 <b>아래 줄 → 오른쪽 → 위쪽 → 왼쪽</b> 순서로 한 바퀴 돌아요. 주사위 두 개의 합만큼 한 칸씩 이동하고, <b>출발점을 지나거나 도착하면 +100달란트</b>. 같은 숫자(더블)가 나오면 한 번 더 굴려요.</p>' +
     '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 퀴즈(32문항)</b>·<b>OX 퀴즈(12문항)</b>: 정답을 맞히면 그 칸에 적힌 달란트를 받아요. OX 칸에는 OX 문제만 나와요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>7초 순서 기억하기</b>: 4개 아이콘 순서를 7초 동안 외우고 순서대로 누르면 +200.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
     '<p><b>4. 사회자 안전장치</b><br>사회자 화면에서 <b>정답 보기(힌트)</b>, <b>정답 통과·오답 처리·다른 문제로 재출제·건너뛰기</b>, 팀별 <b>−50/+50/+100</b> 점수 보정, <b>팀 이름</b>·<b>총 라운드(2~12)</b> 변경, <b>소리 켜기/끄기</b>, <b>처음부터 다시</b>가 가능해요.</p>' +
@@ -1809,14 +1819,25 @@ function openHelp(){
 
 /* ---------- 13. 멀티 기기 설정 (Firebase RTDB) ---------- */
 function openSettings(){
-  const cur = CFG.db || '';
+  const cur = CFG.db || (isWebMode() ? DEFAULT_RTDB_URL : '');
   const roomVal = (CFG.db && CFG.room) ? CFG.room : (S.roomCode || displayRoom());
+  let onlineNote;
+  if(CFG.db && CFG.room){
+    onlineNote = (isDefaultDb()
+      ? '지금은 <b>약속의 땅 전용 실시간 서버</b>에 자동으로 연결돼 있어요.'
+      : '지금은 <b>' + esc(CFG.db) + '</b> 서버 · 방 ' + esc(CFG.room) + '에 연결돼 있어요.') +
+      ' 방 코드만 정하면 아래 <b>QR/링크</b>를 찍은 팀장 스마트폰이 바로 들어와요.';
+  } else if(isWebMode()){
+    onlineNote = '지금은 <b>로컬 모드</b>예요(같은 기기 탭끼리만 동기화). 위의 <b>🔗 연결하고 동기화</b>를 누르면 약속의 땅 전용 실시간 서버에 연결돼요.';
+  } else {
+    onlineNote = '지금은 파일(<code>file://</code>)로 열려 있어 <b>같은 기기(탭)끼리만</b> 자동으로 동기화돼요. 웹 주소로 열면 전용 실시간 서버에 자동으로 연결돼요.';
+  }
   openLocal(
     '<div class="modal-head"><span class="modal-tag">🌐 멀티 기기 설정</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
     '<h2>🌐 멀티 기기 설정 (Firebase RTDB)</h2>' +
-    '<p class="muted">같은 기기(탭)끼리는 <b>설정 없이도 자동</b>으로 실시간 동기화돼요. 교회 LED PC · 사회자 태블릿 · 팀장 스마트폰처럼 <b>서로 다른 기기</b>를 연결할 때만 이 설정을 채우세요.</p>' +
+    '<p class="muted">' + onlineNote + '</p>' +
     '<div class="conn-state" id="setConnState">' + esc(connLabel()) + '</div>' +
-    '<label class="fld"><span>Firebase RTDB URL <small>(이 게임 전용 새 프로젝트)</small></span>' +
+    '<label class="fld"><span>Firebase RTDB URL <small>(기본값 = 약속의 땅 전용 서버 · 그대로 두면 링크·QR이 짧아져요)</small></span>' +
       '<input id="setDb" type="url" inputmode="url" autocomplete="off" placeholder="https://내프로젝트-default-rtdb.firebaseio.com" value="' + esc(cur) + '"></label>' +
     '<label class="fld"><span>방 코드 (숫자 4~6자리)</span>' +
       '<div class="row"><input id="setRoom" type="text" inputmode="numeric" maxlength="6" placeholder="4자리 숫자" value="' + esc(roomVal) + '">' +
@@ -1828,11 +1849,12 @@ function openSettings(){
     '</div>' +
     '<div class="settings-msg" id="setMsg"></div>' +
     '<div class="link-box"><b>📱 기기별 접속 링크 · QR</b>' +
+      (CFG.db ? '' : '<div class="muted small" style="margin:2px 0 6px">지금은 로컬 모드예요. 다른 기기도 이 링크로 들어오게 하려면 위의 <b>🔗 연결하고 동기화</b>를 먼저 눌러 주세요.</div>') +
       '<div class="link-grid" id="linkGrid"></div>' +
       '<div class="qr-wrap" id="qrWrap"></div>' +
     '</div>' +
-    '<div class="warn-box">⚠️ <b>주의:</b> 여기에는 <b>이 게임 전용 새 Firebase 프로젝트</b>의 RTDB 주소만 넣어 주세요. 교회 관리 앱 등 다른 앱이 쓰는 Firebase 주소·DB는 절대 건드리지 않아요(이 게임은 <code>' + RTDB_NS + '</code> 경로에만 읽고 씁니다).<br>테스트 동안만 RTDB 규칙을 <code>.read: true / .write: true</code>로 열고, 행사가 끝나면 다시 잠가 주세요.</div>' +
-    '<p class="muted small">규칙 예시(새 프로젝트 → Realtime Database → 규칙): <code>{"rules": {".read": true, ".write": true}}</code></p>'
+    '<div class="warn-box">⚠️ <b>주의:</b> 여기에는 <b>이 게임 전용 Firebase 프로젝트</b>의 RTDB 주소만 넣어 주세요. 교회 관리 앱·AI팀룸 등 다른 앱이 쓰는 Firebase 주소·DB는 절대 건드리지 않아요(이 게임은 <code>' + RTDB_NS + '</code> 경로에만 읽고 씁니다).</div>' +
+    '<p class="muted small">기본 규칙(이 게임 전용 프로젝트에 게시돼 있음): <code>{"rules":{"promised-land-game-v1":{"rooms":{"$room":{".read":true,".write":true}}}}}</code></p>'
   );
   renderLinkList();
   updateConnPill();
@@ -1847,10 +1869,10 @@ function renderLinkList(){
   const rows = [
     { target:'board', label:'📺 말판' },
     { target:'host', label:'🎤 사회자' },
-    { target:'team=0', label:'🦁 유다 팀장' },
-    { target:'team=1', label:'🌊 르우벤 팀장' },
-    { target:'team=2', label:'🌿 에브라임 팀장' },
-    { target:'team=3', label:'🦅 단 팀장' },
+    { target:'team=0', label:teamMeta(0).icon + ' ' + esc(teamName(0)) + ' 진영 팀장' },
+    { target:'team=1', label:teamMeta(1).icon + ' ' + esc(teamName(1)) + ' 진영 팀장' },
+    { target:'team=2', label:teamMeta(2).icon + ' ' + esc(teamName(2)) + ' 진영 팀장' },
+    { target:'team=3', label:teamMeta(3).icon + ' ' + esc(teamName(3)) + ' 진영 팀장' },
   ];
   const isFile = location.protocol === 'file:';
   let html = isFile
@@ -1888,7 +1910,14 @@ function showQR(target){
   const wrap = $('qrWrap');
   if(!wrap) return;
   const url = buildLink(target);
-  const label = (target === 'board') ? '말판' : (target === 'host') ? '사회자' : (target.slice(0, 4) + ' ' + target.slice(5) + '번 팀장');
+  let label;
+  if(target === 'board') label = '📺 말판';
+  else if(target === 'host') label = '🎤 사회자';
+  else {
+    const tid = parseInt(target.split('=')[1], 10);
+    const t = (tid >= 0 && tid <= 3) ? tid : 0;
+    label = teamName(t) + ' 진영 팀장';
+  }
   const svg = qrSvg(url);
   if(!svg){
     wrap.innerHTML = '<div class="warn-box">링크가 너무 길어(272바이트 초과) QR을 만들 수 없어요. <b>복사</b> 버튼으로 링크를 보내 주세요.</div>';
@@ -1902,11 +1931,16 @@ function connectFromSettings(){
   const dbEl = $('setDb'), roomEl = $('setRoom');
   const rawDb = dbEl ? dbEl.value.trim() : '';
   const room = roomEl ? roomEl.value.replace(/[^0-9]/g, '').slice(0, 6) : '';
-  if(!rawDb){ setMsg('Firebase RTDB URL을 입력해 주세요.', 'no'); return; }
-  const db = normalizeDbUrl(rawDb);
-  if(!db){ setMsg('주소 형식이 올바르지 않아요. https://…firebaseio.com 형식으로 넣어 주세요.', 'no'); return; }
+  let db;
+  if(!rawDb){
+    if(isWebMode()) db = DEFAULT_RTDB_URL;
+    else { setMsg('Firebase RTDB URL을 입력해 주세요.', 'no'); return; }
+  } else {
+    db = normalizeDbUrl(rawDb);
+    if(!db){ setMsg('주소 형식이 올바르지 않아요. https://…firebaseio.com 형식으로 넣어 주세요.', 'no'); return; }
+  }
   if(!/^\d{4,6}$/.test(room)){ setMsg('방 코드는 숫자 4~6자리로 정해 주세요.', 'no'); return; }
-  CFG.db = db; CFG.room = room;
+  CFG.db = db; CFG.room = room; CFG.localOff = false;
   saveCfg();
   S.roomCode = room;
   setMsg('연결 중…', '');
@@ -1922,14 +1956,18 @@ function connectFromSettings(){
 async function testFromSettings(){
   const msgEl = $('setMsg');
   function setMsg(t, cls){ if(msgEl){ msgEl.textContent = t; msgEl.className = 'settings-msg ' + (cls || ''); } }
-  const dbEl = $('setDb');
-  const db = normalizeDbUrl(dbEl ? dbEl.value.trim() : '');
+  const dbEl = $('setDb'), roomEl = $('setRoom');
+  const rawDb = dbEl ? dbEl.value.trim() : '';
+  const db = rawDb ? normalizeDbUrl(rawDb) : (isWebMode() ? DEFAULT_RTDB_URL : null);
   if(!db){ setMsg('주소 형식이 올바르지 않아요.', 'no'); return; }
+  const room = roomEl ? roomEl.value.replace(/[^0-9]/g, '').slice(0, 6) : '';
+  if(!/^\d{4,6}$/.test(room)){ setMsg('방 코드는 숫자 4~6자리로 정해 주세요.', 'no'); return; }
   setMsg('📡 테스트 중…', '');
   try{
-    const res = await fetch(db + '/.json?shallow=true', { cache:'no-store' });
-    if(res.ok) setMsg('✅ 응답 OK (' + res.status + '). 이제 [연결하고 동기화]를 누르세요.', 'ok');
-    else if(res.status === 401 || res.status === 403) setMsg('⚠️ 권한 오류(' + res.status + '). 테스트 동안 규칙을 {"rules":{".read":true,".write":true}}로 열어 주세요.', 'no');
+    // 루트(/.json)는 잠겨 있으므로 이 게임이 실제로 쓰는 방 경로로 확인한다.
+    const res = await fetch(db + '/' + RTDB_NS + '/rooms/' + room + '.json', { cache:'no-store' });
+    if(res.ok || res.status === 404) setMsg('✅ 응답 OK (' + res.status + ') — 방 ' + room + ' 경로에 읽고 쓸 수 있어요. 이제 [연결하고 동기화]를 누르세요.', 'ok');
+    else if(res.status === 401 || res.status === 403) setMsg('⚠️ 권한 오류(' + res.status + '). 테스트 동안 규칙을 {"rules":{"' + RTDB_NS + '":{"rooms":{"$room":{".read":true,".write":true}}}}}로 열어 주세요.', 'no');
     else setMsg('⚠️ HTTP ' + res.status + ' — 주소를 확인해 주세요.', 'no');
   }catch(e){
     setMsg('❌ 연결 실패: ' + ((e && e.message) || '네트워크 오류') + ' (주소·인터넷 확인)', 'no');
@@ -1937,7 +1975,7 @@ async function testFromSettings(){
 }
 function disconnectFromSettings(){
   stopRemoteSub();
-  CFG.db = ''; CFG.room = '';
+  CFG.db = ''; CFG.room = ''; CFG.localOff = true;
   saveCfg();
   setConn('local');
   S.roomCode = S.roomCode || '7421';
@@ -2844,13 +2882,20 @@ function onHashChange(){
 (function boot(){
   try{ soundOn = localStorage.getItem(SOUND_KEY) !== '0'; }catch(e){ soundOn = true; }
   CFG = loadCfg();
-  S = normalizeState(loadStateRaw());
   const H = parseHash();
+  const web = isWebMode();
   if(H.db){
     const u = normalizeDbUrl(H.db);
-    if(u) CFG.db = u;
+    if(u){ CFG.db = u; CFG.localOff = false; }
+  } else if(web){
+    // 기본: 웹(http/https)에서는 설정 없이 약속의 땅 전용 실시간 서버에 자동 연결.
+    // 단, [연결 해제(로컬)]를 눌러 저장해 둔 상태(localOff)면 로컬 유지.
+    // 방 코드가 담긴 링크(#team=0&room=1234)로 들어오면 로컬 설정과 무관하게 기본 서버로 입장.
+    if(H.room && !CFG.db){ CFG.db = DEFAULT_RTDB_URL; CFG.localOff = false; }
+    else if(!CFG.db && !CFG.localOff){ CFG.db = DEFAULT_RTDB_URL; }
   }
   if(H.room && CFG.db) CFG.room = H.room;
+  S = normalizeState(loadStateRaw());
   if(CFG.db && !CFG.room){
     CFG.room = /^\d{4,6}$/.test(String(S.roomCode || '')) ? String(S.roomCode) : String(1000 + randInt(9000));
   }
