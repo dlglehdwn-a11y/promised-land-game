@@ -150,17 +150,33 @@ input{font-family:inherit;font-size:16px}
 .tile-pts.minus{background:#fee2e2;color:#b91c1c}
 .tile-pts.card{background:#fde68a;color:#92400e}
 .tile-pts.move{background:#dbeafe;color:#1d4ed8}
-.pawns-dock{position:absolute;left:3px;right:3px;bottom:2px;display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;pointer-events:none}
+.pawns-dock{position:absolute;left:2px;right:2px;bottom:1px;display:flex;justify-content:center;align-items:flex-end;gap:2px;flex-wrap:nowrap;pointer-events:none;z-index:3}
+/* v3.1: 작은 원형 배지 → 큼직한 색깔 깃발(Flag) 말 (1280×720 기준 약 32×35px) */
 .pawn{
-  width:clamp(14px,1.3vw,22px);height:clamp(14px,1.3vw,22px);border-radius:50%;
-  border:2px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.35);
-  display:flex;align-items:center;justify-content:center;
-  font-size:clamp(8px,.72vw,12px);color:#fff;font-weight:900;flex:0 0 auto;
-  animation:pawnIdle 2.2s ease-in-out infinite;
+  position:relative;display:block;flex:0 0 auto;
+  width:clamp(16px,2.5vw,38px);height:clamp(18px,2.75vw,42px);
+  color:#dc2626;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));
+  transform-origin:50% 92%;
+  animation:pawnIdle 2.4s ease-in-out infinite;
 }
-.pawn.hop{animation:pawnHop .34s ease}
-@keyframes pawnIdle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
-@keyframes pawnHop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.25)}100%{transform:translateY(0) scale(1)}}
+.pawn svg{display:block;width:100%;height:100%;overflow:visible}
+.pawn .flag-cloth{transform-origin:12px 18px;transform-box:view-box}
+.pawn.active{filter:drop-shadow(0 0 5px rgba(251,191,36,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.35));z-index:4}
+.pawn.active .flag-cloth{animation:flagWave 1.05s ease-in-out infinite}
+.pawn.active::after{content:"";position:absolute;left:50%;bottom:-2px;width:82%;height:28%;transform:translateX(-50%);border-radius:50%;border:2.5px solid #fbbf24;box-shadow:0 0 10px 2px rgba(251,191,36,.85);animation:activeRing 1.05s ease-out infinite;pointer-events:none}
+@keyframes activeRing{0%{transform:translateX(-50%) scale(.72);opacity:1}100%{transform:translateX(-50%) scale(1.5);opacity:0}}
+@keyframes flagWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-4deg)}}
+@keyframes pawnIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.pawn.hop{animation:pawnHop .4s cubic-bezier(.3,.65,.4,1) both;z-index:6}
+@keyframes pawnHop{0%{transform:translateY(5px) scale(.9)}45%{transform:translateY(-22px) scale(1.1)}100%{transform:translateY(0) scale(1)}}
+.pawn.land{animation:pawnLand .65s cubic-bezier(.34,1.15,.4,1) both;z-index:6}
+@keyframes pawnLand{0%{transform:scale(1)}22%{transform:scale(1.75)}46%{transform:scale(.92)}72%{transform:scale(1.18)}88%{transform:scale(.97)}100%{transform:scale(1)}}
+/* v3.1: 도착 칸 금빛 링이 퍼지는 ripple/glow */
+.tile.landing{z-index:8}
+.tile.landing::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:5px solid #fbbf24;box-shadow:0 0 22px 6px rgba(251,191,36,.9),inset 0 0 20px rgba(251,191,36,.6);animation:landRing .65s ease-out forwards}
+@keyframes landRing{0%{transform:scale(.45);opacity:1;border-width:7px}55%{opacity:.95}100%{transform:scale(1.15);opacity:0;border-width:2px}}
+.pop-fx.tile-pop{font-size:clamp(22px,2vw,34px);color:#b45309;text-shadow:0 2px 0 #fff,0 0 14px rgba(251,191,36,.95),0 4px 10px rgba(146,64,14,.45)}
+.pop-fx.tile-pop.gold{color:#d97706}
 /* Center Arena */
 .center-arena{
   grid-column:2 / 6;grid-row:2 / 6;position:relative;border-radius:16px;overflow:hidden;
@@ -554,13 +570,13 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
   .conn-pill{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
   .view{padding:8px}
   .board-grid{gap:3px;grid-template-rows:repeat(6,minmax(58px,auto))}
-  .tile{padding:4px 1px 16px;border-radius:9px}
+  .tile{padding:4px 1px 20px;border-radius:9px}
   .tile-tag{display:none}
   .tile-num{top:2px;left:3px;font-size:8px}
   .tile-ico{font-size:17px;margin-top:4px}
   .tile-name{font-size:9px}
   .tile-pts{font-size:8px;padding:0 4px}
-  .pawn{width:14px;height:14px;font-size:8px;border-width:1.5px}
+  .pawn{width:15px;height:17px}
   .center-arena{padding:8px 6px}
   .arena-title{font-size:11px;padding:3px 9px}
   .turn-banner{font-size:13px;padding:4px 10px}
@@ -595,12 +611,12 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
 .team-score b{font-size:23px}
 .team-score span{font-size:11px;color:#475569;font-weight:800}
 .log-item{font-size:13px;line-height:1.4;color:#1e293b;padding:6px 8px}
-.tile{padding:2px 3px 19px}
+.tile{padding:2px 3px 38px}
 .tile-tag{font-size:clamp(9.5px,.78vw,14px);padding:1px 6px;background:rgba(255,255,255,.95);color:#1e293b}
 .tile-num{font-size:clamp(10px,.8vw,14px)}
-.tile-ico{font-size:clamp(20px,1.95vw,36px);margin-top:2px}
+.tile-ico{font-size:clamp(17px,1.5vw,30px);margin-top:0}
 .tile-name{font-size:clamp(12.5px,1.32vw,23px);font-weight:900;line-height:1.12;margin-top:2px}
-.tile-pts{font-size:clamp(11.5px,1.02vw,18px);font-weight:900;margin-top:2px;padding:0 8px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.tile-pts{font-size:clamp(11.5px,1.02vw,18px);font-weight:900;margin-top:1px;padding:0 8px;line-height:1.15;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18)}
 .tile-pts.plus{background:#15803d;color:#fff}
 .tile-pts.minus{background:#dc2626;color:#fff}
 .tile-pts.card{background:#b45309;color:#fff}
@@ -946,9 +962,9 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
       <div class="host-round host-timer-row" id="hostTimerBar">
         <span>⏱️ 퀴즈 제한시간</span>
         <button type="button" id="hostTimerToggle" onclick="toggleQuizTimer()">켜짐</button>
-        <button type="button" class="timer-chip" onclick="cycleQuizTime('mc')">객관식 <b id="tValMc">10</b>초</button>
-        <button type="button" class="timer-chip" onclick="cycleQuizTime('ox')">OX <b id="tValOx">5</b>초</button>
-        <button type="button" class="timer-chip" onclick="cycleQuizTime('cho')">초성 <b id="tValCho">10</b>초</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('mc')">객관식 <b id="tValMc">15</b>초</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('ox')">OX <b id="tValOx">7</b>초</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('cho')">초성 <b id="tValCho">15</b>초</button>
         <button type="button" id="hostStealToggle" onclick="toggleSteal()">🙋 스틸 찬스 켜짐</button>
         <button type="button" id="hostIntroToggle" onclick="toggleIntro()">🎬 인트로 켜짐</button>
       </div>
@@ -1000,13 +1016,14 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
 <script>
 
 /* =====================================================================
-   약속의 땅으로 — 유초등부 성경 부루마블 (v3 업그레이드)
+   약속의 땅으로 — 유초등부 성경 부루마블 (v3.1 현장 피드백 반영)
    - 100% 자급자족 단일 HTML: 외부 CDN·스크립트·폰트 없음 (전부 인라인)
    - 같은 기기: BroadcastChannel + localStorage 실시간 동기화
    - 다른 기기(선택): Firebase RTDB REST(fetch PUT/GET) + EventSource(SSE) + 폴링
    - 모든 화면(말판/사회자/팀장)이 같은 미션(S.modal)을 보고 직접 조작 가능
-   - v3: 퀴즈 제한시간(객관식 10초 · OX 5초 · 초성 10초) + 긴박 효과음,
-         5초 순서 기억하기, 미니게임 4종(성경 초성 퀴즈 · 만나 받기 · 여리고 함성 · 폭탄 돌리기)
+   - v3: 퀴즈 제한시간 · 긴박 효과음, 5초 순서 기억하기, 미니게임 4종(성경 초성 퀴즈 · 만나 받기 · 여리고 함성 · 폭탄 돌리기)
+   - v3.1: 기본 제한시간 객관식 15초 · OX 7초 · 초성 15초, 뽀로롱(하프)·물방울 효과음,
+           깃발(Flag) 말, 한 칸씩 420ms 물방울 hop 이동, 도착 시 커졌다 줄어드는 안착 연출
    ===================================================================== */
 
 /* ---------- 1. 데이터 ---------- */
@@ -1022,19 +1039,19 @@ const TEAMS_META = [
 const TILES = [
   { name:'고센 땅 출발', ico:'🏕️', type:'corner', act:'start', tag:'출발', amount:100,  desc:'출발점을 지나거나 도착할 때마다 하나님께서 돌봐 주셔서 +100달란트!' },
   { name:'모세의 지팡이', ico:'🪄', type:'bonus',  tag:'축복', amount:100,  desc:'하나님의 능력! +100달란트를 받아요.' },
-  { name:'성경 초성 퀴즈', ico:'🔠', type:'quiz',   qkind:'cho', tag:'미니게임', amount:150, desc:'초성 카드를 보고 정답을 골라요! 10초 안에 맞히면 +150달란트!' },
+  { name:'성경 초성 퀴즈', ico:'🔠', type:'quiz',   qkind:'cho', tag:'미니게임', amount:150, desc:'초성 카드를 보고 정답을 골라요! 15초 안에 맞히면 +150달란트!' },
   { name:'유월절 어린양', ico:'🐑', type:'chance', tag:'찬스', desc:'축복 또는 시련 찬스 카드를 뽑아요!' },
   { name:'구름기둥 길',   ico:'☁️', type:'bonus',  move:1, tag:'점프', desc:'하나님의 인도! 한 칸 더 앞으로 이동하고, 도착한 칸의 미션도 이어가요.' },
   { name:'홍해 기적',     ico:'🌊', type:'corner', tag:'명소', amount:150,  desc:'바다가 갈라지는 기적! +150달란트를 얻어요.' },
   { name:'마라의 쓴물',   ico:'💧', type:'trial',  tag:'시련', amount:-50,  desc:'불평하지 않고 기도해요! (잠깐 쉬기 -50)' },
   { name:'엘림 오아시스', ico:'🌴', type:'bonus',  tag:'휴식', amount:120,  desc:'시원한 샘과 종려나무! +120달란트!' },
   { name:'만나 받기',     ico:'🍞', type:'manna', tag:'미니게임', amount:180, target:10, duration:12000, desc:'12초 동안 하늘에서 떨어지는 만나를 톡톡 눌러 10개를 모으면 +180달란트!' },
-  { name:'성경 OX 퀴즈',  ico:'⭕', type:'quiz',   qkind:'ox', tag:'퀴즈', amount:120, desc:'O·X 퀴즈에 도전해요! 정답을 맞히면 +120달란트!' },
+  { name:'성경 OX 퀴즈',  ico:'⭕', type:'quiz',   qkind:'ox', tag:'퀴즈', amount:120, desc:'O·X 퀴즈에 도전해요! 7초 안에 정답을 맞히면 +120달란트!' },
   { name:'시내산 십계명', ico:'📜', type:'corner', tag:'명소', amount:200,  desc:'하나님의 말씀을 받았어요! +200달란트!' },
   { name:'5초 기억하기',  ico:'🧠', type:'memory', tag:'미니게임', amount:200, desc:'5초 동안 순서를 기억하고 맞히면 +200달란트!' },
   { name:'반석의 샘물',   ico:'⛲', type:'bonus',  tag:'축복', amount:100,  desc:'목마른 백성에게 주신 물! +100달란트!' },
   { name:'황금열쇠 찬스', ico:'🗝️', type:'chance', tag:'찬스', desc:'놀라운 반전이 숨어 있는 찬스 카드!' },
-  { name:'성경 퀴즈',     ico:'📖', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 10초 안에 정답을 맞히면 +150달란트!' },
+  { name:'성경 퀴즈',     ico:'📖', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 15초 안에 정답을 맞히면 +150달란트!' },
   { name:'요단강 건너기', ico:'✨', type:'corner', tag:'명소', amount:150,  desc:'믿음으로 요단강을 건넜어요! +150달란트!' },
   { name:'열두 돌 기념비', ico:'🪨', type:'bonus',  tag:'축복', amount:120,  desc:'기적을 잊지 않아요! +120달란트!' },
   { name:'불기둥 밤길',   ico:'🔥', type:'chance', tag:'찬스', desc:'어두운 밤을 지켜 주는 불기둥 찬스!' },
@@ -1162,8 +1179,11 @@ const START_TILE = 0;
 const MAX_CHAIN = 2;
 const MAX_HISTORY = 30;
 const MEM_TIME_MS = 5000;                 // 5초 순서 기억하기
-const QUIZ_TIMER_DEFAULT = { on:true, mc:10, ox:5, cho:10 };  // 객관식 10초 · OX 5초 · 초성 10초
-const QUIZ_TIME_STEPS = { mc:[5, 10, 15, 20], ox:[3, 5, 8, 10], cho:[5, 10, 15] };
+const QUIZ_TIMER_DEFAULT = { on:true, mc:15, ox:7, cho:15 };  // v3.1 기본: 객관식 15초 · OX 7초 · 초성 15초
+const QUIZ_TIME_STEPS = { mc:[5, 10, 15, 20], ox:[3, 5, 7, 10], cho:[5, 10, 15] };
+const MOVE_PRE_MS = 400;                  // 주사위 결과 표시 후 출발 전 텀 (약 0.4초)
+const MOVE_STEP_MS = 420;                 // 한 칸씩 이동 간격 (물방울 소리 + 깡충 hop)
+const MOVE_LAND_MS = 650;                 // 도착 안착(커졌다 줄어들며) 연출 뒤 모달까지의 텀
 const MANNA_COUNT = 18;                   // 12초 동안 떨어지는 만나 개수 (목표 10개)
 const MANNA_FALL_MS = 1650;
 const BOMB_MIN_MS = 12000, BOMB_MAX_MS = 20000;
@@ -1277,6 +1297,7 @@ function defaultState(opts){
     lastQ: { mc: -1, ox: -1, cho: -1 },
     lastChance: null,
     modal: null,          // 진행 중인 미션: quiz | chance | memory | manna | jericho | bomb | info | podium | null
+    moveFx: null,         // v3.1 말 이동 연출 표시 { team, pos, kind:'hop'|'start'|'land', step, at } — 화면 간 공유해 LED에서도 소리·애니메이션 재생
     teams: TEAMS_META.map(function(m){
       return { id:m.id, name:m.name, dir:m.dir, score:100, pos:0 };
     }),
@@ -1315,10 +1336,12 @@ function normalizeState(st){
   if(!s.timer || typeof s.timer !== 'object') s.timer = { on: QUIZ_TIMER_DEFAULT.on, mc: QUIZ_TIMER_DEFAULT.mc, ox: QUIZ_TIMER_DEFAULT.ox, cho: QUIZ_TIMER_DEFAULT.cho };
   s.timer = {
     on: s.timer.on !== false,
-    mc: [5, 10, 15, 20].indexOf(+s.timer.mc) >= 0 ? +s.timer.mc : QUIZ_TIMER_DEFAULT.mc,
-    ox: [3, 5, 8, 10].indexOf(+s.timer.ox) >= 0 ? +s.timer.ox : QUIZ_TIMER_DEFAULT.ox,
-    cho: [5, 10, 15].indexOf(+s.timer.cho) >= 0 ? +s.timer.cho : QUIZ_TIMER_DEFAULT.cho,
+    mc: QUIZ_TIME_STEPS.mc.indexOf(+s.timer.mc) >= 0 ? +s.timer.mc : QUIZ_TIMER_DEFAULT.mc,
+    ox: QUIZ_TIME_STEPS.ox.indexOf(+s.timer.ox) >= 0 ? +s.timer.ox : QUIZ_TIMER_DEFAULT.ox,
+    cho: QUIZ_TIME_STEPS.cho.indexOf(+s.timer.cho) >= 0 ? +s.timer.cho : QUIZ_TIMER_DEFAULT.cho,
   };
+  if(s.moveFx && (typeof s.moveFx !== 'object' || typeof s.moveFx.kind !== 'string' || !Number.isFinite(+s.moveFx.team) || !Number.isFinite(+s.moveFx.pos))) s.moveFx = null;
+  if(s.moveFx === undefined) s.moveFx = null;
   s.steal = s.steal !== false;
   s.intro = s.intro !== false;
   s.round = Math.max(1, Number.isFinite(+s.round) ? Math.floor(+s.round) : 1);
@@ -1622,10 +1645,13 @@ async function remotePutNow(){
 
 
 /* ---------- 5. 소리 (AudioContext 존재 확인 후 재생) ---------- */
-// v3: OneDrive 음향효과에서 고른 짧은 효과음(MP3 모노 48kbps, sfx/ 폴더)을 먼저 재생하고,
-//      로딩 전·오프라인·file://·재생 실패 시에는 바로 아래 Web Audio 합성음으로 자동 폴백한다.
+// v3.1: OneDrive 음향효과에서 고른 짧은 효과음(MP3 모노 48kbps, sfx/ 폴더)을 먼저 재생하고,
+//       로딩 전·오프라인·file://·재생 실패 시에는 바로 아래 Web Audio 합성음으로 자동 폴백한다.
+//       - harp.mp3    ← 061_뾰로로롱 (하프).mp3   → 홍해 기적·명소·축복·휴식·출발점 통과·퀴즈 정답 (뽀로롱!)
+//       - droplet.mp3 ← 062_뾰옥 (물방울).mp3    → 말이 한 칸 뛸 때마다 뾱! 뾱! 뾱!
 const SFX_FILES = {
-  correct: 'sfx/correct.mp3',
+  harp: 'sfx/harp.mp3',
+  droplet: 'sfx/droplet.mp3',
   'intro-start': 'sfx/intro-start.mp3',
   wrong: 'sfx/wrong.mp3',
   timeup: 'sfx/timeup.mp3',
@@ -1654,7 +1680,7 @@ function preloadSfx(){
       .catch(function(){ sfxLoadState.fail++; });
   });
 }
-function playSfx(name){
+function playSfx(name, rate){
   if(!soundOn) return false;
   const buf = sfxBuffers[name];
   if(!buf) return false;
@@ -1662,6 +1688,7 @@ function playSfx(name){
   if(!ac) return false;
   try{
     const src = ac.createBufferSource(); src.buffer = buf;
+    if(rate && rate !== 1) src.playbackRate.value = rate;
     const g = ac.createGain(); g.gain.value = 1;
     src.connect(g); g.connect(ac.destination);
     src.start(0);
@@ -1678,7 +1705,7 @@ function getAudioCtx(){
     return audioCtx;
   }catch(e){ return null; }
 }
-function playTone(freq, dur, type, vol, delay){
+function playTone(freq, dur, type, vol, delay, freqTo){
   dur = dur || 0.12; type = type || 'triangle'; vol = vol || 0.12; delay = delay || 0;
   const ac = getAudioCtx();
   if(!ac) return;
@@ -1687,6 +1714,7 @@ function playTone(freq, dur, type, vol, delay){
     const osc = ac.createOscillator();
     const g = ac.createGain();
     osc.type = type; osc.frequency.setValueAtTime(freq, now);
+    if(freqTo) osc.frequency.exponentialRampToValueAtTime(freqTo, now + Math.max(0.03, dur * 0.55));
     g.gain.setValueAtTime(vol, now);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g); g.connect(ac.destination);
@@ -1694,8 +1722,37 @@ function playTone(freq, dur, type, vol, delay){
   }catch(e){}
 }
 function sfxDice(){ for(let i = 0; i < 6; i++) playTone(260 + Math.random() * 260, .06, 'square', .05, i * 0.07); }
-function sfxHop(){ playTone(520, .09, 'sine', .09); }
-function sfxGood(){ if(playSfx('correct')) return; playTone(523, .12, 'triangle', .13, 0); playTone(659, .12, 'triangle', .13, .1); playTone(784, .24, 'triangle', .15, .2); }
+// v3.1: 뽀로롱~(하프) — 홍해 기적·명소·축복·휴식·출발점 통과·퀴즈 정답
+//       harp.mp3(OneDrive 061_뾰로로롱 (하프))가 없으면 펜타토닉 상행 아르페지오로 합성한다.
+function sfxHarpSynth(){
+  const notes = [523.25, 659.25, 783.99, 880, 1046.5, 1318.5, 1567.98];   // C5→E5→G5→A5→C6→E6→G6
+  notes.forEach(function(f, i){
+    const t = i * 0.055;
+    playTone(f, .6, 'triangle', .12, t);
+    playTone(f * 2, .42, 'sine', .035, t);
+  });
+}
+function playHarp(){
+  if(playSfx('harp')) return;
+  sfxHarpSynth();
+}
+function sfxGood(){ playHarp(); }
+// v3.1: 물방울 소리(뾱!) — 말이 한 칸 뛸 때마다. 칸마다 살짝씩 음이 높아진다.
+function sfxDropletSynth(step){
+  const base = 420 + (((step || 1) - 1) % 6) * 60;        // 420 → 720Hz
+  playTone(base, .16, 'sine', .16, 0, base * 2.3);
+  playTone(base * 1.5, .07, 'triangle', .05, .01);
+}
+function playDroplet(step){
+  const rate = 1 + ((((step || 1) - 1) % 6) * 0.04);        // 1.00 → 1.20배로 살짝 올라감
+  if(playSfx('droplet', rate)) return;
+  sfxDropletSynth(step);
+}
+// v3.1: 도착 안착음 — 부드러운 착지 톡/벨(거슬리지 않게)
+function sfxLand(){
+  playTone(660, .11, 'sine', .12, 0);
+  playTone(990, .18, 'sine', .07, .02);
+}
 function sfxBad(){ if(playSfx('wrong')) return; playTone(240, .16, 'sawtooth', .07, 0); playTone(190, .24, 'sawtooth', .07, .14); }
 function sfxFanfare(){ if(playSfx('fanfare')) return; [523, 659, 784, 1046].forEach(function(f, i){ playTone(f, .28, 'triangle', .13, i * 0.11); }); }
 function sfxTick(){ playTone(880, .05, 'sine', .06); }
@@ -1729,6 +1786,7 @@ function sfxIntroStart(){
   playTone(1568, .5, 'triangle', .14, .24);
   playTone(1046, .5, 'sine', .08, .24);
 }
+// (v3.1) 기존 sfxHop은 물방울 소리 playDroplet으로 교체됨
 function toggleSound(){
   soundOn = !soundOn;
   try{ localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); }catch(e){}
@@ -1896,6 +1954,104 @@ function initBoard(){
   });
 }
 
+/* ---------- 8b. v3.1 깃발(Flag) 말 · 이동 연출 ---------- */
+// 진영 고유색(유다 빨강·르우벤 파랑·에브라임 초록·단 주황) 깃발 + 진영 첫 글자.
+// 칸 하단 dock에 모아 정렬하고, 지금 차례인 진영은 빛나는 금빛 링과 흔들림으로 강조한다.
+function flagPawnSvg(ch){
+  return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+    '<ellipse cx="10" cy="44" rx="8.5" ry="3.2" fill="#3b2412" opacity=".38"/>' +
+    '<rect x="6.4" y="4.6" width="4.6" height="37.4" rx="2.3" fill="#7c4a1e" stroke="#ffffff" stroke-width="2"/>' +
+    '<circle cx="8.7" cy="4.8" r="3.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.7"/>' +
+    '<g class="flag-cloth">' +
+      '<path d="M11.4 8.6 Q24 3.4 44.4 8.6 L44.4 29.4 Q29 24.2 11.4 29.4 Z" fill="currentColor" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M11.4 8.6 Q24 3.4 44.4 8.6 L44.4 14.2 Q28 9.6 11.4 14.2 Z" fill="#ffffff" opacity=".24"/>' +
+      '<text x="27.6" y="22.9" text-anchor="middle" font-size="16.5" font-weight="900" font-family="\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif" fill="#ffffff" stroke="#0f172a" stroke-opacity=".55" stroke-width="1" paint-order="stroke">' + esc(ch) + '</text>' +
+    '</g>' +
+  '</svg>';
+}
+function makeFlagPawn(teamIdx, name){
+  const m = teamMeta(teamIdx);
+  const p = document.createElement('span');
+  p.className = 'pawn';
+  p.dataset.team = String(teamIdx);
+  p.style.color = m.color;
+  p.title = name || m.name;
+  p.innerHTML = flagPawnSvg((name ? name.slice(0, 1) : String(teamIdx + 1)));
+  return p;
+}
+// 칸(dock)마다 깃발을 다시 그리지 않고 구성이 바뀔 때만 새로 만든다(hop/land 애니메이션이 중간에 끊기지 않게).
+function renderPawns(){
+  for(let i = 0; i < TILE_COUNT; i++){
+    const dock = $('dock-' + i);
+    if(dock){
+      const ids = [];
+      S.teams.forEach(function(tm, idx){ if(tm.pos === i) ids.push(idx); });
+      const key = ids.map(function(idx){ return idx + ':' + (S.teams[idx].name || ''); }).join('|');
+      if(dock.dataset.key !== key){
+        dock.dataset.key = key;
+        dock.innerHTML = '';
+        ids.forEach(function(idx){ dock.appendChild(makeFlagPawn(idx, S.teams[idx].name)); });
+      }
+      Array.from(dock.children).forEach(function(el){
+        el.classList.toggle('active', +el.dataset.team === S.turn);
+      });
+    }
+    const tileEl = $('tile-' + i);
+    if(!tileEl) continue;
+    tileEl.classList.toggle('highlight', S.teams[S.turn].pos === i);
+    tileEl.classList.toggle('target', !!(S.modal && S.modal.tileIdx === i));
+  }
+}
+let lastMoveFxKey = '';
+function moveFxKey(fx){ return fx ? [fx.kind, fx.team, fx.pos, fx.step || 0, fx.at || 0].join(':') : ''; }
+// 상태(S.moveFx)에 실린 이동 연출 이벤트를 이 기기 화면에 한 번만 반영한다.
+// 조작한 기기와 LED 말판이 같은 상태를 보므로, 팀장 폰에서 굴려도 LED에서 물방울·하프·hop·안착이 재생된다.
+function applyMoveFx(){
+  const fx = S && S.moveFx;
+  const key = moveFxKey(fx);
+  if(!key || key === lastMoveFxKey) return;
+  lastMoveFxKey = key;
+  if(nowTs() - (+fx.at || 0) > 1500) return;   // 새로고침 등으로 뒤늦게 들어온 옛 상태는 재생하지 않음
+  const actor = (Date.now() - lastActorActionAt) < 700;
+  const audible = (currentView === 'board') || actor;   // 소리는 LED 말판(또는 조작한 기기) 한 곳에서
+  const pawn = document.querySelector('.pawns-dock .pawn[data-team="' + fx.team + '"]');
+  if(pawn){
+    pawn.classList.remove('hop', 'land');
+    void pawn.offsetWidth;
+    pawn.classList.add(fx.kind === 'land' ? 'land' : 'hop');
+  }
+  if(fx.kind === 'land'){
+    const tile = $('tile-' + fx.pos);
+    if(tile){
+      tile.classList.remove('landing');
+      void tile.offsetWidth;
+      tile.classList.add('landing');
+    }
+  }
+  if(fx.kind === 'start' && currentView === 'board') showTilePopFx(fx.pos, '+100', 'gold');
+  if(fx.kind === 'land'){
+    if(audible) sfxLand();
+  } else {
+    if(audible) playDroplet(fx.step);
+    if(fx.kind === 'start' && audible) playHarp();   // 출발점 통과: 뽀로롱! + 반짝 +100 배지
+  }
+}
+// 해당 칸 위에 반짝 숫자 배지(+100 등)를 띄운다.
+function showTilePopFx(pos, text, cls){
+  try{
+    const tile = $('tile-' + pos);
+    if(!tile || !tile.offsetParent) return;
+    const r = tile.getBoundingClientRect();
+    const p = document.createElement('span');
+    p.className = 'pop-fx tile-pop' + (cls ? ' ' + cls : '');
+    p.textContent = text;
+    p.style.left = (r.left + r.width / 2) + 'px';
+    p.style.top = (r.top + r.height / 2) + 'px';
+    document.body.appendChild(p);
+    setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 720);
+  }catch(e){}
+}
+
 /* ---------- 9. 전체 렌더 ---------- */
 function isBusy(){
   return isAnimating || !!(S.busyUntil && S.busyUntil > Date.now());
@@ -1963,26 +2119,9 @@ function renderAll(){
   const ll = $('logList');
   if(ll) ll.innerHTML = S.logs.slice(0, 8).map(function(l){ return '<div class="log-item">' + esc(l) + '</div>'; }).join('');
 
-  // 말(pawn) 배치 & 칸 강조
-  for(let i = 0; i < TILE_COUNT; i++){
-    const dock = $('dock-' + i);
-    if(dock) dock.innerHTML = '';
-    const tileEl = $('tile-' + i);
-    if(!tileEl) continue;
-    tileEl.classList.toggle('highlight', S.teams[S.turn].pos === i);
-    tileEl.classList.toggle('target', !!(S.modal && S.modal.tileIdx === i));
-  }
-  S.teams.forEach(function(tm, idx){
-    const dock = $('dock-' + tm.pos);
-    if(!dock) return;
-    const m = teamMeta(idx);
-    const p = document.createElement('span');
-    p.className = 'pawn';
-    p.style.background = m.color;
-    p.textContent = tm.name ? tm.name.slice(0, 1) : String(idx + 1);
-    p.title = tm.name;
-    dock.appendChild(p);
-  });
+  // 말(깃발 Flag) 배치 & 칸 강조 + v3.1 이동 연출(hop / 안착 / 물방울·하프)
+  renderPawns();
+  applyMoveFx();
 
   // 버튼 활성/비활성
   const busy = isBusy();
@@ -3115,7 +3254,7 @@ function openHelp(){
     '<h2>⛺ 약속의 땅으로 진행 방법</h2>' +
     '<p><b>1. 세 가지 화면</b><br>상단 탭에서 <b>📺 말판(LED) · 🎤 사회자 · 📱 팀장</b>을 오가거나, 사회자 화면의 <b>다른 화면으로 열기</b>로 새 창/새 탭을 띄우면 <b>같은 기기에서는 저절로 실시간 동기화</b>돼요. 웹 주소로 열면 이 게임 전용 실시간 서버에 <b>자동 연결</b>되고, 🌐 멀티 기기 설정의 <b>QR/링크</b>를 팀장 스마트폰으로 찍으면 바로 들어와요.</p>' +
     '<p><b>2. 말판 20칸</b><br>0번 고센 땅(출발)에서 시작해 <b>아래 줄 → 오른쪽 → 위쪽 → 왼쪽</b> 순서로 한 바퀴 돌아요. 주사위 두 개의 합만큼 한 칸씩 이동하고, <b>출발점을 지나거나 도착하면 +100달란트</b>. 같은 숫자(더블)가 나오면 한 번 더 굴려요. 게임·미션 칸에 도착하면 <b>🎬 3·2·1·짠! 인트로</b>가 큰 화면에 울려 퍼진 뒤에 문제가 열려요. (사회자 화면·설정에서 끌 수 있어요.)</p>' +
-    '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 성경 퀴즈(32문항 · 10초)</b>·<b>OX 퀴즈(12문항 · 5초)</b>·<b>성경 초성 퀴즈(24문항 · 10초)</b>: 제한 시간 안에 맞히면 그 칸에 적힌 달란트를 받아요. 마지막 5초 이하부터는 점점 높아지는 째깍 소리가 나고, 0초가 되면 <b>“땡!”</b>과 함께 시간 초과로 정답·해설·성구가 공개돼요. (사회자 화면 · 🌐 설정에서 켜기/끄기와 시간을 바꿀 수 있어요.)<br>· <b>🙋 도전! 스틸 찬스</b>(기본 켜짐): 객관식·초성 퀴즈에서 원래 진영이 오답이나 시간 초과가 나면 <b>5초 동안 다른 3개 진영이 [🙋 도전!] 버튼을 먼저 눌러</b> 같은 제한 시간으로 다시 도전해요. 스틸 성공 시 그 진영이 보상을 받고, 턴은 원래 순서대로 다음 팀으로 넘어가요. OX는 2지선다라 스틸 없이 바로 공개해요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>🍞 만나 받기</b>: 12초 동안 떨어지는 만나를 팀장 폰에서 톡톡 눌러 10개를 모으면 +180.<br>· <b>📣 여리고 함성</b>: 10초 동안 연타 버튼(또는 선택 마이크)으로 성벽 게이지를 100%로 채우면 +200.<br>· <b>🧠 5초 순서 기억하기</b>: 4개 아이콘 순서를 5초 동안 외우고 순서대로 누르면 +200.<br>· <b>💣 가나안 입성 폭탄</b>: 터지기 전에 옆 진영으로 [넘기기!]를 눌러 넘겨요. 폭탄을 터뜨린 진영은 0, 나머지 세 진영은 +100.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
+    '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 성경 퀴즈(32문항 · 15초)</b>·<b>OX 퀴즈(12문항 · 7초)</b>·<b>성경 초성 퀴즈(24문항 · 15초)</b>: 제한 시간 안에 맞히면 그 칸에 적힌 달란트를 받아요. 마지막 5초 이하부터는 점점 높아지는 째깍 소리가 나고, 0초가 되면 <b>“땡!”</b>과 함께 시간 초과로 정답·해설·성구가 공개돼요. (사회자 화면 · 🌐 설정에서 켜기/끄기와 시간을 바꿀 수 있어요.)<br>· <b>🙋 도전! 스틸 찬스</b>(기본 켜짐): 객관식·초성 퀴즈에서 원래 진영이 오답이나 시간 초과가 나면 <b>5초 동안 다른 3개 진영이 [🙋 도전!] 버튼을 먼저 눌러</b> 같은 제한 시간으로 다시 도전해요. 스틸 성공 시 그 진영이 보상을 받고, 턴은 원래 순서대로 다음 팀으로 넘어가요. OX는 2지선다라 스틸 없이 바로 공개해요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>🍞 만나 받기</b>: 12초 동안 떨어지는 만나를 팀장 폰에서 톡톡 눌러 10개를 모으면 +180.<br>· <b>📣 여리고 함성</b>: 10초 동안 연타 버튼(또는 선택 마이크)으로 성벽 게이지를 100%로 채우면 +200.<br>· <b>🧠 5초 순서 기억하기</b>: 4개 아이콘 순서를 5초 동안 외우고 순서대로 누르면 +200.<br>· <b>💣 가나안 입성 폭탄</b>: 터지기 전에 옆 진영으로 [넘기기!]를 눌러 넘겨요. 폭탄을 터뜨린 진영은 0, 나머지 세 진영은 +100.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
     '<p><b>4. 사회자 안전장치</b><br>사회자 화면에서 <b>정답 보기(힌트)</b>, <b>정답 통과·오답 처리·다른 문제로 재출제·건너뛰기</b>, 미니게임 <b>성공·실패 처리</b>, 스틸 중 <b>바로 정답 공개·건너뛰기</b>, 팀별 <b>−50/+50/+100</b> 점수 보정, <b>팀 이름</b>·<b>총 라운드(2~12)</b>·<b>퀴즈 제한시간·스틸 찬스</b> 켜고 끄기, <b>소리 켜기/끄기</b>, <b>처음부터 다시</b>가 가능해요.</p>' +
     '<p><b>5. 되돌리기(Undo)</b><br>주사위·퀴즈·찬스·미니게임·점수 보정·다음 차례까지 <b>매 단계를 스냅샷(최대 30단계)</b>으로 저장해 한 번 누를 때마다 정확히 한 단계씩 뒤로 돌아가요.</p>' +
     '<p><b>6. 팀장 스마트폰</b><br>진행 중인 퀴즈·스틸 버저·찬스·기억하기·만나 받기·여리고 함성·폭탄 넘기기가 팀장 폰에도 똑같이 뜨고, 자기 차례일 때 직접 조작할 수 있어요.</p>'
@@ -3662,8 +3801,9 @@ async function rollDice(){
   const curMeta = teamMeta(curIdx);
   const curNm = teamName(curIdx);
   isAnimating = true;
+  S.moveFx = null;
   pushHistory();
-  S.busyUntil = Date.now() + 6000;
+  S.busyUntil = Date.now() + 9500;   // 애니메이션 동안 다른 기기의 버튼을 잠그는 안전 상한(끝나면 0으로 푼다)
   S.rolling = true;
   S.rollSeq = (S.rollSeq || 0) + 1;
   lastActorActionAt = Date.now();
@@ -3685,34 +3825,35 @@ async function rollDice(){
   const ds = $('diceSum'); if(ds) ds.textContent = '합계 ' + S.diceSum + '!';
   const isDouble = (final1 === final2);
   showToast(curMeta.icon + ' ' + curNm + ': ' + final1 + ' + ' + final2 + ' = ' + S.diceSum + '칸!' + (isDouble ? ' (더블!)' : ''));
+  S.busyUntil = Date.now() + S.diceSum * MOVE_STEP_MS + MOVE_LAND_MS + 900;
   saveState();
-  await wait(260);
+  // v3.1: 주사위 결과를 눈으로 확인한 뒤 출발 (짧은 텀 400ms)
+  await wait(MOVE_PRE_MS);
 
-  // 한 칸씩 이동
+  // v3.1: 한 칸씩 천천히 — 420ms 간격 · 물방울 소리(뾱!) · 깡충 뛰는 hop 애니메이션
   let passedStart = false;
   for(let s = 0; s < S.diceSum; s++){
     const prev = S.teams[curIdx].pos;
     const next = (prev + 1) % TILE_COUNT;
     S.teams[curIdx].pos = next;
-    if(next === START_TILE) passedStart = true;
-    sfxHop();
-    saveState();
-    const dock = $('dock-' + next);
-    if(dock && dock.lastElementChild){
-      const p = dock.lastElementChild;
-      p.classList.remove('hop');
-      void p.offsetWidth;
-      p.classList.add('hop');
+    let startHit = false;
+    if(next === START_TILE){
+      // 출발점을 지나가거나 도착하면 그 자리에서 바로 +100 지급 (뽀로롱! 하프 + 반짝 +100 배지)
+      passedStart = true; startHit = true;
+      const bonus = TILES[START_TILE].amount;
+      S.teams[curIdx].score += bonus;
+      addLog('🏕️ ' + curNm + ' 진영이 출발점을 지나왔어요! +' + bonus + '달란트');
+      showToast(curNm + ' 진영 출발점 통과! +' + bonus + '달란트 🎉');
     }
-    await wait(165);
+    S.moveFx = { team: curIdx, pos: next, kind: startHit ? 'start' : 'hop', step: s + 1, at: nowTs() };
+    saveState();
+    if(startHit) burstConfetti(85);
+    await wait(MOVE_STEP_MS);
   }
-  if(passedStart){
-    const bonus = TILES[START_TILE].amount;
-    S.teams[curIdx].score += bonus;
-    addLog('🏕️ ' + curNm + ' 진영이 출발점을 지나왔어요! +' + bonus + '달란트');
-    showToast(curNm + ' 진영 출발점 통과! +' + bonus + '달란트 🎉');
-    sfxGood(); burstConfetti(85);
-  }
+  // v3.1: 도착 칸 안착 — 깃발이 scale(1.0)→1.75→0.92→1.18→1.0 으로 커졌다 줄어들며 금빛 링이 퍼진다(약 650ms)
+  S.moveFx = { team: curIdx, pos: S.teams[curIdx].pos, kind: 'land', step: S.diceSum, at: nowTs() };
+  saveState();
+  await wait(MOVE_LAND_MS);   // 안착 연출이 끝난 뒤에 인트로/모달이 열리도록
   if(isDouble && !S.extraTurn){
     S.extraTurn = true;
     addLog('✨ ' + curNm + ' 진영 주사위 더블! 한 번 더 기회!');
@@ -3798,7 +3939,7 @@ function resolveTile(teamIdx, pos, chain, noHistory){
       addLog(t.ico + ' ' + nm + ' 진영 ' + t.name + ' 도착! 출발점 보너스 +' + t.amount + '달란트');
     }
     S.modal = { kind:'info', ico:t.ico, title: nm + ' 진영 — ' + t.name + '!', body: esc(t.desc) + '<br><b>+' + t.amount + '달란트 보너스!</b>', tone:'ok' };
-    sfxFanfare(); burstConfetti(70);
+    sfxGood(); burstConfetti(70);   // v3.1: 홍해 기적·명소·출발점 → 맑은 뽀로롱(하프)
     lastActorActionAt = Date.now();
     saveState();
     return;
