@@ -1273,6 +1273,7 @@ let chan = null;
 let conn = { kind:'local', msg:'' };
 let es = null, pollTimer = null, pushTimer = null, fetchTimer = null;
 let fetchingRemote = false;
+let fetchAgainRemote = false;
 let remoteBusy = false, remoteAgain = false;
 
 function defaultState(opts){
@@ -1564,6 +1565,7 @@ function stopRemoteSub(){
   if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
   if(fetchTimer){ clearTimeout(fetchTimer); fetchTimer = null; }
   fetchingRemote = false;
+  fetchAgainRemote = false;
 }
 function startRemoteSub(){
   stopRemoteSub();
@@ -1586,7 +1588,7 @@ function scheduleFetch(ms){
 }
 async function fetchRemote(isBoot){
   if(!CFG.db || !CFG.room) return;
-  if(fetchingRemote && !isBoot) return;
+  if(fetchingRemote && !isBoot){ fetchAgainRemote = true; return; }   // 응답 중에 새 put이 오면 놓치지 않고 끝난 뒤 바로 다시 받는다
   fetchingRemote = true;
   const url = roomUrl() + '.json';
   try{
@@ -1612,6 +1614,7 @@ async function fetchRemote(isBoot){
     setConn('error', '연결 실패: ' + ((e && e.message) ? e.message : '네트워크 오류'));
   } finally {
     fetchingRemote = false;
+    if(fetchAgainRemote){ fetchAgainRemote = false; fetchRemote(false); }   // 대기 중 놓친 갱신을 즉시 따라잡는다
   }
 }
 function scheduleRemotePush(){
