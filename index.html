@@ -2888,11 +2888,9 @@ function onHashChange(){
     const u = normalizeDbUrl(H.db);
     if(u){ CFG.db = u; CFG.localOff = false; }
   } else if(web){
-    // 기본: 웹(http/https)에서는 설정 없이 약속의 땅 전용 실시간 서버에 자동 연결.
-    // 단, [연결 해제(로컬)]를 눌러 저장해 둔 상태(localOff)면 로컬 유지.
-    // 방 코드가 담긴 링크(#team=0&room=1234)로 들어오면 로컬 설정과 무관하게 기본 서버로 입장.
-    if(H.room && !CFG.db){ CFG.db = DEFAULT_RTDB_URL; CFG.localOff = false; }
-    else if(!CFG.db && !CFG.localOff){ CFG.db = DEFAULT_RTDB_URL; }
+    // 기본: 웹(http/https)에서 URL 해시에 db=가 없으면 설정 없이 약속의 땅 전용 실시간 서버에 자동 연결.
+    // 단, 사용자가 [연결 해제(로컬)]를 명시적으로 눌러 저장해 둔 상태(localOff)면 로컬 모드 유지.
+    if(!CFG.db && !CFG.localOff){ CFG.db = DEFAULT_RTDB_URL; }
   }
   if(H.room && CFG.db) CFG.room = H.room;
   S = normalizeState(loadStateRaw());
