@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<title>약속의 땅으로 — 유초등부 성경 부루마블</title>
+<style>
+:root{
+  --bg:#f4ece0;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --navy:#1e3a5f;
+  --gold:#d97706;
+  --gold-soft:#fef3c7;
+  --card:#fffdf9;
+  --line:#e5d8c5;
+  --t0:#dc2626; --t0bg:#fee2e2;
+  --t1:#2563eb; --t1bg:#dbeafe;
+  --t2:#16a34a; --t2bg:#dcfce7;
+  --t3:#d97706; --t3bg:#fef3c7;
+  --shadow:0 10px 28px rgba(30,58,95,.14);
+  --topbar-h:54px;
+  --font:"Apple SD Gothic Neo","Malgun Gothic","NanumGothic","Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:var(--font);
+  background:radial-gradient(circle at top,#fffaf0 0%,#f0e4d0 100%);
+  color:var(--ink);overflow-x:hidden;-webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;border:0;cursor:pointer;border-radius:14px;font-weight:800;min-height:44px;
+  transition:transform .12s ease,box-shadow .12s ease,background .15s ease;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+input{font-family:inherit;font-size:16px}
+/* ===== Top Bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  min-height:54px;padding:6px 12px;background:rgba(30,58,95,.97);color:#fff;
+  box-shadow:0 4px 16px rgba(15,23,42,.22);
+}
+.brand{display:flex;align-items:center;gap:6px;min-width:0}
+.brand-ico{font-size:19px;line-height:1}
+.brand-badge{background:#fbbf24;color:#1e293b;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:900;white-space:nowrap}
+.brand h1{margin:0;font-size:17px;letter-spacing:-.3px;white-space:nowrap}
+.mode-switch{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:12px}
+.mode-switch button{background:transparent;color:#e2e8f0;padding:6px 12px;font-size:13px;border-radius:9px;white-space:nowrap;min-height:38px}
+.mode-switch button.on{background:#fbbf24;color:#1e293b;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.top-utils{display:flex;align-items:center;gap:6px}
+.conn-pill{background:rgba(255,255,255,.14);color:#e2e8f0;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;min-height:0}
+.conn-pill.remote{background:#065f46;color:#d1fae5}
+.conn-pill.warn{background:#92400e;color:#fef3c7}
+.conn-pill.err{background:#7f1d1d;color:#fee2e2}
+.room-pill{background:rgba(255,255,255,.16);color:#fef3c7;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.icon-btn{background:rgba(255,255,255,.14);color:#fff;padding:6px 10px;font-size:14px;border-radius:10px;min-width:40px}
+.icon-btn:hover{background:rgba(255,255,255,.24)}
+/* ===== Views ===== */
+.view{display:none;padding:12px;max-width:1440px;margin:0 auto}
+.view.on{display:block}
+#viewBoard.on{
+  display:flex;flex-direction:column;max-width:none;
+  padding:8px 10px 10px;height:calc(100dvh - var(--topbar-h));
+  min-height:420px;
+}
+/* ===== BOARD VIEW (LED 16:9) ===== */
+.board-layout{
+  display:grid;grid-template-columns:clamp(196px,19vw,262px) minmax(0,1fr);
+  gap:10px;align-items:stretch;width:100%;height:100%;min-height:0;
+}
+.side-panel{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.panel-card{
+  background:var(--card);border:2px solid var(--line);border-radius:18px;
+  padding:10px 12px;box-shadow:var(--shadow);
+}
+.round-box{
+  background:linear-gradient(135deg,#1e3a5f,#2b5384);color:#fff;border-color:#1e3a5f;
+  display:flex;justify-content:space-between;align-items:center;padding:9px 13px;flex:0 0 auto;
+}
+.round-box small{display:block;color:#cbd5e1;font-size:11px;font-weight:700}
+.round-box strong{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.5px}
+.round-badge{background:#fbbf24;color:#1e293b;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.team-panel{flex:0 0 auto}
+.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}
+.team-list{display:flex;flex-direction:column;gap:6px}
+.team-card{
+  position:relative;border-radius:13px;padding:6px 8px;background:#fff;
+  border:2px solid #e2e8f0;display:flex;align-items:center;gap:8px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;min-height:0;
+}
+.team-card.active{transform:translateX(3px);box-shadow:0 6px 16px rgba(30,58,95,.2)}
+.team-card.active[data-t="0"]{border-color:var(--t0);background:linear-gradient(90deg,#fff5f5,#fff)}
+.team-card.active[data-t="1"]{border-color:var(--t1);background:linear-gradient(90deg,#eff6ff,#fff)}
+.team-card.active[data-t="2"]{border-color:var(--t2);background:linear-gradient(90deg,#f0fdf4,#fff)}
+.team-card.active[data-t="3"]{border-color:var(--t3);background:linear-gradient(90deg,#fffbeb,#fff)}
+.team-avatar{
+  width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:#fff;font-weight:900;flex:0 0 36px;box-shadow:0 3px 8px rgba(0,0,0,.18);
+}
+.team-info{min-width:0;flex:1}
+.team-name{font-size:14px;font-weight:900;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-sub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-score{text-align:right;flex:0 0 auto}
+.team-score b{font-size:18px;font-weight:900;display:block;line-height:1.1}
+.team-score span{font-size:9px;color:var(--muted);font-weight:700}
+.crown{font-size:13px}
+.log-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.log-list{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.log-item{font-size:11.5px;line-height:1.35;color:#334155;background:#f8f5ee;border-radius:9px;padding:5px 7px;border-left:3px solid var(--gold)}
+.board-wrap{
+  position:relative;background:#5c3d22;border-radius:22px;padding:8px;min-height:0;min-width:0;display:flex;
+  box-shadow:0 18px 42px rgba(45,28,12,.32), inset 0 2px 0 rgba(255,255,255,.22);
+}
+.board-grid{
+  flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));
+  gap:6px;min-height:0;min-width:0;
+}
+.tile{
+  position:relative;background:linear-gradient(180deg,#fffdf8 0%,#f7eedd 100%);
+  border:2px solid #d5c1a3;border-radius:12px;padding:6px 3px 22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;min-height:0;min-width:0;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:4}
+.tile.corner{background:linear-gradient(145deg,#fef3c7 0%,#fde68a 100%);border-color:#d97706}
+.tile.type-quiz{background:linear-gradient(180deg,#eff6ff 0%,#dbeafe 100%);border-color:#60a5fa}
+.tile.type-ox{background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 100%);border-color:#fb923c}
+.tile.type-chance{background:linear-gradient(180deg,#fefce8 0%,#fef08a 100%);border-color:#eab308}
+.tile.type-memory{background:linear-gradient(180deg,#f5f3ff 0%,#ddd6fe 100%);border-color:#8b5cf6}
+.tile.type-bonus{background:linear-gradient(180deg,#ecfdf5 0%,#bbf7d0 100%);border-color:#22c55e}
+.tile.type-trial{background:linear-gradient(180deg,#fff1f2 0%,#fecdd3 100%);border-color:#fb7185}
+.tile.highlight{border-color:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.7),0 10px 24px rgba(0,0,0,.28);z-index:6;transform:scale(1.03)}
+.tile.target{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.55),0 8px 20px rgba(0,0,0,.25);z-index:5}
+.tile-num{position:absolute;top:3px;left:5px;font-size:clamp(9px,.75vw,13px);font-weight:900;color:#78716c}
+.tile-tag{position:absolute;top:3px;right:4px;font-size:clamp(8px,.68vw,12px);font-weight:900;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.88);color:#334155}
+.tile-ico{font-size:clamp(18px,2.05vw,38px);line-height:1;margin-top:5px}
+.tile-name{font-size:clamp(11px,1.12vw,20px);font-weight:900;line-height:1.18;margin-top:3px;color:#1e293b;word-break:keep-all}
+.tile-pts{
+  font-size:clamp(10px,.92vw,16px);font-weight:900;margin-top:2px;padding:1px 7px;border-radius:999px;line-height:1.3;white-space:nowrap;
+}
+.tile-pts.plus{background:#dcfce7;color:#166534}
+.tile-pts.minus{background:#fee2e2;color:#b91c1c}
+.tile-pts.card{background:#fde68a;color:#92400e}
+.tile-pts.move{background:#dbeafe;color:#1d4ed8}
+.pawns-dock{position:absolute;left:3px;right:3px;bottom:2px;display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;pointer-events:none}
+.pawn{
+  width:clamp(14px,1.3vw,22px);height:clamp(14px,1.3vw,22px);border-radius:50%;
+  border:2px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(8px,.72vw,12px);color:#fff;font-weight:900;flex:0 0 auto;
+  animation:pawnIdle 2.2s ease-in-out infinite;
+}
+.pawn.hop{animation:pawnHop .34s ease}
+@keyframes pawnIdle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+@keyframes pawnHop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.25)}100%{transform:translateY(0) scale(1)}}
+/* Center Arena */
+.center-arena{
+  grid-column:2 / 6;grid-row:2 / 6;position:relative;border-radius:16px;overflow:hidden;
+  border:3px solid #d4a85a;box-shadow:inset 0 0 28px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:10px 16px;background:#d9c49d;min-height:0;
+}
+.center-bg{position:absolute;inset:0;width:100%;height:100%}
+.center-bg svg{width:100%;height:100%;display:block}
+.center-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.46) 0%,rgba(15,23,42,.16) 46%,rgba(15,23,42,.58) 100%)}
+.center-top,.center-mid,.center-bot{position:relative;z-index:2;width:100%;text-align:center}
+.arena-title{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(255,252,242,.94);color:#1e3a5f;
+  padding:4px 15px;border-radius:999px;font-weight:900;font-size:clamp(13px,1.35vw,22px);
+  box-shadow:0 6px 18px rgba(0,0,0,.22);border:2px solid #f59e0b;
+}
+.turn-banner{
+  margin-top:6px;display:inline-block;padding:6px 18px;border-radius:14px;color:#fff;font-weight:900;
+  font-size:clamp(15px,1.55vw,26px);box-shadow:0 8px 20px rgba(0,0,0,.28);text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.dice-stage{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0}
+.die{
+  width:clamp(52px,5.4vw,88px);height:clamp(52px,5.4vw,88px);
+  background:linear-gradient(145deg,#fff,#f1f5f9);border-radius:16px;border:3px solid #e2e8f0;
+  box-shadow:0 10px 22px rgba(15,23,42,.35), inset 0 -4px 0 #cbd5e1;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+  padding:9px;gap:3px;place-items:center;flex:0 0 auto;
+}
+.die.rolling{animation:diceSpin .62s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes diceSpin{
+  0%{transform:rotate(0deg) scale(1)}
+  25%{transform:rotate(-22deg) translateY(-14px) scale(1.1)}
+  50%{transform:rotate(20deg) translateY(-7px) scale(1.06)}
+  75%{transform:rotate(-10deg) translateY(-9px) scale(1.08)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+.pip{width:clamp(8px,.92vw,14px);height:clamp(8px,.92vw,14px);border-radius:50%;background:#1e3a5f}
+.pip.red{background:#dc2626}
+.dice-sum{
+  background:rgba(255,253,245,.95);color:#1e3a5f;border-radius:14px;padding:5px 13px;
+  font-size:clamp(15px,1.6vw,26px);font-weight:900;box-shadow:0 6px 14px rgba(0,0,0,.22);white-space:nowrap;
+}
+.arena-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:12px 24px;font-size:16px;box-shadow:0 6px 16px rgba(217,119,6,.42)}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#fbbf24,#d97706)}
+.btn-navy{background:var(--navy);color:#fff;padding:11px 16px;font-size:14px}
+.btn-soft{background:#fff;color:var(--navy);padding:11px 15px;font-size:14px;border:2px solid #e2e8f0}
+.btn-danger{background:#fee2e2;color:#b91c1c;padding:10px 14px;font-size:13px}
+.btn-green{background:#16a34a;color:#fff;padding:11px 16px;font-size:14px}
+.btn-soft.sm{padding:6px 12px;min-height:36px;font-size:13px;border-radius:10px}
+.arena-hint{color:#fef3c7;font-size:clamp(10px,.85vw,13px);font-weight:700;margin-top:5px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* ===== HOST VIEW ===== */
+.host-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px;max-width:1280px;margin:0 auto;align-items:start}
+.host-grid h2{margin:0 0 8px;color:var(--navy);font-size:19px}
+.big-btn{width:100%;padding:16px;font-size:18px;margin-top:8px}
+.host-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.host-row button{flex:1 1 120px}
+.host-status{background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.host-round{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-size:13px;font-weight:800}
+.host-round button{min-height:36px;min-width:36px;padding:4px 10px;background:#e2e8f0;color:#1e293b;font-size:16px;border-radius:10px}
+.host-round b{min-width:24px;text-align:center;font-size:16px}
+.host-round .sep{width:10px}
+.adj-card{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;margin-top:6px;font-size:14px}
+.adj-btns{display:flex;gap:4px}
+.adj-btns button{padding:5px 10px;font-size:13px;border-radius:9px;min-height:38px;min-width:44px}
+.adj-neg{background:#fee2e2;color:#b91c1c}
+.adj-pos{background:#dcfce7;color:#166534}
+.adj-big{background:#dbeafe;color:#1d4ed8}
+.host-xlinks{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:14px}
+.host-mission-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.host-mission-head h2{margin:0}
+#hostMission{min-height:80px}
+.empty-mission{color:var(--muted);font-size:14px;line-height:1.6;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:16px;text-align:center}
+.host-mission-panel .quiz-opt{min-height:44px;padding:9px 11px;font-size:14.5px;cursor:default}
+.host-mission-panel h2{font-size:19px;line-height:1.35}
+.host-mission-panel .feedback-box{font-size:14px}
+.host-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.host-controls .hc{width:100%;padding:11px 8px;font-size:14px}
+.host-reveal{margin-top:10px}
+.reveal-box{background:#ecfeff;border:2px solid #67e8f9;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.small{font-size:12.5px}
+.muted{color:var(--muted)}
+/* ===== TEAM LEADER VIEW ===== */
+#viewTeam.on{padding:10px 10px calc(20px + env(safe-area-inset-bottom))}
+.team-ctrl{max-width:520px;margin:0 auto}
+.team-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.pick-btn{padding:10px 8px;font-size:15px;border:2px solid var(--tc);background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.06);min-height:48px}
+.pick-btn.on{background:var(--tc);color:#fff}
+.captain-hero{border-radius:22px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.22)}
+.captain-hero .hero-ico{font-size:48px;line-height:1.1}
+.captain-hero h2{margin:6px 0 4px;font-size:25px}
+.captain-hero p{margin:4px 0 0;opacity:.94;font-size:15px}
+.captain-roll{
+  width:100%;padding:18px;font-size:20px;margin-top:16px;border-radius:18px;min-height:64px;
+  background:#fff;color:#1e293b;box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.wait-box{margin-top:16px;background:rgba(255,255,255,.2);padding:13px;border-radius:14px;font-weight:800;font-size:15px;line-height:1.5}
+.team-scores{margin-top:12px}
+.score-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.score-chip{display:flex;align-items:center;gap:6px;padding:8px 9px;border-radius:12px;background:#f8fafc;border:2px solid #e2e8f0;font-size:13px;min-height:44px}
+.score-chip.act{border-color:var(--tc);background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.score-chip .dot{font-size:17px}
+.score-chip .nm{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-chip b{color:var(--tc);font-size:15px}
+.tiny-title{font-size:13px;color:var(--navy)}
+/* ===== MODALS ===== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.68);
+  display:none;align-items:center;justify-content:center;padding:12px;
+}
+.modal-backdrop.on{display:flex}
+#localBackdrop{z-index:95;background:rgba(15,23,42,.6)}
+.modal{
+  width:min(680px,100%);max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#fffdf9;border-radius:24px;padding:20px;border:3px solid #f59e0b;
+  box-shadow:0 24px 60px rgba(0,0,0,.38);animation:popIn .24s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.modal.modal-led{width:min(1100px,96vw);padding:26px 32px;border-radius:28px}
+.modal.modal-led h2{font-size:clamp(24px,2.6vw,44px)}
+.modal.modal-led .quiz-opt{font-size:clamp(18px,1.65vw,30px);padding:18px 20px;min-height:68px}
+.modal.modal-led .feedback-box{font-size:clamp(17px,1.4vw,26px)}
+.modal.modal-led .btn-primary.big-btn{font-size:clamp(18px,1.4vw,26px);padding:16px 26px}
+.modal.modal-led .modal-tag{font-size:clamp(12px,1vw,17px);padding:5px 14px}
+.modal.modal-led .mem-card .m-ico{font-size:46px}
+.modal.modal-led .mem-card .m-lbl{font-size:19px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.tag-row{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.modal-tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900;background:var(--gold-soft);color:#92400e}
+.reward-badge{font-weight:900;color:#b45309;font-size:15px;white-space:nowrap}
+.reward-badge.move{color:#1d4ed8}
+.modal h2{margin:6px 0 8px;font-size:22px;line-height:1.35;color:#1e3a5f}
+.modal p{margin:6px 0;line-height:1.6}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.quiz-opt{
+  padding:14px 12px;background:#f8fafc;border:2px solid #cbd5e1;color:#1e293b;
+  font-size:16px;font-weight:800;text-align:left;border-radius:14px;min-height:54px;
+  display:flex;align-items:center;gap:8px;line-height:1.35;
+}
+.quiz-opt.ox{justify-content:center;font-size:19px}
+.quiz-opt:hover:not(:disabled){border-color:#2563eb;background:#eff6ff}
+.quiz-opt.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.quiz-opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.feedback-box{padding:11px 14px;border-radius:14px;font-size:15px;font-weight:800;margin:10px 0;line-height:1.5}
+.feedback-box.ok{background:#dcfce7;color:#166534;border:2px solid #86efac}
+.feedback-box.no{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5}
+.feedback-exp{font-weight:700;font-size:.92em;margin-top:5px;opacity:.95}
+.feedback-ref{font-weight:700;font-size:.78em;margin-top:2px;opacity:.75}
+.spectator-note{margin-top:8px;padding:10px 12px;border-radius:12px;background:#eff6ff;border:2px dashed #93c5fd;font-size:14px;font-weight:800;color:#1e40af;text-align:center}
+.arrive-note{margin:8px 0;padding:10px 12px;border-radius:12px;background:#eff6ff;border:2px solid #93c5fd;color:#1e3a8a;font-size:14px;font-weight:800}
+.timer-track{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0}
+.timer-fill{height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);transition:width .1s linear}
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+@media(max-width:680px){.mem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mem-card{
+  background:linear-gradient(180deg,#fff,#fef3c7);border:3px solid #f59e0b;border-radius:16px;
+  padding:12px 6px;text-align:center;color:#1e293b;box-shadow:0 6px 14px rgba(0,0,0,.1);min-height:96px;
+}
+.mem-card .m-num{font-size:12px;font-weight:900;color:#b45309;margin-bottom:3px}
+.mem-card .m-ico{font-size:32px;line-height:1.1}
+.mem-card .m-lbl{font-size:14px;font-weight:900;margin-top:3px}
+.mem-card.selected{background:#dbeafe;border-color:#2563eb;opacity:.65}
+button.mem-card{cursor:pointer;transition:transform .12s ease}
+button.mem-card:hover:not(:disabled){transform:translateY(-2px)}
+.mem-seq{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:34px;margin:6px 0}
+.mem-pill{background:#1e3a5f;color:#fff;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:16px 0 8px;min-height:210px}
+.pod-col{flex:1;max-width:130px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pod-ico{font-size:28px}
+.pod-name{font-weight:900;font-size:15px;margin:3px 0}
+.pod-bar{width:100%;border-radius:16px 16px 6px 6px;color:#fff;font-weight:900;padding:10px 6px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.pod-medal{font-size:12px}
+.pod-score{font-size:20px;margin-top:5px}
+.podium-row{margin-top:4px}
+.tile-desc{font-size:17px}
+.tile-reward{color:#b45309;font-weight:900;font-size:16px}
+/* settings modal */
+.fld{display:block;margin:10px 0;font-size:13px;font-weight:800;color:#334155}
+.fld span{display:block;margin-bottom:4px}
+.fld small{font-weight:600;color:var(--muted)}
+.fld input{width:100%;padding:11px 12px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;background:#fff;color:#0f172a}
+.fld input:focus{outline:none;border-color:#2563eb}
+.fld .row{display:flex;gap:6px}
+.fld .row input{flex:1}
+.conn-state{padding:9px 12px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-size:13px;font-weight:800;margin:8px 0}
+.conn-state.ok{background:#dcfce7;border-color:#86efac;color:#166534}
+.conn-state.no{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.settings-msg{font-size:13px;font-weight:800;margin:8px 0;min-height:18px;line-height:1.5}
+.settings-msg.ok{color:#166534}
+.settings-msg.no{color:#b91c1c}
+.link-box{margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1}
+.link-grid{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.link-row{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:5px 8px;font-size:12px}
+.link-row .lbl{font-weight:900;white-space:nowrap;min-width:74px}
+.link-row .url{flex:1;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+.link-row button{padding:4px 9px;font-size:12px;min-height:34px;border-radius:8px;white-space:nowrap}
+.qr-wrap{margin-top:8px;text-align:center}
+.qr-wrap svg{width:min(300px,78vw);height:auto;display:block;margin:6px auto;border:1px solid #e2e8f0;border-radius:12px;padding:6px;background:#fff}
+.qr-title{font-size:13px;font-weight:900;color:var(--navy)}
+.qr-url{font-size:10px;color:#64748b;word-break:break-all}
+.warn-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #fbbf24;font-size:12.5px;line-height:1.6}
+code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
+/* Toast & Confetti */
+.toast{
+  position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(90px);
+  z-index:100;background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;
+  font-size:14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transition:transform .25s ease;pointer-events:none;max-width:92vw;text-align:center;
+}
+.toast.on{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+/* Responsive */
+@media(max-width:980px){
+  .board-layout{grid-template-columns:1fr}
+  .side-panel{flex-direction:row;flex-wrap:wrap;overflow:visible}
+  .side-panel .panel-card{flex:1 1 200px}
+  .log-panel{flex-basis:100%}
+  .log-list{max-height:120px}
+  .host-grid{grid-template-columns:1fr}
+  #viewBoard.on{height:auto;min-height:0}
+  .board-grid{grid-template-rows:repeat(6,minmax(66px,auto));aspect-ratio:auto}
+  .board-wrap{min-height:460px}
+  .center-arena{grid-column:2/6;grid-row:2/6}
+}
+@media(max-width:680px){
+  .topbar{padding:6px 8px;gap:4px}
+  .brand h1{display:none}
+  .brand-badge{font-size:11px;padding:2px 6px}
+  .room-pill{display:none}
+  .mode-switch button{padding:6px 10px;font-size:12px;min-height:44px}
+  .icon-btn{padding:6px 8px;min-width:44px;min-height:44px}
+  .conn-pill{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+  .view{padding:8px}
+  .board-grid{gap:3px;grid-template-rows:repeat(6,minmax(58px,auto))}
+  .tile{padding:4px 1px 16px;border-radius:9px}
+  .tile-tag{display:none}
+  .tile-num{top:2px;left:3px;font-size:8px}
+  .tile-ico{font-size:17px;margin-top:4px}
+  .tile-name{font-size:9px}
+  .tile-pts{font-size:8px;padding:0 4px}
+  .pawn{width:14px;height:14px;font-size:8px;border-width:1.5px}
+  .center-arena{padding:8px 6px}
+  .arena-title{font-size:11px;padding:3px 9px}
+  .turn-banner{font-size:13px;padding:4px 10px}
+  .die{width:42px;height:42px;padding:6px;border-radius:11px}
+  .pip{width:6px;height:6px}
+  .dice-sum{font-size:13px;padding:3px 9px}
+  .btn-primary{padding:9px 14px;font-size:13px}
+  .btn-navy,.btn-soft{padding:9px 10px;font-size:12px}
+  .quiz-opts{grid-template-columns:1fr}
+  .modal{padding:16px;border-radius:20px}
+  .modal h2{font-size:19px}
+  .host-controls{grid-template-columns:1fr}
+  .link-row .url{max-width:110px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ico">⛺</span>
+    <span class="brand-badge">유초등부</span>
+    <h1>약속의 땅으로</h1>
+  </div>
+  <nav class="mode-switch" role="tablist" aria-label="화면 전환">
+    <button type="button" id="mBoard" class="on" onclick="setView('board')">📺 말판</button>
+    <button type="button" id="mHost" onclick="setView('host')">🎤 사회자</button>
+    <button type="button" id="mTeam" onclick="setView('team')">📱 팀장</button>
+  </nav>
+  <div class="top-utils">
+    <span class="conn-pill" id="connPill" onclick="openSettings()" title="동기화 상태 · 누르면 멀티 기기 설정">🟢 로컬</span>
+    <span class="room-pill" id="roomPill">방 코드 7421</span>
+    <button type="button" class="icon-btn" id="soundBtn" onclick="toggleSound()" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">🔊</button>
+    <button type="button" class="icon-btn" id="remoteBtn" onclick="openSettings()" title="멀티 기기 설정" aria-label="멀티 기기 설정">🌐</button>
+    <button type="button" class="icon-btn" onclick="openHelp()" title="진행 안내" aria-label="진행 안내">❓</button>
+  </div>
+</header>
+
+<!-- ===== 1. BOARD VIEW ===== -->
+<main id="viewBoard" class="view on">
+  <div class="board-layout">
+    <aside class="side-panel">
+      <div class="panel-card round-box">
+        <div>
+          <small>진행 라운드</small>
+          <strong id="roundLabel">1 / 6</strong>
+        </div>
+        <span class="round-badge" id="phaseBadge">진행 중</span>
+      </div>
+      <div class="panel-card team-panel">
+        <div class="panel-title"><b>⛺ 4개 진영 점수판</b><small style="color:var(--muted);font-weight:700">실시간</small></div>
+        <div class="team-list" id="teamList"></div>
+      </div>
+      <div class="panel-card log-panel">
+        <b style="font-size:12.5px">📜 최근 여정 기록</b>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </aside>
+    <section class="board-wrap">
+      <div class="board-grid" id="boardGrid">
+        <div class="center-arena">
+          <div class="center-bg" aria-hidden="true">
+            <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f7d9a0"/><stop offset="0.55" stop-color="#f0b86e"/><stop offset="1" stop-color="#d98e4a"/>
+                </linearGradient>
+                <linearGradient id="mSea" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2f7fb5"/><stop offset="1" stop-color="#174a73"/>
+                </linearGradient>
+                <linearGradient id="mLand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e8c987"/><stop offset="1" stop-color="#c99a55"/>
+                </linearGradient>
+                <linearGradient id="mGreen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#9cc97a"/><stop offset="1" stop-color="#4f8f4a"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="480" fill="url(#mSky)"/>
+              <circle cx="690" cy="70" r="38" fill="#fff3c4" opacity="0.9"/>
+              <path d="M0,210 L90,120 L160,190 L250,110 L340,200 L420,150 L520,205 L800,170 L800,480 L0,480 Z" fill="#b98b5e" opacity="0.5"/>
+              <path d="M0,255 Q140,215 280,250 T560,245 T800,255 L800,480 L0,480 Z" fill="url(#mLand)"/>
+              <path d="M290,480 Q270,340 340,280 Q410,235 490,275 Q555,315 535,480 Z" fill="url(#mSea)" opacity="0.92"/>
+              <path d="M412,480 Q408,380 418,290 Q428,380 426,480 Z" fill="#f7e3b5" opacity="0.95"/>
+              <path d="M555,270 Q650,205 800,225 L800,480 L555,480 Q588,370 555,270 Z" fill="url(#mGreen)" opacity="0.9"/>
+              <path d="M592,250 Q578,330 604,400 T584,480" fill="none" stroke="#3f8fc4" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+              <path d="M125,315 C180,300 220,290 300,300 S380,340 420,330 S500,285 575,310 S640,325 690,320" fill="none" stroke="#7c2d12" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.8"/>
+              <g font-family="sans-serif" font-weight="800" font-size="19" fill="#fffaf0" text-anchor="middle" paint-order="stroke" stroke="#3b2412" stroke-width="5" stroke-linejoin="round">
+                <circle cx="125" cy="315" r="12" fill="#dc2626"/><text x="125" y="282">고센(애굽)</text>
+                <circle cx="300" cy="300" r="12" fill="#2563eb"/><text x="268" y="268">홍해</text>
+                <circle cx="420" cy="330" r="12" fill="#d97706"/><text x="420" y="297">시내산</text>
+                <circle cx="575" cy="310" r="12" fill="#7c3aed"/><text x="602" y="278">요단강</text>
+                <circle cx="690" cy="320" r="14" fill="#16a34a"/><text x="685" y="288">약속의 땅</text>
+              </g>
+            </svg>
+          </div>
+          <div class="center-scrim"></div>
+          <div class="center-top">
+            <div class="arena-title">✨ 출애굽 성경 보드게임 · 약속의 땅으로</div><br>
+            <div class="turn-banner" id="turnBanner">유다 진영 차례! 주사위를 굴려요</div>
+          </div>
+          <div class="center-mid">
+            <div class="dice-stage">
+              <div class="die" id="die1"></div>
+              <div class="die" id="die2"></div>
+              <div class="dice-sum" id="diceSum">🎲 준비!</div>
+            </div>
+          </div>
+          <div class="center-bot">
+            <div class="arena-actions">
+              <button type="button" class="btn-primary" id="btnRollBoard" onclick="rollDice()">🎲 주사위 2개 굴리기!</button>
+              <button type="button" class="btn-soft" onclick="undoLast()" id="btnUndoBoard">↩️ 되돌리기</button>
+            </div>
+            <div class="arena-hint" id="arenaHint">같은 PC에서는 새 탭으로 #host · #team=0~3 을 열면 실시간으로 함께 움직여요! (다른 기기는 🌐 설정)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== 2. HOST VIEW ===== -->
+<main id="viewHost" class="view">
+  <div class="host-grid">
+    <div class="panel-card host-main">
+      <h2>🎤 사회자 컨트롤러</h2>
+      <div class="host-status" id="hostStatus">로딩 중...</div>
+      <button type="button" class="btn-primary big-btn" id="btnRollHost" onclick="rollDice()">🎲 현재 팀 주사위 굴리기</button>
+      <div class="host-row">
+        <button type="button" class="btn-navy" onclick="nextTurn()">⏭️ 다음 팀으로</button>
+        <button type="button" class="btn-soft" onclick="openManualQuiz('mc')">❓ 객관식 퀴즈</button>
+        <button type="button" class="btn-soft" onclick="openManualQuiz('ox')">⭕ OX 퀴즈</button>
+      </div>
+      <div class="host-row">
+        <button type="button" class="btn-soft" onclick="startMemoryGame(S.turn)">🧠 7초 순서 기억하기</button>
+        <button type="button" class="btn-soft" onclick="openRandomChance(S.turn)">🎁 찬스 카드 뽑기</button>
+        <button type="button" class="btn-soft" onclick="undoLast()" id="btnUndoHost">↩️ 되돌리기</button>
+      </div>
+      <div class="host-row">
+        <button type="button" class="btn-green" onclick="showPodium()">🏆 시상식 보기</button>
+        <button type="button" class="btn-soft" onclick="openTeamNames()">✏️ 팀 이름 변경</button>
+        <button type="button" class="btn-soft" onclick="toggleSound()" id="hostSoundBtn">🔊 소리 켜짐</button>
+        <button type="button" class="btn-danger" onclick="confirmReset()">🔄 처음부터 다시</button>
+      </div>
+      <div class="host-round">
+        <span>총 라운드</span>
+        <button type="button" onclick="changeMaxRounds(-1)" aria-label="총 라운드 줄이기">−</button>
+        <b id="hostMaxRounds">6</b>
+        <button type="button" onclick="changeMaxRounds(1)" aria-label="총 라운드 늘리기">+</button>
+        <span class="sep"></span>
+        <span>현재 라운드</span>
+        <button type="button" onclick="changeRound(-1)" aria-label="현재 라운드 줄이기">−</button>
+        <b id="hostRound">1</b>
+        <button type="button" onclick="changeRound(1)" aria-label="현재 라운드 늘리기">+</button>
+      </div>
+      <div id="hostAdjList"></div>
+      <div class="host-xlinks">
+        <b style="font-size:14px">📺 다른 화면으로 열기 (실시간 동기화)</b>
+        <div class="host-row" style="margin-top:6px">
+          <button type="button" class="btn-soft" onclick="openPop('board')">말판 새 창</button>
+          <button type="button" class="btn-soft" onclick="openPop('team=0')">유다 팀장</button>
+          <button type="button" class="btn-soft" onclick="openPop('team=1')">르우벤 팀장</button>
+          <button type="button" class="btn-soft" onclick="openPop('team=2')">에브라임 팀장</button>
+          <button type="button" class="btn-soft" onclick="openPop('team=3')">단 팀장</button>
+          <button type="button" class="btn-soft" onclick="openSettings()">🌐 멀티 기기 · QR</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-card host-mission-panel">
+      <div class="host-mission-head">
+        <h2>🎯 현재 미션 (사회자 전용)</h2>
+        <button type="button" class="btn-soft sm" onclick="hostRevealToggle()" id="hostRevealBtn">👁️ 정답 보기</button>
+      </div>
+      <div id="hostMission"></div>
+      <div id="hostReveal" class="host-reveal"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== 3. TEAM LEADER VIEW ===== -->
+<main id="viewTeam" class="view">
+  <div class="team-ctrl">
+    <div class="team-picker" id="teamPicker"></div>
+    <div id="captainCard"></div>
+    <div class="panel-card team-scores" id="teamScoreStrip"></div>
+  </div>
+</main>
+
+<!-- SHARED MISSION MODAL (모든 화면에 같은 미션이 뜬다) -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- LOCAL MODAL (설정·도움말·확인 창 — 이 기기에만) -->
+<div class="modal-backdrop" id="localBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="localContent"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* =====================================================================
+   약속의 땅으로 — 유초등부 성경 부루마블 (v2 업그레이드)
+   - 100% 자급자족 단일 HTML: 외부 CDN·스크립트·폰트 없음 (전부 인라인)
+   - 같은 기기: BroadcastChannel + localStorage 실시간 동기화
+   - 다른 기기(선택): Firebase RTDB REST(fetch PUT/GET) + EventSource(SSE) + 폴링
+   - 모든 화면(말판/사회자/팀장)이 같은 미션(S.modal)을 보고 직접 조작 가능
+   ===================================================================== */
+
+/* ---------- 1. 데이터 ---------- */
+const TEAMS_META = [
+  { id:0, name:'유다',     dir:'동쪽 진영', color:'#dc2626', bg:'#fee2e2', icon:'🦁' },
+  { id:1, name:'르우벤',   dir:'남쪽 진영', color:'#2563eb', bg:'#dbeafe', icon:'🌊' },
+  { id:2, name:'에브라임', dir:'서쪽 진영', color:'#16a34a', bg:'#dcfce7', icon:'🌿' },
+  { id:3, name:'단',       dir:'북쪽 진영', color:'#d97706', bg:'#fef3c7', icon:'🦅' },
+];
+
+// 20칸: 0=출발(고센 땅) → 시계 반대 방향? (GRID_POS: 아래줄 왼→오, 오른쪽 위로, 위줄 오→왼, 왼쪽 아래로)
+// 칸의 보상은 모두 이 데이터의 amount/move에서 직접 읽어 지급한다(표시 pts는 아래 tilePts()로만 생성).
+const TILES = [
+  { name:'고센 땅 출발', ico:'🏕️', type:'corner', act:'start', tag:'출발', amount:100,  desc:'출발점을 지나거나 도착할 때마다 하나님께서 돌봐 주셔서 +100달란트!' },
+  { name:'모세의 지팡이', ico:'🪄', type:'bonus',  tag:'축복', amount:100,  desc:'하나님의 능력! +100달란트를 받아요.' },
+  { name:'성경 퀴즈',     ico:'❓', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 정답을 맞히면 +150달란트!' },
+  { name:'유월절 어린양', ico:'🐑', type:'chance', tag:'찬스', desc:'축복 또는 시련 찬스 카드를 뽑아요!' },
+  { name:'구름기둥 길',   ico:'☁️', type:'bonus',  move:1, tag:'점프', desc:'하나님의 인도! 한 칸 더 앞으로 이동하고, 도착한 칸의 미션도 이어가요.' },
+  { name:'홍해 기적',     ico:'🌊', type:'corner', tag:'명소', amount:150,  desc:'바다가 갈라지는 기적! +150달란트를 얻어요.' },
+  { name:'마라의 쓴물',   ico:'💧', type:'trial',  tag:'시련', amount:-50,  desc:'불평하지 않고 기도해요! (잠깐 쉬기 -50)' },
+  { name:'엘림 오아시스', ico:'🌴', type:'bonus',  tag:'휴식', amount:120,  desc:'시원한 샘과 종려나무! +120달란트!' },
+  { name:'만나와 메추라기', ico:'🍞', type:'chance', tag:'찬스', desc:'하늘에서 내려온 양식! 찬스 카드 뽑기!' },
+  { name:'성경 OX 퀴즈',  ico:'⭕', type:'quiz',   qkind:'ox', tag:'퀴즈', amount:120, desc:'O·X 퀴즈에 도전해요! 정답을 맞히면 +120달란트!' },
+  { name:'시내산 십계명', ico:'📜', type:'corner', tag:'명소', amount:200,  desc:'하나님의 말씀을 받았어요! +200달란트!' },
+  { name:'7초 기억하기',  ico:'🧠', type:'memory', tag:'미니게임', amount:200, desc:'7초 동안 순서를 기억하고 맞히면 +200달란트!' },
+  { name:'반석의 샘물',   ico:'⛲', type:'bonus',  tag:'축복', amount:100,  desc:'목마른 백성에게 주신 물! +100달란트!' },
+  { name:'황금열쇠 찬스', ico:'🗝️', type:'chance', tag:'찬스', desc:'놀라운 반전이 숨어 있는 찬스 카드!' },
+  { name:'성경 퀴즈',     ico:'📖', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 정답을 맞히면 +150달란트!' },
+  { name:'요단강 건너기', ico:'✨', type:'corner', tag:'명소', amount:150,  desc:'믿음으로 요단강을 건넜어요! +150달란트!' },
+  { name:'열두 돌 기념비', ico:'🪨', type:'bonus',  tag:'축복', amount:120,  desc:'기적을 잊지 않아요! +120달란트!' },
+  { name:'불기둥 밤길',   ico:'🔥', type:'chance', tag:'찬스', desc:'어두운 밤을 지켜 주는 불기둥 찬스!' },
+  { name:'여리고성 행진', ico:'🎺', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:180, desc:'큰 소리로 정답을 외쳐요! 정답을 맞히면 +180달란트!' },
+  { name:'가나안 열매',   ico:'🍇', type:'memory', tag:'미니게임', amount:200, desc:'약속의 땅 축복 미니게임! 성공하면 +200달란트!' },
+];
+
+// 6x6 테두리 위치(1-indexed row/col). 0번 = 왼쪽 아래(6,1).
+const GRID_POS = [
+  [6,1],[6,2],[6,3],[6,4],[6,5],[6,6], // 아래줄 왼→오
+  [5,6],[4,6],[3,6],[2,6],             // 오른쪽 아래→위
+  [1,6],[1,5],[1,4],[1,3],[1,2],[1,1], // 위줄 오→왼
+  [2,1],[3,1],[4,1],[5,1],             // 왼쪽 위→아래
+];
+
+// 객관식 32문항 (4지선다 · 정답 번호 0/1/2/3 각 8문항 · 개역개정 기준)
+const QUIZ_MC = [
+  { q:'하나님께서 이스라엘 백성을 애굽에서 이끌어 내도록 부르신 지도자는 누구일까요?', opts:['모세','다윗','노아','베드로'], ans:0, exp:'하나님은 호렙산 떨기나무 불꽃 가운데서 모세를 부르셨어요.', ref:'출애굽기 3장' },
+  { q:'하나님께서 모세를 부르실 때 불꽃이 타고 있었지만 타지 않았던 나무는 무엇일까요?', opts:['떨기나무','무화과나무','종려나무','감람나무'], ans:0, exp:'호렙산 떨기나무 불꽃 가운데서 모세에게 말씀하셨어요.', ref:'출애굽기 3:2' },
+  { q:'이스라엘 백성이 홍해 앞에 이르렀을 때 바다는 어떻게 되었을까요?', opts:['얼어붙었다','두 갈래로 갈라졌다','사라졌다','줄어들기만 했다'], ans:1, exp:'모세가 지팡이를 바다 위로 내밀자 바다가 갈라졌어요.', ref:'출애굽기 14:21' },
+  { q:'마라에서 쓴 물을 단 물로 바꾸신 방법은 무엇일까요?', opts:['소금을 뿌렸다','그냥 기다리게 하셨다','한 나무를 물에 던지게 하셨다','돌로 막으셨다'], ans:2, exp:'모세가 부르짖자 하나님이 한 나무를 가리키셨어요.', ref:'출애굽기 15:25' },
+  { q:'엘림 오아시스에는 샘과 종려나무가 각각 몇 개 있었을까요?', opts:['샘 7개, 종려나무 12그루','샘 10개, 종려나무 10그루','샘 3개, 종려나무 40그루','샘 12개, 종려나무 70그루'], ans:3, exp:'물샘 열둘과 종려나무 일흔 그루가 있었어요.', ref:'출애굽기 15:27' },
+  { q:'광야에서 하나님께서 매일 아침 하늘에서 내려 주신 양식의 이름은 무엇일까요?', opts:['만나','떡','포도','보리빵'], ans:0, exp:'하얀 씨 같은 만나를 아침마다 내려 주셨어요.', ref:'출애굽기 16:14-15' },
+  { q:'광야에서 저녁이 되면 진영으로 올라와 백성을 덮은 고기는 무엇일까요?', opts:['양고기','메추라기','물고기','닭고기'], ans:1, exp:'저녁에는 메추라기가, 아침에는 만나가 내렸어요.', ref:'출애굽기 16:13' },
+  { q:'모세가 지팡이로 반석을 쳤을 때 물이 나온 곳은 어디일까요?', opts:['시내산','느보산','호렙산','감람산'], ans:2, exp:'하나님이 호렙산 반석에서 물이 나오게 하셨어요.', ref:'출애굽기 17:6' },
+  { q:'아말렉과 싸울 때 모세가 손을 들면 이스라엘이 이겼어요. 모세의 두 손을 붙들어 준 사람은 누구일까요?', opts:['여호수아와 갈렙','나답과 아비후','미리암과 엘리사벳','아론과 훌'], ans:3, exp:'아론과 훌이 모세의 양손을 붙들어 주었어요.', ref:'출애굽기 17:12' },
+  { q:'이스라엘 백성을 이끌고 시내 광야로 가는 모세를 맞이한 미디안 제사장 이드로는 모세의 누구일까요?', opts:['장인','아버지','형','사촌'], ans:0, exp:'이드로는 모세의 장인이에요.', ref:'출애굽기 18:1' },
+  { q:'이스라엘 백성은 애굽을 나온 뒤 몇 번째 달 초하루에 시내 광야에 이르렀을까요?', opts:['첫 번째 달','세 번째 달','일곱 번째 달','열두 번째 달'], ans:1, exp:'출애굽한 지 셋째 달 초하루에 시내 광야에 이르렀어요.', ref:'출애굽기 19:1' },
+  { q:'하나님께서 십계명을 주신 산은 어디일까요?', opts:['감람산','갈멜산','시내산','아라랏산'], ans:2, exp:'시내산에서 하나님께서 십계명을 주셨어요.', ref:'출애굽기 19-20장' },
+  { q:'십계명의 첫 번째 계명은 무엇일까요?', opts:['살인하지 말라','안식일을 지키라','부모를 공경하라','너는 나 외에는 다른 신들을 네게 두지 말라'], ans:3, exp:'"너는 나 외에는 다른 신들을 네게 두지 말라"가 첫 계명이에요.', ref:'출애굽기 20:3' },
+  { q:'십계명 가운데 부모와 관련된 계명은 무엇일까요?', opts:['네 부모를 공경하라','부모보다 친구를 사랑하라','부모의 말을 모두 따르라','부모에게 예물을 드리라'], ans:0, exp:'하나님은 "네 부모를 공경하라"고 하셨어요.', ref:'출애굽기 20:12' },
+  { q:'시내산 아래에서 아론이 백성의 요구를 따라 만든 우상은 무엇일까요?', opts:['황금 독수리','금송아지','은 뱀','돌 기둥'], ans:1, exp:'아론은 금을 녹여 송아지 형상을 만들었어요.', ref:'출애굽기 32:4' },
+  { q:'하나님께서 이스라엘 백성에게 성막을 짓게 하신 이유는 무엇일까요?', opts:['적을 가두려고','왕궁을 짓기 위해','그들 가운데 거하시려고','보물을 보관하려고'], ans:2, exp:'"내가 그들 중에 거할 성소를 그들에게 짓게 하라" 하셨어요.', ref:'출애굽기 25:8' },
+  { q:'가나안 땅을 정탐한 열두 사람 가운데 "올라가서 차지하자"고 믿음으로 말한 사람은 누구일까요?', opts:['아론과 훌','모세와 미리암','나답과 아비후','여호수아와 갈렙'], ans:3, exp:'여호수아와 갈렙만 하나님을 믿고 담대히 말했어요.', ref:'민수기 13:30, 14:6-9' },
+  { q:'하나님께서 이스라엘 백성이 불신앙으로 광야에서 떠돌게 하신 기간은 몇 년일까요?', opts:['40년','10년','70년','100년'], ans:0, exp:'한 해에 하루씩, 40년 동안 광야를 지나게 하셨어요.', ref:'민수기 14:33-34' },
+  { q:'광야에서 뱀에게 물려 죽게 된 백성을 살리기 위해 모세가 장대에 높이 단 것은 무엇일까요?', opts:['나무 십자가','놋뱀','돌판','횃불'], ans:1, exp:'놋으로 만든 뱀을 장대에 달자, 그것을 본 사람이 살았어요.', ref:'민수기 21:9' },
+  { q:'모세가 약속의 땅 가나안을 바라본 산은 어디일까요?', opts:['시내산','호렙산','느보산','감람산'], ans:2, exp:'모세는 느보산에서 가나안을 바라보았어요.', ref:'신명기 34:1-4' },
+  { q:'여리고 성을 정탐하러 간 정탐꾼들을 자기 집에 숨겨 준 여인은 누구일까요?', opts:['미리암','드보라','룻','기생 라합'], ans:3, exp:'기생 라합이 정탐꾼들을 숨겨 주고 하나님을 믿었어요.', ref:'여호수아 2:1-4' },
+  { q:'여리고 성을 함락할 때 하나님께서 이스라엘 백성에게 하게 하신 일은 무엇일까요?', opts:['성 앞에서 기도만 하고 돌아갔다','성벽을 사다리로 올라갔다','7일 내내 굶으며 앉아 있었다','6일 동안 매일 한 바퀴, 7일째 일곱 바퀴를 돌며 외쳤다'], ans:3, exp:'6일 동안 매일 한 바퀴, 7일째 일곱 바퀴를 돌고 외치자 성이 무너졌어요.', ref:'여호수아 6:3-5, 14-16' },
+  { q:'이스라엘 백성이 요단강을 건넌 뒤 기적을 기억하려고 세운 돌은 몇 개일까요?', opts:['12개','7개','4개','40개'], ans:0, exp:'12지파를 대표하는 열두 돌을 길갈에 세웠어요.', ref:'여호수아 4:2-8' },
+  { q:'여호수아가 기브온을 도우려고 싸울 때 해와 달에게 일어난 일은 무엇일까요?', opts:['해가 지고 달이 떴다','해가 기브온 위에 머물러 멈추었다','해가 사라졌다','해가 빨리 졌다'], ans:1, exp:'해가 기브온 위에 머물러 이스라엘이 이겼어요.', ref:'여호수아 10:12-13' },
+  { q:'가나안에 들어간 정탐꾼들이 에스골 골짜기에서 가져온 열매는 무엇일까요?', opts:['올리브와 밀','사과와 배','포도 한 송이와 석류와 무화과','대추와 감'], ans:2, exp:'둘이 막대기에 꿴 포도 한 송이를 메고 왔어요.', ref:'민수기 13:23' },
+  { q:'야곱의 가족이 애굽에서 살게 된 땅의 이름은 무엇일까요?', opts:['고센 땅','마라 땅','엘림 땅','시내 땅'], ans:0, exp:'요셉의 가족은 고센 땅에 살았어요.', ref:'창세기 47:6' },
+  { q:'이스라엘 백성이 애굽에서 살던 세월은 모두 몇 년이었을까요?', opts:['40년','430년','120년','1,000년'], ans:1, exp:'이스라엘 자손이 애굽에 거주한 지 430년이었어요.', ref:'출애굽기 12:40-41' },
+  { q:'하나님께서 애굽에 내리신 열 가지 재앙 가운데 첫 번째 재앙은 무엇일까요?', opts:['어둠','우박','나일 강 물이 피로 변함','메뚜기'], ans:2, exp:'첫 재앙은 나일 강물이 피로 변한 것이었어요.', ref:'출애굽기 7:20-21' },
+  { q:'열 가지 재앙 가운데 마지막 열 번째 재앙은 무엇일까요?', opts:['개구리 떼','파리 떼','가축의 죽음','애굽의 장자들이 죽음'], ans:3, exp:'마지막 재앙으로 애굽의 장자들이 죽었어요.', ref:'출애굽기 12:29-30' },
+  { q:'유월절 밤에 이스라엘 가정은 무엇을 문설주와 인방에 발랐을까요?', opts:['기름','어린양의 피','물','포도주'], ans:1, exp:'어린양의 피를 문에 바르고 구원받았어요.', ref:'출애굽기 12:7, 13' },
+  { q:'라합이 정탐꾼들에게 창에 매달아 표로 삼으라고 한 줄의 색깔은 무엇일까요?', opts:['파란색','흰색','보라색','다홍색'], ans:3, exp:'라합은 다홍색 줄을 창에 매달아 자기 집을 표시했어요.', ref:'여호수아 2:18' },
+  { q:'이스라엘 백성이 요단강을 건널 때 가장 먼저 물에 발을 담근 사람들은 누구일까요?', opts:['군인들','여호수아와 갈렙','언약궤를 멘 제사장들','모세의 아들들'], ans:2, exp:'언약궤를 멘 제사장들의 발이 물에 들어가자 강물이 멈추었어요.', ref:'여호수아 3:13-16' },
+];
+
+// OX 12문항 (정답 0=O, 1=X · O 6문항 / X 6문항)
+const QUIZ_OX = [
+  { q:'하나님은 이스라엘 백성을 인도하실 때 낮에는 구름기둥, 밤에는 불기둥으로 함께하셨다.', ans:0, exp:'맞아요! 낮에는 구름기둥, 밤에는 불기둥으로 인도하셨어요.', ref:'출애굽기 13:21' },
+  { q:'모세는 시내산에서 하나님께 십계명을 받았다.', ans:0, exp:'맞아요! 시내산에서 십계명을 받았어요.', ref:'출애굽기 20장, 24:12' },
+  { q:'이스라엘 백성은 홍해를 배를 타고 건넜다.', ans:1, exp:'아니에요! 하나님께서 바다를 갈라 마른 땅으로 건너게 하셨어요.', ref:'출애굽기 14:22, 29' },
+  { q:'하나님께서 시내산에서 모세에게 주신 계명은 모두 다섯 가지이다.', ans:1, exp:'아니에요! 십계명, 곧 열 가지 계명을 주셨어요.', ref:'출애굽기 20:1-17' },
+  { q:'하나님은 광야에서 이스라엘 백성에게 하늘에서 만나를 내려 먹이셨다.', ans:0, exp:'맞아요! 아침마다 하늘에서 만나를 내려 주셨어요.', ref:'출애굽기 16:14-15' },
+  { q:'이스라엘 백성은 광야에서 10년 동안 떠돌았다.', ans:1, exp:'아니에요! 불신앙으로 40년 동안 광야를 지났어요.', ref:'민수기 14:33-34' },
+  { q:'여호수아와 갈렙은 가나안 땅에 올라가서 그 땅을 차지할 수 있다고 믿음으로 말했다.', ans:0, exp:'맞아요! 두 사람만 하나님을 믿고 담대히 말했어요.', ref:'민수기 13:30, 14:6-9' },
+  { q:'여리고 성을 정탐하러 간 정탐꾼들을 숨겨 준 사람은 미리암이다.', ans:1, exp:'아니에요! 여리고의 기생 라합이 정탐꾼들을 숨겨 주었어요.', ref:'여호수아 2:1-4' },
+  { q:'이스라엘 백성은 요단강을 건넌 뒤 기념으로 열두 돌을 세웠다.', ans:0, exp:'맞아요! 열두 지파를 대표하는 돌을 길갈에 세웠어요.', ref:'여호수아 4:2-8' },
+  { q:'모세는 약속의 땅 가나안에 들어가서 그 땅을 차지했다.', ans:1, exp:'아니에요! 모세는 느보산에서 가나안을 바라보았고, 여호수아가 이끌고 들어갔어요.', ref:'신명기 34:1-6' },
+  { q:'여호수아는 "나와 내 집은 여호와를 섬기겠노라"고 말했다.', ans:0, exp:'맞아요! 여호수아의 유명한 결단이에요.', ref:'여호수아 24:15' },
+  { q:'가나안 정탐꾼 열둘은 모두 같은 말로 가나안을 정복하자고 했다.', ans:1, exp:'아니에요! 열 명은 두려워했고, 여호수아와 갈렙만 담대히 말했어요.', ref:'민수기 13:31-33, 14:6-9' },
+];
+const OX_OPTS = ['O (맞다)', 'X (아니다)'];
+
+// 찬스 카드 9종 — 점수/이동/추가턴을 데이터(effects)로 선언하고 applyChanceCard가 해석한다.
+// move가 있는 카드는 모두 applyMove()를 통해 출발점 통과 보너스(+100)와 도착 칸 미션을 처리한다.
+const CHANCE_CARDS = [
+  { id:'manna',   kind:'ok', title:'만나가 쏟아졌어요! 🍞', text:'하나님께서 풍성한 양식을 주셨어요! 지금 바로 +150달란트!', score:{team:150} },
+  { id:'pillar',  kind:'ok', title:'불기둥 고속도로! 🔥', text:'하나님의 인도로 힘차게 출발! 2칸 앞으로 이동 +80달란트!', score:{team:80}, move:2 },
+  { id:'quail',   kind:'ok', title:'메추라기 잔치! 🎉', text:'함께 나누면 기쁨 두 배! 우리 팀뿐 아니라 모든 팀이 +50달란트!', score:{all:50} },
+  { id:'staff',   kind:'ok', title:'아론의 지팡이! 🪄', text:'한 번 더 도전할 기회를 얻었어요! +100달란트 + 추가 턴!', score:{team:100}, extraTurn:true },
+  { id:'wind',    kind:'no', title:'광야의 바람… 💨', text:'모래바람이 불어왔어요! 잠깐 숨 고르기 (1칸 뒤로 이동).', move:-1 },
+  { id:'share',   kind:'ok', title:'사랑의 나눔 ❤️', text:'1등 팀이 아니면 기쁨의 응원 보너스 +120달란트! (1등이면 +60)', score:{top:60, notTop:120} },
+  { id:'trumpet', kind:'ok', title:'찬양의 나팔소리! 🎺', text:'다 함께 "할렐루야!" 외치면 +130달란트!', score:{team:130} },
+  { id:'cloud',   kind:'ok', title:'구름기둥 산책! ☁️', text:'구름기둥을 따라 3칸 앞으로 이동! 도착한 칸의 미션도 이어서!', move:3 },
+  { id:'jordan',  kind:'ok', title:'요단강 물길! 🌊', text:'물이 끊어진 요단강 길을 따라 5칸 앞으로! 도착한 칸의 미션도 이어서!', move:5 },
+];
+
+const MEM_ITEMS = [
+  { ico:'🌊', label:'홍해' },
+  { ico:'🔥', label:'불기둥' },
+  { ico:'🍞', label:'만나' },
+  { ico:'🪨', label:'열두 돌' },
+  { ico:'📜', label:'십계명' },
+  { ico:'🎺', label:'여리고성' },
+  { ico:'🐑', label:'어린양' },
+  { ico:'🌴', label:'엘림' },
+];
+
+const TILE_COUNT = 20;
+const START_TILE = 0;
+const MAX_CHAIN = 2;
+const MAX_HISTORY = 30;
+const QUIZ_TIME_MS = 7000;
+
+const STORE_KEY = 'promised-land-state-v2';
+const CFG_KEY = 'promised-land-cfg-v2';
+const SOUND_KEY = 'promised-land-sound-v2';
+const CHAN_NAME = 'promised-land-chan-v2';
+const RTDB_NS = 'promised-land-game-v1';
+
+/* ---------- 2. 작은 도우미 ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
+  });
+}
+function teamMeta(i){ return TEAMS_META[i] || TEAMS_META[0]; }
+function teamName(i){ return (S && S.teams && S.teams[i] && S.teams[i].name) ? S.teams[i].name : TEAMS_META[i].name; }
+function tilePts(t){
+  if(t.type === 'chance') return '카드';
+  if(t.move != null) return (t.move > 0 ? '+' : '') + t.move + '칸';
+  return (t.amount > 0 ? '+' : '') + t.amount;
+}
+function tilePtsClass(t){
+  if(t.type === 'chance') return 'card';
+  if(t.move != null) return 'move';
+  return (t.amount < 0) ? 'minus' : 'plus';
+}
+function tileTypeLabel(t){
+  if(t.type === 'quiz') return t.qkind === 'ox' ? 'O·X 퀴즈 칸' : '객관식 퀴즈 칸';
+  if(t.type === 'chance') return '찬스 카드 칸';
+  if(t.type === 'memory') return '7초 순간기억 미니게임 칸';
+  if(t.type === 'bonus') return t.move != null ? '이동(점프) 칸' : '축복 칸';
+  if(t.type === 'trial') return '시련 칸';
+  if(t.type === 'corner') return t.act === 'start' ? '출발점' : '명소 칸';
+  return '';
+}
+// TILES 표시 문자열은 데이터에서만 생성 (표시 보상과 실제 지급액이 어긋날 수 없게)
+TILES.forEach(function(t){ t.pts = tilePts(t); });
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function randInt(n){ return Math.floor(Math.random() * n); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function isMobileView(){ return currentView === 'team'; }
+
+/* ---------- 3. 상태 ---------- */
+let CFG = { db:'', room:'' };
+let S = null;
+let soundOn = true;
+let audioCtx = null;
+let myTeamId = 0;
+let currentView = 'board';
+let isAnimating = false;
+let hostReveal = false;
+let lastActorActionAt = 0;
+let lastMemSec = null;
+let chan = null;
+let conn = { kind:'local', msg:'' };
+let es = null, pollTimer = null, pushTimer = null, fetchTimer = null;
+let fetchingRemote = false;
+let remoteBusy = false, remoteAgain = false;
+
+function defaultState(opts){
+  opts = opts || {};
+  const rc = opts.roomCode || (CFG && CFG.room) || '7421';
+  return {
+    v: 2,
+    roomCode: String(rc),
+    round: 1,
+    maxRounds: opts.maxRounds || 6,
+    turn: 0,
+    extraTurn: false,
+    dice: [1, 1],
+    diceSum: 0,
+    rolling: false,
+    busyUntil: 0,
+    rollSeq: 0,
+    deck: { mc: [], ox: [] },
+    lastQ: { mc: -1, ox: -1 },
+    lastChance: null,
+    modal: null,          // 진행 중인 미션: quiz | chance | memory | info | podium | null
+    teams: TEAMS_META.map(function(m){
+      return { id:m.id, name:m.name, dir:m.dir, score:100, pos:0 };
+    }),
+    logs: ['🎉 약속의 땅으로 여정을 시작합니다! 각 진영에 시작 달란트 100씩 드렸어요.'],
+    history: [],          // 최대 30단계 스냅샷 (화면 간 공유)
+    seq: opts.seq || 0,
+    updatedAt: Date.now(),
+  };
+}
+// 외부에서 들어온 상태를 안전하게 보정
+function normalizeState(st){
+  const d = defaultState({ roomCode: (st && st.roomCode) || (CFG && CFG.room) || '7421' });
+  if(!st || typeof st !== 'object') return d;
+  const s = Object.assign({}, d, st);
+  if(!Array.isArray(s.teams) || s.teams.length !== 4){
+    s.teams = d.teams;
+  } else {
+    s.teams = s.teams.map(function(t, i){
+      return {
+        id: i,
+        name: (t && typeof t.name === 'string' && t.name.trim()) ? t.name.slice(0, 12) : TEAMS_META[i].name,
+        dir: (t && typeof t.dir === 'string' && t.dir) ? t.dir : TEAMS_META[i].dir,
+        score: Math.max(0, Number.isFinite(+t.score) ? Math.round(+t.score) : 100),
+        pos: Math.max(0, Math.min(TILE_COUNT - 1, Number.isFinite(+t.pos) ? Math.floor(+t.pos) : 0)),
+      };
+    });
+  }
+  if(!Array.isArray(s.logs)) s.logs = d.logs;
+  if(!Array.isArray(s.history)) s.history = [];
+  if(!s.deck || typeof s.deck !== 'object') s.deck = { mc: [], ox: [] };
+  if(!Array.isArray(s.deck.mc)) s.deck.mc = [];
+  if(!Array.isArray(s.deck.ox)) s.deck.ox = [];
+  if(!s.lastQ || typeof s.lastQ !== 'object') s.lastQ = { mc:-1, ox:-1 };
+  s.round = Math.max(1, Number.isFinite(+s.round) ? Math.floor(+s.round) : 1);
+  s.maxRounds = Math.max(2, Math.min(12, Number.isFinite(+s.maxRounds) ? Math.floor(+s.maxRounds) : 6));
+  s.turn = ((Number.isFinite(+s.turn) ? Math.floor(+s.turn) : 0) % 4 + 4) % 4;
+  if(!Array.isArray(s.dice) || s.dice.length !== 2) s.dice = [1, 1];
+  s.seq = Number.isFinite(+s.seq) ? +s.seq : 0;
+  s.busyUntil = Number.isFinite(+s.busyUntil) ? +s.busyUntil : 0;
+  s.rolling = !!s.rolling;
+  if(s.modal && typeof s.modal === 'object' && !s.modal.kind) s.modal = null;
+  if(s.modal === undefined) s.modal = null;
+  return s;
+}
+function snapshotOf(st){
+  const copy = JSON.parse(JSON.stringify(st));
+  copy.history = [];
+  copy.busyUntil = 0;
+  copy.rolling = false;
+  return copy;
+}
+function pushHistory(){
+  if(!Array.isArray(S.history)) S.history = [];
+  S.history.push(snapshotOf(S));
+  while(S.history.length > MAX_HISTORY) S.history.shift();
+}
+function loadCfg(){
+  try{
+    const raw = localStorage.getItem(CFG_KEY);
+    if(raw){ const p = JSON.parse(raw); const db = normalizeDbUrl(p.db || ''); return { db: db || '', room: /^\d{4,6}$/.test(p.room || '') ? p.room : '' }; }
+  }catch(e){}
+  return { db:'', room:'' };
+}
+function saveCfg(){
+  try{ localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); }catch(e){}
+}
+function stateKey(){
+  return (CFG.db && CFG.room) ? (STORE_KEY + ':room:' + CFG.room) : STORE_KEY;
+}
+function loadStateRaw(){
+  try{
+    const raw = localStorage.getItem(stateKey());
+    if(raw){
+      const p = JSON.parse(raw);
+      if(p && Array.isArray(p.teams) && p.teams.length === 4) return p;
+    }
+  }catch(e){}
+  return null;
+}
+function saveLocalState(){
+  try{ localStorage.setItem(stateKey(), JSON.stringify(S)); }catch(e){}
+}
+function displayRoom(){
+  if(CFG.db && CFG.room) return CFG.room;
+  return (S && S.roomCode) ? S.roomCode : '7421';
+}
+
+/* ---------- 4. 저장·동기화 ---------- */
+function saveState(){
+  lastActorActionAt = Date.now();
+  S.updatedAt = Date.now();
+  S.seq = (Number.isFinite(+S.seq) ? +S.seq : 0) + 1;
+  saveLocalState();
+  if(chan){ try{ chan.postMessage({ type:'state', state: JSON.parse(JSON.stringify(S)) }); }catch(e){} }
+  if(CFG.db && CFG.room) scheduleRemotePush();
+  renderAll();
+  return S.seq;
+}
+function adoptRemote(state, isBoot){
+  if(!state || !Array.isArray(state.teams) || state.teams.length !== 4) return;
+  const next = normalizeState(state);
+  if(!isBoot && (next.seq || 0) <= (S.seq || 0)) return;
+  const prev = S;
+  S = next;
+  maybeSfxForTransition(prev, next);
+  renderAll();
+}
+
+// 원격(다른 기기)에서 상태가 바뀌면 소리·폭죽을 이 기기에서도 재생 (조작한 기기는 이미 재생함)
+function maybeSfxForTransition(prev, next){
+  if(currentView !== 'board') return; // 소리는 LED 말판 화면 한 곳에서만
+  if(Date.now() - lastActorActionAt < 700) return;
+  const pm = prev && prev.modal, nm = next && next.modal;
+  if(nm && (!pm || pm.kind !== nm.kind || pm.qIdx !== nm.qIdx)){
+    if(nm.kind === 'chance' || nm.kind === 'info'){ (nm.tone === 'no' ? sfxBad : sfxGood)(); }
+    else if(nm.kind === 'podium'){ sfxFanfare(); burstConfetti(140); }
+    else if(nm.kind === 'quiz'){ sfxTick(); }
+    return;
+  }
+  if(nm && nm.kind === 'quiz' && nm.answered && (!pm || !pm.answered)){
+    (nm.correct ? sfxGood : sfxBad)();
+  }
+  if(nm && nm.kind === 'memory' && nm.phase === 'done' && (!pm || pm.phase !== 'done')){
+    (nm.result === 'ok' ? sfxFanfare : sfxBad)();
+  }
+}
+
+function initChannel(){
+  if('BroadcastChannel' in window){
+    try{
+      chan = new BroadcastChannel(CHAN_NAME);
+      chan.onmessage = function(e){
+        const d = e.data;
+        if(!d) return;
+        if(d.type === 'state' && d.state) adoptRemote(d.state, false);
+        else if(d.type === 'cmd') handleRemoteCmd(d.cmd);
+      };
+    }catch(e){ chan = null; }
+  }
+  window.addEventListener('storage', function(e){
+    if(CFG.db && CFG.room) return;
+    if(e.key !== stateKey() || !e.newValue) return;
+    try{ adoptRemote(JSON.parse(e.newValue), false); }catch(err){}
+  });
+}
+function sendCmd(cmd){
+  if(chan){ try{ chan.postMessage({ type:'cmd', cmd: cmd }); }catch(e){} }
+}
+// 다른 화면에서 보낸 명령도 동일한 동작 함수로 처리 (양방향)
+function handleRemoteCmd(cmd){
+  if(!cmd || !cmd.name) return;
+  switch(cmd.name){
+    case 'roll': rollDice(); break;
+    case 'quizAnswer': answerQuiz(cmd.idx); break;
+    case 'chanceConfirm': confirmChance(); break;
+    case 'memoryPick': pickMem(cmd.idx); break;
+    case 'nextTurn': nextTurn(); break;
+    case 'undo': undoLast(); break;
+  }
+}
+
+/* ---------- Firebase RTDB (REST + SSE, 외부 라이브러리 없음) ---------- */
+function normalizeDbUrl(u){
+  u = String(u || '').trim();
+  if(!u) return '';
+  u = u.replace(/\/+$/, '');
+  if(!/^https?:\/\//i.test(u)) return null;
+  if(/^http:\/\//i.test(u)){
+    // 로컬 테스트 서버만 허용
+    if(!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(u)) return null;
+    return u;
+  }
+  if(!/^https:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d+)?$/i.test(u)) return null;
+  return u;
+}
+function roomUrl(){
+  if(!CFG.db || !CFG.room) return '';
+  return CFG.db + '/' + RTDB_NS + '/rooms/' + CFG.room;
+}
+function connLabel(){
+  if(conn.kind === 'local') return '🟢 로컬(같은 기기 탭끼리)';
+  if(conn.kind === 'connected') return '🌐 Firebase 방 ' + CFG.room + ' 연결됨';
+  if(conn.kind === 'connecting') return '🟡 연결 중…';
+  if(conn.kind === 'waiting') return '🟡 방 ' + CFG.room + ' 기다리는 중';
+  if(conn.kind === 'error') return '⚠️ ' + (conn.msg || '연결 오류');
+  return '';
+}
+function setConn(kind, msg){
+  conn = { kind: kind, msg: msg || '' };
+  updateConnPill();
+}
+function updateConnPill(){
+  const el = $('connPill');
+  if(!el) return;
+  let txt = '🟢 로컬';
+  el.className = 'conn-pill';
+  if(conn.kind === 'connected'){ txt = '🌐 연결됨'; el.classList.add('remote'); }
+  else if(conn.kind === 'connecting' || conn.kind === 'waiting'){ txt = '🟡 연결 중'; el.classList.add('warn'); }
+  else if(conn.kind === 'error'){ txt = '⚠️ 오류'; el.classList.add('err'); }
+  el.textContent = txt;
+  el.title = connLabel() + ' · 누르면 멀티 기기 설정';
+  const se = $('setConnState');
+  if(se){
+    se.textContent = connLabel();
+    se.className = 'conn-state' + (conn.kind === 'connected' ? ' ok' : (conn.kind === 'error' ? ' no' : ''));
+  }
+}
+function stopRemoteSub(){
+  if(es){ try{ es.close(); }catch(e){} es = null; }
+  if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
+  if(fetchTimer){ clearTimeout(fetchTimer); fetchTimer = null; }
+  fetchingRemote = false;
+}
+function startRemoteSub(){
+  stopRemoteSub();
+  if(!CFG.db || !CFG.room) return;
+  setConn('connecting', 'Firebase 연결 중…');
+  const url = roomUrl() + '.json';
+  try{
+    es = new EventSource(url);
+    es.onopen = function(){ if(conn.kind !== 'connected') setConn('connected', '실시간 연결됨'); };
+    es.addEventListener('put', function(){ scheduleFetch(120); });
+    es.addEventListener('patch', function(){ scheduleFetch(120); });
+    es.onerror = function(){ /* EventSource가 자동 재연결. 폴링이 계속 받쳐 줌 */ };
+  }catch(e){ es = null; }
+  pollTimer = setInterval(function(){ if(!document.hidden) fetchRemote(false); }, 2500);
+  fetchRemote(true);
+}
+function scheduleFetch(ms){
+  if(fetchTimer) clearTimeout(fetchTimer);
+  fetchTimer = setTimeout(function(){ fetchTimer = null; fetchRemote(false); }, ms || 120);
+}
+async function fetchRemote(isBoot){
+  if(!CFG.db || !CFG.room) return;
+  if(fetchingRemote && !isBoot) return;
+  fetchingRemote = true;
+  const url = roomUrl() + '.json';
+  try{
+    const res = await fetch(url, { cache:'no-store' });
+    if(res.status === 401 || res.status === 403){
+      setConn('error', '권한 오류(' + res.status + '): RTDB 규칙을 .read/.write true로 열어 주세요.');
+      return;
+    }
+    if(!res.ok){ setConn('error', 'HTTP ' + res.status); return; }
+    const data = await res.json();
+    if(data && Array.isArray(data.teams) && data.teams.length === 4){
+      if(isBoot || (data.seq || 0) > (S.seq || 0)) adoptRemote(data, isBoot);
+      if(conn.kind !== 'connected') setConn('connected', '방 ' + CFG.room + ' 연결됨');
+    } else if(isBoot){
+      if(currentView !== 'team'){
+        if((S.seq || 0) < 1) S.seq = 1;
+        await remotePutNow(); // 사회자/말판이 새 방을 만든다
+      } else {
+        setConn('waiting', '방 ' + CFG.room + '을 기다리는 중… 사회자 화면에서 방을 열면 자동으로 들어와요.');
+      }
+    }
+  }catch(e){
+    setConn('error', '연결 실패: ' + ((e && e.message) ? e.message : '네트워크 오류'));
+  } finally {
+    fetchingRemote = false;
+  }
+}
+function scheduleRemotePush(){
+  if(pushTimer) return; // 60ms 안의 연속 저장은 마지막 상태 하나로 합쳐 보낸다
+  pushTimer = setTimeout(function(){ pushTimer = null; remotePutNow(); }, 60);
+}
+async function remotePutNow(){
+  if(!CFG.db || !CFG.room) return true;
+  if(remoteBusy){ remoteAgain = true; return false; }
+  remoteBusy = true;
+  const url = roomUrl() + '.json';
+  let ok = false;
+  try{
+    const res = await fetch(url, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(S) });
+    if(res.status === 401 || res.status === 403){
+      setConn('error', '쓰기 권한 오류(' + res.status + '): RTDB 규칙 .write true가 필요해요.');
+    } else if(!res.ok){
+      setConn('error', '저장 실패 HTTP ' + res.status);
+    } else {
+      if(conn.kind !== 'connected') setConn('connected', '방 ' + CFG.room + ' 동기화됨');
+      ok = true;
+    }
+  }catch(e){
+    setConn('error', '저장 실패: ' + ((e && e.message) ? e.message : '네트워크 오류'));
+  } finally {
+    remoteBusy = false;
+    if(remoteAgain){ remoteAgain = false; remotePutNow(); }
+  }
+  return ok;
+}
+
+
+/* ---------- 5. 소리 (AudioContext 존재 확인 후 재생) ---------- */
+function getAudioCtx(){
+  if(!soundOn) return null;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  try{
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function playTone(freq, dur, type, vol, delay){
+  dur = dur || 0.12; type = type || 'triangle'; vol = vol || 0.12; delay = delay || 0;
+  const ac = getAudioCtx();
+  if(!ac) return;
+  try{
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(now); osc.stop(now + dur + 0.02);
+  }catch(e){}
+}
+function sfxDice(){ for(let i = 0; i < 6; i++) playTone(260 + Math.random() * 260, .06, 'square', .05, i * 0.07); }
+function sfxHop(){ playTone(520, .09, 'sine', .09); }
+function sfxGood(){ playTone(523, .12, 'triangle', .13, 0); playTone(659, .12, 'triangle', .13, .1); playTone(784, .24, 'triangle', .15, .2); }
+function sfxBad(){ playTone(240, .16, 'sawtooth', .07, 0); playTone(190, .24, 'sawtooth', .07, .14); }
+function sfxFanfare(){ [523, 659, 784, 1046].forEach(function(f, i){ playTone(f, .28, 'triangle', .13, i * 0.11); }); }
+function sfxTick(){ playTone(880, .05, 'sine', .06); }
+function toggleSound(){
+  soundOn = !soundOn;
+  try{ localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); }catch(e){}
+  updateSoundButtons();
+  if(soundOn) playTone(660, .1);
+  showToast(soundOn ? '🔊 효과음을 켰어요.' : '🔇 효과음을 껐어요.');
+}
+function updateSoundButtons(){
+  const sb = $('soundBtn'); if(sb){ sb.textContent = soundOn ? '🔊' : '🔇'; sb.title = soundOn ? '효과음 끄기' : '효과음 켜기'; }
+  const hb = $('hostSoundBtn'); if(hb) hb.textContent = soundOn ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+}
+
+/* ---------- 6. 폭죽·토스트·로그 ---------- */
+function burstConfetti(count){
+  count = count || 90;
+  const c = $('confetti');
+  if(!c || !c.getContext) return;
+  const ctx = c.getContext('2d');
+  if(!ctx) return;
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#fbbf24', '#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#ec4899'];
+  const ps = [];
+  for(let i = 0; i < count; i++){
+    ps.push({
+      x: c.width / 2 + (Math.random() - 0.5) * 260,
+      y: c.height * 0.4,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -Math.random() * 13 - 4,
+      s: 6 + Math.random() * 6,
+      r: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 12,
+      col: colors[randInt(colors.length)],
+      life: 70 + Math.random() * 45
+    });
+  }
+  let frame = 0;
+  function step(){
+    ctx.clearRect(0, 0, c.width, c.height);
+    let alive = false;
+    ps.forEach(function(p){
+      if(p.life <= 0) return;
+      alive = true;
+      p.life--; p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.life / 60);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+      ctx.restore();
+    });
+    if(alive && frame++ < 170) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  requestAnimationFrame(step);
+}
+function showToast(msg){
+  const el = $('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(function(){ el.classList.remove('on'); }, 2400);
+}
+function addLog(msg){
+  S.logs.unshift(msg);
+  while(S.logs.length > 20) S.logs.pop();
+}
+
+/* ---------- 7. 화면 전환·해시 ---------- */
+function parseHash(){
+  const h = (location.hash || '').replace(/^#/, '');
+  const out = { view:'board', team:null, room:null, db:null };
+  if(!h) return out;
+  h.split('&').forEach(function(p){
+    const eq = p.indexOf('=');
+    const k = eq >= 0 ? p.slice(0, eq) : p;
+    const v = eq >= 0 ? p.slice(eq + 1) : '';
+    if(k === 'board') out.view = 'board';
+    else if(k === 'host') out.view = 'host';
+    else if(k === 'team'){
+      out.view = 'team';
+      const n = parseInt(v, 10);
+      if(!isNaN(n) && n >= 0 && n <= 3) out.team = n;
+    }
+    else if(k === 'room' && v) out.room = decodeURIComponent(v).replace(/[^0-9]/g, '').slice(0, 6);
+    else if(k === 'db' && v) out.db = decodeURIComponent(v);
+  });
+  return out;
+}
+function hashForView(v){
+  let h = (v === 'team') ? ('team=' + (myTeamId == null ? 0 : myTeamId)) : v;
+  const room = displayRoom();
+  if(room) h += '&room=' + encodeURIComponent(room);
+  if(CFG.db && CFG.room) h += '&db=' + encodeURIComponent(CFG.db);
+  return h;
+}
+function writeHash(){
+  try{ history.replaceState(null, '', '#' + hashForView(currentView)); }
+  catch(e){ try{ location.hash = hashForView(currentView); }catch(e2){} }
+}
+function applyViewUI(){
+  ['board', 'host', 'team'].forEach(function(k){
+    const v = $('view' + cap(k)); if(v) v.classList.toggle('on', k === currentView);
+    const m = $('m' + cap(k)); if(m){ m.classList.toggle('on', k === currentView); m.setAttribute('aria-selected', k === currentView ? 'true' : 'false'); }
+  });
+}
+function setView(v){
+  currentView = v;
+  applyViewUI();
+  writeHash();
+  renderAll();
+}
+function openPop(target){
+  const url = buildLink(target);
+  const w = window.open(url, '_blank');
+  if(!w) showToast('팝업이 차단됐어요. 🌐 멀티 기기 설정에서 링크를 복사해 새 탭에 붙여 넣어 주세요.');
+}
+function buildLink(target){
+  const base = location.href.split('#')[0];
+  let h = target;
+  const room = displayRoom();
+  if(room) h += '&room=' + encodeURIComponent(room);
+  if(CFG.db && CFG.room) h += '&db=' + encodeURIComponent(CFG.db);
+  return base + '#' + h;
+}
+
+/* ---------- 8. 말판 그리기 ---------- */
+const PIP_MAP = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+function drawDie(el, val){
+  if(!el) return;
+  const v = (val >= 1 && val <= 6) ? val : 1;
+  const pips = PIP_MAP[v] || [4];
+  let html = '';
+  for(let i = 0; i < 9; i++){
+    if(pips.indexOf(i) >= 0) html += '<span class="pip' + (v === 1 ? ' red' : '') + '"></span>';
+    else html += '<span></span>';
+  }
+  el.innerHTML = html;
+}
+function initBoard(){
+  const grid = $('boardGrid');
+  TILES.forEach(function(t, i){
+    const pos = GRID_POS[i];
+    const div = document.createElement('div');
+    let cls = 'tile';
+    if(t.type === 'corner') cls += ' corner';
+    else cls += ' type-' + t.type;
+    if(t.type === 'quiz' && t.qkind === 'ox') cls += ' type-ox';
+    div.className = cls;
+    div.id = 'tile-' + i;
+    div.style.gridRow = pos[0];
+    div.style.gridColumn = pos[1];
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.setAttribute('aria-label', i + '번 칸 ' + t.name + ' ' + t.pts);
+    div.onclick = function(){ showTileInfo(i); };
+    div.onkeydown = function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); showTileInfo(i); } };
+    div.innerHTML =
+      '<span class="tile-num">' + i + '</span>' +
+      '<span class="tile-tag">' + esc(t.tag) + '</span>' +
+      '<div class="tile-ico">' + t.ico + '</div>' +
+      '<div class="tile-name">' + esc(t.name) + '</div>' +
+      '<div class="tile-pts ' + tilePtsClass(t) + '">' + esc(t.pts) + '</div>' +
+      '<div class="pawns-dock" id="dock-' + i + '"></div>';
+    grid.appendChild(div);
+  });
+}
+
+/* ---------- 9. 전체 렌더 ---------- */
+function isBusy(){
+  return isAnimating || !!(S.busyUntil && S.busyUntil > Date.now());
+}
+function updateTopbarHeight(){
+  const tb = document.querySelector('.topbar');
+  if(!tb) return;
+  document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+}
+function renderAll(){
+  if(!S) return;
+  const curMeta = teamMeta(S.turn);
+  const curNm = teamName(S.turn);
+  const maxScore = Math.max.apply(null, S.teams.map(function(t){ return t.score; }));
+
+  // 상단 표시
+  const roomPill = $('roomPill'); if(roomPill) roomPill.textContent = '방 코드 ' + displayRoom();
+  updateConnPill();
+  updateSoundButtons();
+
+  // 라운드
+  const roundLabel = $('roundLabel');
+  if(roundLabel) roundLabel.textContent = Math.min(S.round, S.maxRounds) + ' / ' + S.maxRounds;
+  const phaseBadge = $('phaseBadge');
+  if(phaseBadge){
+    const finished = (S.modal && S.modal.kind === 'podium') || S.round > S.maxRounds;
+    phaseBadge.textContent = finished ? '시상식' : (S.extraTurn ? '추가 턴' : '진행 중');
+  }
+
+  // 차례 배너
+  const tb = $('turnBanner');
+  if(tb){
+    tb.style.background = curMeta.color;
+    tb.textContent = S.extraTurn
+      ? curMeta.icon + ' ' + curNm + ' 진영 추가 턴! 한 번 더 굴려요!'
+      : curMeta.icon + ' ' + curNm + ' 진영 차례! 주사위 두 개를 굴려요';
+  }
+
+  // 주사위
+  const d1 = $('die1'), d2 = $('die2');
+  drawDie(d1, S.dice[0]); drawDie(d2, S.dice[1]);
+  const rolling = !!S.rolling || isAnimating;
+  if(d1) d1.classList.toggle('rolling', rolling);
+  if(d2) d2.classList.toggle('rolling', rolling);
+  const ds = $('diceSum');
+  if(ds) ds.textContent = S.diceSum ? ('합계 ' + S.diceSum + '!') : '🎲 준비!';
+
+  // 진영 점수판
+  const tl = $('teamList');
+  if(tl){
+    tl.innerHTML = S.teams.map(function(tm, idx){
+      const m = teamMeta(idx);
+      const isLead = tm.score === maxScore && tm.score > 0;
+      const isAct = idx === S.turn;
+      return '<div class="team-card ' + (isAct ? 'active' : '') + '" data-t="' + idx + '">' +
+        '<div class="team-avatar" style="background:' + m.color + '">' + m.icon + '</div>' +
+        '<div class="team-info"><div class="team-name">' + esc(tm.name) + (isLead ? ' <span class="crown">👑</span>' : '') + '</div>' +
+        '<div class="team-sub">' + esc(tm.dir) + ' · ' + tm.pos + '번 ' + esc(TILES[tm.pos].name) + '</div></div>' +
+        '<div class="team-score"><b style="color:' + m.color + '">' + tm.score + '</b><span>달란트</span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  // 로그
+  const ll = $('logList');
+  if(ll) ll.innerHTML = S.logs.slice(0, 8).map(function(l){ return '<div class="log-item">' + esc(l) + '</div>'; }).join('');
+
+  // 말(pawn) 배치 & 칸 강조
+  for(let i = 0; i < TILE_COUNT; i++){
+    const dock = $('dock-' + i);
+    if(dock) dock.innerHTML = '';
+    const tileEl = $('tile-' + i);
+    if(!tileEl) continue;
+    tileEl.classList.toggle('highlight', S.teams[S.turn].pos === i);
+    tileEl.classList.toggle('target', !!(S.modal && S.modal.tileIdx === i));
+  }
+  S.teams.forEach(function(tm, idx){
+    const dock = $('dock-' + tm.pos);
+    if(!dock) return;
+    const m = teamMeta(idx);
+    const p = document.createElement('span');
+    p.className = 'pawn';
+    p.style.background = m.color;
+    p.textContent = tm.name ? tm.name.slice(0, 1) : String(idx + 1);
+    p.title = tm.name;
+    dock.appendChild(p);
+  });
+
+  // 버튼 활성/비활성
+  const busy = isBusy();
+  ['btnRollBoard', 'btnRollHost'].forEach(function(id){
+    const el = $(id); if(el) el.disabled = busy || !!S.modal;
+  });
+  ['btnUndoBoard', 'btnUndoHost'].forEach(function(id){
+    const el = $(id); if(el) el.disabled = isAnimating || !(S.history && S.history.length);
+  });
+
+  // 사회자 패널
+  const hs = $('hostStatus');
+  if(hs){
+    const tm = S.teams[S.turn];
+    hs.innerHTML =
+      '현재 라운드: <b>' + Math.min(S.round, S.maxRounds) + ' / ' + S.maxRounds + '</b> · 진행: <b>' + (S.modal && S.modal.kind === 'podium' ? '시상식' : (S.extraTurn ? '추가 턴' : '진행 중')) + '</b><br>' +
+      '현재 차례: <b style="color:' + curMeta.color + '">' + curMeta.icon + ' ' + esc(curNm) + ' (' + esc(tm.dir) + ')</b><br>' +
+      '현재 위치: <b>' + TILES[tm.pos].ico + ' ' + esc(TILES[tm.pos].name) + '</b> (' + tm.pos + '번 칸)<br>' +
+      '마지막 주사위: <b>' + S.dice[0] + ' + ' + S.dice[1] + ' = ' + (S.diceSum || '-') + '</b><br>' +
+      '동기화: <b>' + connLabel() + '</b> · 되돌리기 <b>' + (S.history ? S.history.length : 0) + '단계</b>';
+  }
+  const hmr = $('hostMaxRounds'); if(hmr) hmr.textContent = S.maxRounds;
+  const hr = $('hostRound'); if(hr) hr.textContent = Math.min(S.round, S.maxRounds);
+  const hal = $('hostAdjList');
+  if(hal){
+    hal.innerHTML = S.teams.map(function(tm, idx){
+      const m = teamMeta(idx);
+      return '<div class="adj-card"><span><b style="color:' + m.color + '">' + m.icon + ' ' + esc(tm.name) + '</b> · <b>' + tm.score + '</b>달란트</span>' +
+        '<span class="adj-btns">' +
+        '<button type="button" class="adj-neg" onclick="adjustScore(' + idx + ',-50)">−50</button>' +
+        '<button type="button" class="adj-pos" onclick="adjustScore(' + idx + ',50)">+50</button>' +
+        '<button type="button" class="adj-big" onclick="adjustScore(' + idx + ',100)">+100</button>' +
+        '</span></div>';
+    }).join('');
+  }
+
+  // 팀장 화면
+  renderTeamView();
+
+  // 미션 모달 + 사회자 미션 패널
+  renderSharedModal();
+  renderHostReveal();
+
+  // busy 종료 시 다시 렌더 (버튼 잠금 해제)
+  if(!isAnimating && S.busyUntil && S.busyUntil > Date.now()){
+    clearTimeout(window._busyT);
+    window._busyT = setTimeout(function(){ renderAll(); }, S.busyUntil - Date.now() + 30);
+  }
+  updateTopbarHeight();
+}
+
+/* ---------- 10. 팀장 화면 ---------- */
+function renderTeamView(){
+  const picker = $('teamPicker');
+  if(!picker) return;
+  picker.innerHTML = TEAMS_META.map(function(m){
+    const on = myTeamId === m.id;
+    return '<button type="button" class="pick-btn ' + (on ? 'on' : '') + '" style="--tc:' + m.color + '" onclick="pickTeam(' + m.id + ')">' +
+      m.icon + ' ' + esc(teamName(m.id)) + '</button>';
+  }).join('');
+
+  const m = teamMeta(myTeamId);
+  const tm = S.teams[myTeamId];
+  const isTurn = S.turn === myTeamId;
+  const tile = TILES[tm.pos];
+  const busy = isBusy();
+  const canRoll = isTurn && !busy && !S.modal;
+  const rollLabel = S.modal ? '미션을 먼저 마쳐 주세요!' : (busy ? '주사위 굴리는 중…' : '🎲 우리 팀 주사위 던지기!');
+
+  const cc = $('captainCard');
+  if(cc){
+    cc.innerHTML =
+      '<div class="captain-hero" style="background:linear-gradient(145deg,' + m.color + ',' + m.color + 'cc)">' +
+        '<div class="hero-ico">' + m.icon + '</div>' +
+        '<h2>' + esc(teamName(myTeamId)) + ' 진영 팀장</h2>' +
+        '<p>' + esc(tm.dir) + ' · 현재 <b>' + tm.score + '달란트</b></p>' +
+        '<p>위치: ' + tile.ico + ' ' + esc(tile.name) + ' (' + tm.pos + '번 칸)</p>' +
+        (isTurn
+          ? '<button type="button" class="captain-roll" onclick="teamRoll()"' + (canRoll ? '' : ' disabled') + '>' + rollLabel + '</button>'
+          : '<div class="wait-box">지금은 ' + teamMeta(S.turn).icon + ' ' + esc(teamName(S.turn)) + ' 진영 차례예요.<br>잠시만 응원해 주세요! 👏</div>') +
+      '</div>';
+  }
+  const strip = $('teamScoreStrip');
+  if(strip){
+    strip.innerHTML = '<b class="tiny-title">🏆 4개 진영 점수</b><div class="score-strip">' +
+      S.teams.map(function(t, i){
+        const mm = teamMeta(i);
+        return '<div class="score-chip ' + (i === S.turn ? 'act' : '') + '" style="--tc:' + mm.color + '">' +
+          '<span class="dot">' + mm.icon + '</span><span class="nm">' + esc(t.name) + '</span><b>' + t.score + '</b></div>';
+      }).join('') + '</div>';
+  }
+}
+function pickTeam(id){
+  myTeamId = id;
+  writeHash();
+  renderAll();
+  showToast(TEAMS_META[id].icon + ' ' + teamName(id) + ' 진영 팀장 화면이에요.');
+}
+function teamRoll(){
+  if(S.turn !== myTeamId){ showToast('지금은 우리 팀 차례가 아니에요!'); return; }
+  rollDice();
+}
+
+/* ---------- 11. 미션 모달 (모든 화면 동일) ---------- */
+function renderSharedModal(){
+  const m = S.modal;
+  const hostMode = currentView === 'host';
+  const backdrop = $('modalBackdrop');
+  const content = $('modalContent');
+  const hostMission = $('hostMission');
+  if(!backdrop || !content || !hostMission) return;
+  if(hostMode){
+    backdrop.classList.remove('on');
+    content.innerHTML = '';
+    content.classList.remove('modal-led');
+    hostMission.innerHTML = m
+      ? renderModalBody(m, true)
+      : '<div class="empty-mission">진행 중인 미션이 없어요.<br>주사위를 굴리거나 위의 버튼으로 미션을 열어 보세요.</div>';
+  } else {
+    hostMission.innerHTML = '';
+    if(m){
+      content.innerHTML = renderModalBody(m, false);
+      content.classList.toggle('modal-led', currentView === 'board');
+      backdrop.classList.add('on');
+    } else {
+      content.innerHTML = '';
+      backdrop.classList.remove('on');
+    }
+  }
+}
+function renderModalBody(m, hostMode){
+  const meta = teamMeta(m.teamIdx);
+  const nm = (m.teamIdx != null) ? teamName(m.teamIdx) : '';
+  const teamTag = (m.teamIdx != null)
+    ? '<span class="modal-tag" style="background:' + meta.bg + ';color:' + meta.color + '">' + meta.icon + ' ' + esc(nm) + ' 진영</span>'
+    : '';
+  const canAct = !hostMode && (currentView !== 'team' || myTeamId === m.teamIdx);
+
+  if(m.kind === 'quiz'){
+    const isOx = m.qkind === 'ox';
+    const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+    if(!q) return '';
+    const opts = isOx ? OX_OPTS : q.opts;
+    const optsHtml = opts.map(function(opt, i){
+      let cls = 'quiz-opt' + (isOx ? ' ox' : '');
+      if(m.answered){
+        if(i === q.ans) cls += ' correct';
+        else if(i === m.chosen) cls += ' wrong';
+      }
+      const dis = (hostMode || m.answered || !canAct) ? ' disabled' : '';
+      const label = isOx ? (i === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((i + 1) + '. ' + esc(opt));
+      return '<button type="button" class="' + cls + '" onclick="answerQuiz(' + i + ')"' + dis + '>' + label + '</button>';
+    }).join('');
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag +
+          '<span class="modal-tag">' + (isOx ? '⭕ O·X 퀴즈' : '📖 성경 퀴즈') + '</span>' +
+          (m.tileIdx != null ? '<span class="modal-tag">' + m.tileIdx + '번 칸</span>' : '<span class="modal-tag">사회자 출제</span>') +
+        '</span>' +
+        '<span class="reward-badge">정답 +' + m.reward + '달란트</span>' +
+      '</div>' +
+      '<h2>' + esc(q.q) + '</h2>' +
+      '<div class="quiz-opts">' + optsHtml + '</div>';
+    if(m.answered){
+      const ansLabel = isOx ? (q.ans === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((q.ans + 1) + '. ' + esc(opts[q.ans]));
+      body +=
+        '<div class="feedback-box ' + (m.correct ? 'ok' : 'no') + '">' +
+          (m.correct ? ('🎉 정답이에요! +' + m.reward + '달란트!') : ('아쉬워요! 정답은 ' + ansLabel)) +
+          (m.chosen == null ? ' <small>(사회자 판정)</small>' : '') +
+          '<div class="feedback-exp">' + esc(q.exp) + '</div>' +
+          '<div class="feedback-ref">' + esc(q.ref) + '</div>' +
+        '</div>';
+      if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    } else if(!hostMode && !canAct){
+      body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+    }
+    if(hostMode) body += hostControls('quiz', m);
+    return body;
+  }
+
+  if(m.kind === 'chance'){
+    const moved = m.moved;
+    const destTxt = moved ? (moved.from + '번 → ' + moved.to + '번 "' + esc(TILES[moved.to].name) + '"') : '';
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">🎁 찬스 카드</span></span>' +
+        (m.pendingArrival ? '<span class="reward-badge move">이동!</span>' : '') +
+      '</div>' +
+      '<h2>' + esc(m.title) + '</h2>' +
+      '<div class="feedback-box ' + (m.tone === 'ok' ? 'ok' : 'no') + '">' + esc(m.text) +
+        (m.resultNote ? '<div class="feedback-exp">적용: ' + esc(m.resultNote) + '</div>' : '') +
+      '</div>' +
+      (m.pendingArrival ? '<div class="arrive-note">📍 ' + destTxt + ' 도착! 확인을 누르면 도착한 칸의 미션이 이어서 시작돼요.</div>' : '');
+    if(!hostMode){
+      body += '<button type="button" class="btn-primary big-btn" onclick="confirmChance()">' +
+        (m.pendingArrival ? '확인 · 도착 칸 미션 ▶' : '확인 · 다음 차례로 ⏭️') + '</button>';
+      if(currentView === 'team' && myTeamId !== m.teamIdx){
+        body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+      }
+    }
+    if(hostMode) body += hostControls('chance', m);
+    return body;
+  }
+
+  if(m.kind === 'memory'){
+    const left = (m.phase === 'show') ? Math.max(0, m.deadline - Date.now()) : 0;
+    const pct = (m.phase === 'show') ? Math.max(0, Math.min(100, (left / (m.duration || QUIZ_TIME_MS)) * 100)) : 0;
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">🧠 7초 순서 기억하기</span></span>' +
+        '<span class="reward-badge">성공 +' + m.reward + '달란트</span>' +
+      '</div>';
+    if(m.phase === 'show'){
+      body +=
+        '<h2>7초 동안 순서를 기억하세요!</h2>' +
+        '<div class="timer-track"><div class="timer-fill" id="memFill" style="width:' + pct + '%"></div></div>' +
+        '<div class="mem-grid">' + m.seq.map(function(id, i){
+          const it = MEM_ITEMS[id];
+          return '<div class="mem-card"><div class="m-num">' + (i + 1) + '번째</div><div class="m-ico">' + it.ico + '</div><div class="m-lbl">' + esc(it.label) + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="mem-seq"></div>';
+      if(!hostMode) body += '<div id="memFoot"><button type="button" class="btn-soft" style="width:100%;min-height:48px" onclick="memSkipWait()">바로 문제 풀기 ▶</button></div>';
+      if(hostMode) body += hostControls('memory', m);
+      return body;
+    }
+    if(m.phase === 'pick'){
+      body +=
+        '<h2>1번째부터 순서대로 눌러 보세요!</h2>' +
+        '<div class="mem-grid">' + m.shuffled.map(function(id, i){
+          const it = MEM_ITEMS[id];
+          const picked = m.picked.indexOf(i) >= 0;
+          const dis = (hostMode || picked || !canAct) ? ' disabled' : '';
+          return '<button type="button" class="mem-card ' + (picked ? 'selected' : '') + '" id="mc-' + i + '" onclick="pickMem(' + i + ')"' + dis + '>' +
+            '<div class="m-ico">' + it.ico + '</div><div class="m-lbl">' + esc(it.label) + '</div></button>';
+        }).join('') + '</div>' +
+        '<div class="mem-seq" id="memSeq">' + m.picked.map(function(si, k){
+          const it = MEM_ITEMS[m.shuffled[si]];
+          return '<span class="mem-pill">' + (k + 1) + '. ' + it.ico + ' ' + esc(it.label) + '</span>';
+        }).join('') + '</div>';
+      if(!hostMode && !canAct) body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+      if(hostMode) body += hostControls('memory', m);
+      return body;
+    }
+    const ok = m.result === 'ok';
+    body +=
+      '<div class="feedback-box ' + (ok ? 'ok' : 'no') + '">' +
+        (ok ? ('🎉 대성공! 순서를 완벽하게 기억했어요! +' + m.reward + '달란트!')
+            : ('아쉬워요! 정답 순서는: ' + m.seq.map(function(id){ return MEM_ITEMS[id].ico + MEM_ITEMS[id].label; }).join(' → '))) +
+        '<div class="feedback-exp">누른 순서: ' + m.picked.map(function(si){ return MEM_ITEMS[m.shuffled[si]].label; }).join(' → ') + '</div>' +
+      '</div>';
+    if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    if(hostMode) body += hostControls('memory', m);
+    return body;
+  }
+
+  if(m.kind === 'info'){
+    let body =
+      '<div class="modal-head"><span class="modal-tag">여정 이벤트</span></div>' +
+      '<h2>' + m.ico + ' ' + esc(m.title) + '</h2>' +
+      '<div class="feedback-box ' + (m.tone === 'ok' ? 'ok' : 'no') + '">' + m.body + '</div>';
+    if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    if(hostMode) body += hostControls('info', m);
+    return body;
+  }
+
+  if(m.kind === 'podium') return renderPodiumBody();
+  return '';
+}
+function hostControls(kind, m){
+  let btns = '';
+  if(kind === 'quiz'){
+    if(!m.answered){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceQuiz(\'correct\')">✅ 정답으로 통과</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'wrong\')">❌ 오답 처리</button>';
+    }
+    btns += '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'redraw\')">🔁 다른 문제로 재출제</button>' +
+            '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+  } else if(kind === 'chance'){
+    if(m.pendingArrival){
+      btns += '<button type="button" class="btn-primary hc" onclick="confirmChance()">▶ 도착 칸 미션 시작</button>' +
+              '<button type="button" class="btn-navy hc" onclick="skipChanceArrival()">⏭️ 도착 칸 미션 건너뛰기</button>';
+    } else {
+      btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
+    }
+  } else if(kind === 'memory'){
+    if(m.phase !== 'done'){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceMemory(true)">✅ 성공 처리</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceMemory(false)">❌ 실패 처리</button>';
+    }
+    btns += '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+  } else {
+    btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
+  }
+  return '<div class="host-controls">' + btns + '</div>';
+}
+function renderPodiumBody(){
+  const ranked = S.teams.map(function(t, i){ return { id:i, name:t.name, score:t.score, meta:teamMeta(i) }; })
+    .sort(function(a, b){ return b.score - a.score; });
+  const order = [ranked[1], ranked[0], ranked[2], ranked[3]].filter(Boolean);
+  const heights = [130, 175, 100, 75];
+  const medals = ['🥈 2등', '🥇 1등', '🥉 3등', '4등'];
+  return '<div class="modal-head"><span class="modal-tag">🏆 약속의 땅 도착!</span><button type="button" class="btn-soft sm" onclick="closePodium()">닫기</button></div>' +
+    '<h2 style="text-align:center">최종 시상식 🎉</h2>' +
+    '<div class="podium">' + order.map(function(tm, i){
+      return '<div class="pod-col">' +
+        '<div class="pod-ico">' + tm.meta.icon + '</div>' +
+        '<div class="pod-name">' + esc(tm.name) + '</div>' +
+        '<div class="pod-bar" style="height:' + heights[i] + 'px;background:' + tm.meta.color + '">' +
+          '<span class="pod-medal">' + medals[i] + '</span><b class="pod-score">' + tm.score + '</b>' +
+        '</div></div>';
+    }).join('') + '</div>' +
+    '<div class="host-row podium-row"><button type="button" class="btn-primary big-btn" onclick="confirmReset()">🔄 새 게임 다시 시작하기</button></div>';
+}
+function renderHostReveal(){
+  const box = $('hostReveal');
+  const btn = $('hostRevealBtn');
+  if(!box || !btn) return;
+  const m = S.modal;
+  if(!m || (m.kind !== 'quiz' && m.kind !== 'memory')){
+    box.innerHTML = '';
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
+  btn.textContent = hostReveal ? '🙈 정답 숨기기' : '👁️ 정답 보기';
+  if(!hostReveal){
+    box.innerHTML = '<div class="muted small">정답·힌트는 [정답 보기]를 누르면 여기에만 표시돼요. LED 말판 화면에는 나오지 않아요.</div>';
+    return;
+  }
+  if(m.kind === 'quiz'){
+    const isOx = m.qkind === 'ox';
+    const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+    if(!q){ box.innerHTML = ''; return; }
+    const opts = isOx ? OX_OPTS : q.opts;
+    const ansLabel = isOx ? (q.ans === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((q.ans + 1) + '. ' + esc(opts[q.ans]));
+    box.innerHTML = '<div class="reveal-box"><b>정답:</b> ' + ansLabel + '<br><b>해설:</b> ' + esc(q.exp) + '<br><span class="muted">' + esc(q.ref) + '</span></div>';
+  } else {
+    box.innerHTML = '<div class="reveal-box"><b>정답 순서:</b> ' + m.seq.map(function(id, i){
+      return (i + 1) + '. ' + MEM_ITEMS[id].ico + ' ' + esc(MEM_ITEMS[id].label);
+    }).join(' → ') + '</div>';
+  }
+}
+function hostRevealToggle(){
+  hostReveal = !hostReveal;
+  renderHostReveal();
+}
+
+/* ---------- 12. 로컬 모달 (이 기기에만 뜨는 창) ---------- */
+function openLocal(html){
+  const c = $('localContent');
+  const b = $('localBackdrop');
+  if(!c || !b) return;
+  c.innerHTML = html;
+  b.classList.add('on');
+  c.scrollTop = 0;
+}
+function closeLocal(){
+  const c = $('localContent');
+  const b = $('localBackdrop');
+  if(b) b.classList.remove('on');
+  if(c) c.innerHTML = '';
+}
+function showTileInfo(i){
+  const t = TILES[i];
+  openLocal(
+    '<div class="modal-head"><span class="modal-tag">' + i + '번 칸 · ' + esc(t.tag) + '</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
+    '<h2>' + t.ico + ' ' + esc(t.name) + '</h2>' +
+    '<p class="tile-desc">' + esc(t.desc) + '</p>' +
+    '<p class="tile-reward">보상/효과: <b>' + esc(t.pts) + '</b></p>' +
+    '<p class="muted">' + esc(tileTypeLabel(t)) + '</p>'
+  );
+}
+function confirmReset(){
+  openLocal(
+    '<div class="modal-head"><span class="modal-tag">🔄 새 게임</span><button type="button" class="btn-soft sm" onclick="closeLocal()">취소</button></div>' +
+    '<h2>정말 처음부터 새로 시작할까요?</h2>' +
+    '<p>모든 진영의 점수, 위치, 기록이 지워지고 시작 달란트 100으로 돌아가요.</p>' +
+    '<p class="muted">지금까지의 되돌리기 기록도 모두 사라져요.</p>' +
+    '<div class="host-row">' +
+      '<button type="button" class="btn-soft big-btn" onclick="closeLocal()">취소</button>' +
+      '<button type="button" class="btn-danger big-btn" onclick="doReset()">🔄 새로 시작</button>' +
+    '</div>'
+  );
+}
+function openTeamNames(){
+  openLocal(
+    '<div class="modal-head"><span class="modal-tag">✏️ 팀 이름 변경</span><button type="button" class="btn-soft sm" onclick="closeLocal()">취소</button></div>' +
+    '<h2>4개 진영 이름 정하기</h2>' +
+    '<p class="muted">비워 두면 지금 이름 그대로 둘게요. (최대 12자)</p>' +
+    TEAMS_META.map(function(m, i){
+      return '<label class="fld"><span>' + m.icon + ' ' + m.dir + '</span>' +
+        '<input id="tn-' + i + '" type="text" maxlength="12" value="' + esc(S.teams[i].name) + '"></label>';
+    }).join('') +
+    '<div class="host-row"><button type="button" class="btn-primary big-btn" onclick="saveTeamNames()">저장하기</button></div>'
+  );
+  setTimeout(function(){ const el = $('tn-0'); if(el){ try{ el.focus(); }catch(e){} } }, 60);
+}
+function openHelp(){
+  openLocal(
+    '<div class="modal-head"><span class="modal-tag">진행 안내</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
+    '<h2>⛺ 약속의 땅으로 진행 방법</h2>' +
+    '<p><b>1. 세 가지 화면</b><br>상단 탭에서 <b>📺 말판(LED) · 🎤 사회자 · 📱 팀장</b>을 오가거나, 사회자 화면의 <b>다른 화면으로 열기</b>로 새 창/새 탭을 띄우면 <b>같은 기기에서는 저절로 실시간 동기화</b>돼요. 다른 기기(스마트폰)는 🌐 멀티 기기 설정에서 Firebase RTDB 주소와 방 코드를 넣고 <b>QR/링크</b>로 들어오면 돼요.</p>' +
+    '<p><b>2. 말판 20칸</b><br>0번 고센 땅(출발)에서 시작해 <b>아래 줄 → 오른쪽 → 위쪽 → 왼쪽</b> 순서로 한 바퀴 돌아요. 주사위 두 개의 합만큼 한 칸씩 이동하고, <b>출발점을 지나거나 도착하면 +100달란트</b>. 같은 숫자(더블)가 나오면 한 번 더 굴려요.</p>' +
+    '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 퀴즈(32문항)</b>·<b>OX 퀴즈(12문항)</b>: 정답을 맞히면 그 칸에 적힌 달란트를 받아요. OX 칸에는 OX 문제만 나와요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>7초 순서 기억하기</b>: 4개 아이콘 순서를 7초 동안 외우고 순서대로 누르면 +200.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
+    '<p><b>4. 사회자 안전장치</b><br>사회자 화면에서 <b>정답 보기(힌트)</b>, <b>정답 통과·오답 처리·다른 문제로 재출제·건너뛰기</b>, 팀별 <b>−50/+50/+100</b> 점수 보정, <b>팀 이름</b>·<b>총 라운드(2~12)</b> 변경, <b>소리 켜기/끄기</b>, <b>처음부터 다시</b>가 가능해요.</p>' +
+    '<p><b>5. 되돌리기(Undo)</b><br>주사위·퀴즈·찬스·기억하기·점수 보정·다음 차례까지 <b>매 단계를 스냅샷(최대 30단계)</b>으로 저장해 한 번 누를 때마다 정확히 한 단계씩 뒤로 돌아가요.</p>' +
+    '<p><b>6. 팀장 스마트폰</b><br>진행 중인 퀴즈·OX·찬스·기억하기가 팀장 폰에도 똑같이 뜨고, 자기 차례일 때 정답 선택·찬스 확인·순서 터치까지 직접 할 수 있어요. 다른 팀 차례에는 구경만 해요.</p>'
+  );
+}
+
+/* ---------- 13. 멀티 기기 설정 (Firebase RTDB) ---------- */
+function openSettings(){
+  const cur = CFG.db || '';
+  const roomVal = (CFG.db && CFG.room) ? CFG.room : (S.roomCode || displayRoom());
+  openLocal(
+    '<div class="modal-head"><span class="modal-tag">🌐 멀티 기기 설정</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
+    '<h2>🌐 멀티 기기 설정 (Firebase RTDB)</h2>' +
+    '<p class="muted">같은 기기(탭)끼리는 <b>설정 없이도 자동</b>으로 실시간 동기화돼요. 교회 LED PC · 사회자 태블릿 · 팀장 스마트폰처럼 <b>서로 다른 기기</b>를 연결할 때만 이 설정을 채우세요.</p>' +
+    '<div class="conn-state" id="setConnState">' + esc(connLabel()) + '</div>' +
+    '<label class="fld"><span>Firebase RTDB URL <small>(이 게임 전용 새 프로젝트)</small></span>' +
+      '<input id="setDb" type="url" inputmode="url" autocomplete="off" placeholder="https://내프로젝트-default-rtdb.firebaseio.com" value="' + esc(cur) + '"></label>' +
+    '<label class="fld"><span>방 코드 (숫자 4~6자리)</span>' +
+      '<div class="row"><input id="setRoom" type="text" inputmode="numeric" maxlength="6" placeholder="4자리 숫자" value="' + esc(roomVal) + '">' +
+      '<button type="button" class="btn-soft" onclick="genRoomCode()">🎲 새 코드</button></div></label>' +
+    '<div class="host-row">' +
+      '<button type="button" class="btn-primary" onclick="connectFromSettings()">🔗 연결하고 동기화</button>' +
+      '<button type="button" class="btn-soft" onclick="testFromSettings()">📡 연결 테스트</button>' +
+      '<button type="button" class="btn-danger" onclick="disconnectFromSettings()">연결 해제 (로컬)</button>' +
+    '</div>' +
+    '<div class="settings-msg" id="setMsg"></div>' +
+    '<div class="link-box"><b>📱 기기별 접속 링크 · QR</b>' +
+      '<div class="link-grid" id="linkGrid"></div>' +
+      '<div class="qr-wrap" id="qrWrap"></div>' +
+    '</div>' +
+    '<div class="warn-box">⚠️ <b>주의:</b> 여기에는 <b>이 게임 전용 새 Firebase 프로젝트</b>의 RTDB 주소만 넣어 주세요. 교회 관리 앱 등 다른 앱이 쓰는 Firebase 주소·DB는 절대 건드리지 않아요(이 게임은 <code>' + RTDB_NS + '</code> 경로에만 읽고 씁니다).<br>테스트 동안만 RTDB 규칙을 <code>.read: true / .write: true</code>로 열고, 행사가 끝나면 다시 잠가 주세요.</div>' +
+    '<p class="muted small">규칙 예시(새 프로젝트 → Realtime Database → 규칙): <code>{"rules": {".read": true, ".write": true}}</code></p>'
+  );
+  renderLinkList();
+  updateConnPill();
+}
+function genRoomCode(){
+  const el = $('setRoom');
+  if(el) el.value = String(1000 + randInt(9000));
+}
+function renderLinkList(){
+  const grid = $('linkGrid');
+  if(!grid) return;
+  const rows = [
+    { target:'board', label:'📺 말판' },
+    { target:'host', label:'🎤 사회자' },
+    { target:'team=0', label:'🦁 유다 팀장' },
+    { target:'team=1', label:'🌊 르우벤 팀장' },
+    { target:'team=2', label:'🌿 에브라임 팀장' },
+    { target:'team=3', label:'🦅 단 팀장' },
+  ];
+  const isFile = location.protocol === 'file:';
+  let html = isFile
+    ? '<div class="warn-box" style="margin:0 0 6px">지금은 파일(<code>file://</code>)로 열려 있어요. 이 주소는 다른 기기에서 열 수 없어요. <b>웹/미니앱 주소</b>로 올려서 열면 스마트폰에서도 QR·링크로 바로 접속돼요.</div>'
+    : '';
+  rows.forEach(function(r){
+    const url = buildLink(r.target);
+    html += '<div class="link-row"><span class="lbl">' + r.label + '</span>' +
+      '<span class="url" title="' + esc(url) + '">' + esc(url) + '</span>' +
+      '<button type="button" class="btn-soft" onclick="copyLink(\'' + r.target + '\')">복사</button>' +
+      '<button type="button" class="btn-soft" onclick="showQR(\'' + r.target + '\')">QR</button></div>';
+  });
+  grid.innerHTML = html;
+}
+function copyLink(target){
+  const url = buildLink(target);
+  copyText(url);
+}
+function copyText(text){
+  function fallback(){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? '📋 링크를 복사했어요.' : '복사가 어려워요. 링크를 길게 눌러 선택해 주세요.');
+    }catch(e){ showToast('복사가 어려워요. 링크를 길게 눌러 선택해 주세요.'); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast('📋 링크를 복사했어요.'); }, fallback);
+  } else fallback();
+}
+function showQR(target){
+  const wrap = $('qrWrap');
+  if(!wrap) return;
+  const url = buildLink(target);
+  const label = (target === 'board') ? '말판' : (target === 'host') ? '사회자' : (target.slice(0, 4) + ' ' + target.slice(5) + '번 팀장');
+  const svg = qrSvg(url);
+  if(!svg){
+    wrap.innerHTML = '<div class="warn-box">링크가 너무 길어(272바이트 초과) QR을 만들 수 없어요. <b>복사</b> 버튼으로 링크를 보내 주세요.</div>';
+    return;
+  }
+  wrap.innerHTML = '<div class="qr-title">' + esc(label) + ' 접속 QR</div>' + svg + '<div class="qr-url">' + esc(url) + '</div>';
+}
+function connectFromSettings(){
+  const msgEl = $('setMsg');
+  function setMsg(t, cls){ if(msgEl){ msgEl.textContent = t; msgEl.className = 'settings-msg ' + (cls || ''); } }
+  const dbEl = $('setDb'), roomEl = $('setRoom');
+  const rawDb = dbEl ? dbEl.value.trim() : '';
+  const room = roomEl ? roomEl.value.replace(/[^0-9]/g, '').slice(0, 6) : '';
+  if(!rawDb){ setMsg('Firebase RTDB URL을 입력해 주세요.', 'no'); return; }
+  const db = normalizeDbUrl(rawDb);
+  if(!db){ setMsg('주소 형식이 올바르지 않아요. https://…firebaseio.com 형식으로 넣어 주세요.', 'no'); return; }
+  if(!/^\d{4,6}$/.test(room)){ setMsg('방 코드는 숫자 4~6자리로 정해 주세요.', 'no'); return; }
+  CFG.db = db; CFG.room = room;
+  saveCfg();
+  S.roomCode = room;
+  setMsg('연결 중…', '');
+  renderLinkList();
+  startRemoteSub(); // 방이 이미 있으면 불러오고, 없으면 이 기기 상태로 방을 만든다
+  setTimeout(function(){
+    if(conn.kind === 'error') setMsg('❌ ' + conn.msg, 'no');
+    else if(conn.kind === 'connected') setMsg('✅ 연결됐어요! 방 코드 ' + room + ' — 다른 기기에서 위 링크/QR로 들어오면 실시간으로 함께 움직여요.', 'ok');
+    else setMsg(connLabel(), '');
+    renderAll();
+  }, 800);
+}
+async function testFromSettings(){
+  const msgEl = $('setMsg');
+  function setMsg(t, cls){ if(msgEl){ msgEl.textContent = t; msgEl.className = 'settings-msg ' + (cls || ''); } }
+  const dbEl = $('setDb');
+  const db = normalizeDbUrl(dbEl ? dbEl.value.trim() : '');
+  if(!db){ setMsg('주소 형식이 올바르지 않아요.', 'no'); return; }
+  setMsg('📡 테스트 중…', '');
+  try{
+    const res = await fetch(db + '/.json?shallow=true', { cache:'no-store' });
+    if(res.ok) setMsg('✅ 응답 OK (' + res.status + '). 이제 [연결하고 동기화]를 누르세요.', 'ok');
+    else if(res.status === 401 || res.status === 403) setMsg('⚠️ 권한 오류(' + res.status + '). 테스트 동안 규칙을 {"rules":{".read":true,".write":true}}로 열어 주세요.', 'no');
+    else setMsg('⚠️ HTTP ' + res.status + ' — 주소를 확인해 주세요.', 'no');
+  }catch(e){
+    setMsg('❌ 연결 실패: ' + ((e && e.message) || '네트워크 오류') + ' (주소·인터넷 확인)', 'no');
+  }
+}
+function disconnectFromSettings(){
+  stopRemoteSub();
+  CFG.db = ''; CFG.room = '';
+  saveCfg();
+  setConn('local');
+  S.roomCode = S.roomCode || '7421';
+  renderAll();
+  renderLinkList();
+  const msgEl = $('setMsg');
+  if(msgEl){ msgEl.textContent = '로컬 모드로 돌아왔어요. (같은 기기 탭끼리만 동기화)'; msgEl.className = 'settings-msg ok'; }
+  showToast('🟢 로컬 모드로 돌아왔어요.');
+}
+
+
+/* ---------- 14. 순수 인라인 JS QR 생성기 (byte 모드 · EC L · 버전 1~10) ---------- */
+const QR = (function(){
+  // data=데이터 코드워드 수, ec=블록당 오류정정 코드워드 수, blocks=[[블록수, 블록당 데이터 수], ...]
+  const TABLE = {
+    1:  { data:19,  ec:7,  blocks:[[1,19]] },
+    2:  { data:34,  ec:10, blocks:[[1,34]] },
+    3:  { data:55,  ec:15, blocks:[[1,55]] },
+    4:  { data:80,  ec:20, blocks:[[1,80]] },
+    5:  { data:108, ec:26, blocks:[[1,108]] },
+    6:  { data:136, ec:18, blocks:[[2,68]] },
+    7:  { data:156, ec:20, blocks:[[2,78]] },
+    8:  { data:194, ec:24, blocks:[[2,97]] },
+    9:  { data:232, ec:30, blocks:[[2,116]] },
+    10: { data:274, ec:18, blocks:[[2,68],[2,69]] },
+  };
+  const ALIGN = {
+    1:[], 2:[6,18], 3:[6,22], 4:[6,26], 5:[6,30], 6:[6,34],
+    7:[6,22,38], 8:[6,24,42], 9:[6,26,46], 10:[6,28,50]
+  };
+  function gmul(a, b){
+    let p = 0;
+    for(let i = 0; i < 8; i++){
+      if(b & 1) p ^= a;
+      const hi = a & 0x80;
+      a = (a << 1) & 0xFF;
+      if(hi) a ^= 0x1D;
+      b >>= 1;
+    }
+    return p;
+  }
+  function rsGen(deg){
+    let poly = [1];
+    let alpha = 1;
+    for(let i = 0; i < deg; i++){
+      const next = new Array(poly.length + 1).fill(0);
+      for(let j = 0; j < poly.length; j++){
+        next[j] ^= poly[j];
+        next[j + 1] ^= gmul(poly[j], alpha);
+      }
+      poly = next;
+      alpha = gmul(alpha, 2);
+    }
+    return poly;
+  }
+  function rsEncode(data, ecLen){
+    const gen = rsGen(ecLen);
+    const res = new Array(ecLen).fill(0);
+    for(let i = 0; i < data.length; i++){
+      const factor = data[i] ^ res[0];
+      res.shift(); res.push(0);
+      if(factor !== 0){
+        for(let j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], factor);
+      }
+    }
+    return res;
+  }
+  function bchFormat(data){
+    let d = data << 10;
+    for(let i = 14; i >= 10; i--){ if((d >> i) & 1) d ^= 0x537 << (i - 10); }
+    return ((data << 10) | (d & 0x3FF)) ^ 0x5412;
+  }
+  function versionBits(v){
+    let d = v << 12;
+    for(let i = 17; i >= 12; i--){ if((d >> i) & 1) d ^= 0x1F25 << (i - 12); }
+    return (v << 12) | (d & 0xFFF);
+  }
+  function utf8Bytes(str){
+    if(window.TextEncoder) return Array.from(new TextEncoder().encode(str));
+    const enc = unescape(encodeURIComponent(str));
+    const out = [];
+    for(let i = 0; i < enc.length; i++) out.push(enc.charCodeAt(i));
+    return out;
+  }
+  function maskFn(mask, r, c){
+    switch(mask){
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    }
+    return false;
+  }
+  function buildBase(version){
+    const size = 17 + 4 * version;
+    const m = [], func = [];
+    for(let r = 0; r < size; r++){
+      m.push(new Array(size).fill(0));
+      func.push(new Array(size).fill(false));
+    }
+    function finder(r0, c0){
+      for(let r = -1; r <= 7; r++){
+        for(let c = -1; c <= 7; c++){
+          const rr = r0 + r, cc = c0 + c;
+          if(rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          let dark = 0;
+          if(r >= 0 && r <= 6 && c >= 0 && c <= 6){
+            const ring = (r === 0 || r === 6 || c === 0 || c === 6);
+            const core = (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+            dark = (ring || core) ? 1 : 0;
+          }
+          m[rr][cc] = dark; func[rr][cc] = true;
+        }
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    const centers = ALIGN[version] || [];
+    for(let a = 0; a < centers.length; a++){
+      for(let b = 0; b < centers.length; b++){
+        const r = centers[a], c = centers[b];
+        if((r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8)) continue;
+        for(let dr = -2; dr <= 2; dr++){
+          for(let dc = -2; dc <= 2; dc++){
+            const dark = (Math.max(Math.abs(dr), Math.abs(dc)) !== 1) ? 1 : 0;
+            m[r + dr][c + dc] = dark; func[r + dr][c + dc] = true;
+          }
+        }
+      }
+    }
+    for(let i = 8; i < size - 8; i++){
+      if(!func[6][i]){ m[6][i] = (i % 2 === 0) ? 1 : 0; func[6][i] = true; }
+      if(!func[i][6]){ m[i][6] = (i % 2 === 0) ? 1 : 0; func[i][6] = true; }
+    }
+    for(let i = 0; i < 15; i++){
+      let r1, c1, r2, c2;
+      if(i < 6){ r1 = i; c1 = 8; } else if(i < 8){ r1 = i + 1; c1 = 8; } else { r1 = size - 15 + i; c1 = 8; }
+      if(i < 8){ r2 = 8; c2 = size - 1 - i; } else if(i === 8){ r2 = 8; c2 = 7; } else { r2 = 8; c2 = 14 - i; }
+      func[r1][c1] = true; func[r2][c2] = true;
+    }
+    func[size - 8][8] = true; m[size - 8][8] = 1;
+    if(version >= 7){
+      const vb = versionBits(version);
+      for(let i = 0; i < 18; i++){
+        const bit = (vb >> i) & 1;
+        const a = Math.floor(i / 3), b = i % 3;
+        m[a][size - 11 + b] = bit; func[a][size - 11 + b] = true;
+        m[size - 11 + b][a] = bit; func[size - 11 + b][a] = true;
+      }
+    }
+    return { size: size, m: m, func: func };
+  }
+  function encodeData(bytes, version){
+    const t = TABLE[version];
+    const bits = [];
+    function push(val, len){ for(let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    push(4, 4);
+    push(bytes.length, version <= 9 ? 8 : 16);
+    for(let i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    const cap = t.data * 8;
+    const term = Math.min(4, cap - bits.length);
+    for(let i = 0; i < term; i++) bits.push(0);
+    while(bits.length % 8 !== 0) bits.push(0);
+    const cw = [];
+    for(let i = 0; i < bits.length; i += 8){
+      let v = 0;
+      for(let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      cw.push(v);
+    }
+    let pi = 0;
+    while(cw.length < t.data){ cw.push(pi === 0 ? 0xEC : 0x11); pi ^= 1; }
+    return cw;
+  }
+  function interleave(dataCw, version){
+    const t = TABLE[version];
+    const dBlocks = [], eBlocks = [];
+    let off = 0;
+    for(let b = 0; b < t.blocks.length; b++){
+      const count = t.blocks[b][0], dc = t.blocks[b][1];
+      for(let i = 0; i < count; i++){
+        const blk = dataCw.slice(off, off + dc); off += dc;
+        dBlocks.push(blk);
+        eBlocks.push(rsEncode(blk, t.ec));
+      }
+    }
+    const out = [];
+    let maxD = 0;
+    dBlocks.forEach(function(b){ if(b.length > maxD) maxD = b.length; });
+    for(let i = 0; i < maxD; i++){
+      for(let b = 0; b < dBlocks.length; b++) if(i < dBlocks[b].length) out.push(dBlocks[b][i]);
+    }
+    for(let i = 0; i < t.ec; i++){
+      for(let b = 0; b < eBlocks.length; b++) out.push(eBlocks[b][i]);
+    }
+    return out;
+  }
+  function placeData(base, codewords, mask){
+    const size = base.size, m = base.m, func = base.func;
+    const totalBits = codewords.length * 8;
+    let bitIdx = 0, up = true;
+    for(let col = size - 1; col > 0; col -= 2){
+      if(col === 6) col--;
+      for(let k = 0; k < size; k++){
+        const r = up ? (size - 1 - k) : k;
+        for(let c = col; c >= col - 1; c--){
+          if(func[r][c]) continue;
+          let bit = 0;
+          if(bitIdx < totalBits){
+            bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+            bitIdx++;
+          }
+          if(maskFn(mask, r, c)) bit ^= 1;
+          m[r][c] = bit;
+        }
+      }
+      up = !up;
+    }
+  }
+  function placeFormat(base, mask){
+    const size = base.size, m = base.m;
+    const fmt = bchFormat((1 << 3) | mask); // EC 레벨 L = 01
+    for(let i = 0; i < 15; i++){
+      const bit = (fmt >> i) & 1;
+      let r1, c1, r2, c2;
+      if(i < 6){ r1 = i; c1 = 8; } else if(i < 8){ r1 = i + 1; c1 = 8; } else { r1 = size - 15 + i; c1 = 8; }
+      if(i < 8){ r2 = 8; c2 = size - 1 - i; } else if(i === 8){ r2 = 8; c2 = 7; } else { r2 = 8; c2 = 14 - i; }
+      m[r1][c1] = bit; m[r2][c2] = bit;
+    }
+    m[size - 8][8] = 1;
+  }
+  function penalty(m){
+    const n = m.length;
+    let p = 0;
+    for(let r = 0; r < n; r++){
+      let run = 1;
+      for(let c = 1; c < n; c++){
+        if(m[r][c] === m[r][c - 1]) run++;
+        else { if(run >= 5) p += 3 + (run - 5); run = 1; }
+      }
+      if(run >= 5) p += 3 + (run - 5);
+    }
+    for(let c = 0; c < n; c++){
+      let run = 1;
+      for(let r = 1; r < n; r++){
+        if(m[r][c] === m[r - 1][c]) run++;
+        else { if(run >= 5) p += 3 + (run - 5); run = 1; }
+      }
+      if(run >= 5) p += 3 + (run - 5);
+    }
+    for(let r = 0; r < n - 1; r++){
+      for(let c = 0; c < n - 1; c++){
+        const v = m[r][c];
+        if(v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) p += 3;
+      }
+    }
+    const p1 = [1,0,1,1,1,0,1,0,0,0,0], p2 = [0,0,0,0,1,0,1,1,1,0,1];
+    for(let r = 0; r < n; r++){
+      for(let c = 0; c + 11 <= n; c++){
+        let ok1 = true, ok2 = true;
+        for(let k = 0; k < 11; k++){
+          if(m[r][c + k] !== p1[k]) ok1 = false;
+          if(m[r][c + k] !== p2[k]) ok2 = false;
+        }
+        if(ok1 || ok2) p += 40;
+      }
+    }
+    for(let c = 0; c < n; c++){
+      for(let r = 0; r + 11 <= n; r++){
+        let ok1 = true, ok2 = true;
+        for(let k = 0; k < 11; k++){
+          if(m[r + k][c] !== p1[k]) ok1 = false;
+          if(m[r + k][c] !== p2[k]) ok2 = false;
+        }
+        if(ok1 || ok2) p += 40;
+      }
+    }
+    let dark = 0;
+    for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) dark += m[r][c];
+    const pct = dark * 100 / (n * n);
+    p += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return p;
+  }
+  function encode(text){
+    const bytes = utf8Bytes(text);
+    let version = 0;
+    for(let v = 1; v <= 10; v++){
+      const t = TABLE[v];
+      const hdr = 4 + (v <= 9 ? 8 : 16);
+      if(hdr + bytes.length * 8 <= t.data * 8){ version = v; break; }
+    }
+    if(!version) return null;
+    const dataCw = encodeData(bytes, version);
+    const allCw = interleave(dataCw, version);
+    let best = null, bestScore = Infinity;
+    for(let mask = 0; mask < 8; mask++){
+      const base = buildBase(version);
+      placeData(base, allCw, mask);
+      placeFormat(base, mask);
+      const sc = penalty(base.m);
+      if(sc < bestScore){ bestScore = sc; best = base; }
+    }
+    return { version: version, size: best.size, modules: best.m };
+  }
+  return { encode: encode, _table: TABLE };
+})();
+function qrSvg(text){
+  let q = null;
+  try{ q = QR.encode(text); }catch(e){ q = null; }
+  if(!q) return null;
+  const s = q.size, qz = 4, dim = s + qz * 2;
+  let d = '';
+  for(let r = 0; r < s; r++){
+    for(let c = 0; c < s; c++){
+      if(q.modules[r][c]) d += 'M' + (c + qz) + ',' + (r + qz) + 'h1v1h-1z';
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges" role="img" aria-label="QR 코드">' +
+    '<rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/>' +
+    '<path d="' + d + '" fill="#111111"/></svg>';
+}
+
+/* ---------- 15. 이동·게임 동작 ---------- */
+function computeMove(from, delta){
+  let pos = from, passed = false;
+  if(delta > 0){
+    for(let s = 0; s < delta; s++){
+      pos = (pos + 1) % TILE_COUNT;
+      if(pos === START_TILE) passed = true;
+    }
+  } else if(delta < 0){
+    for(let s = 0; s < -delta; s++){
+      pos = (pos - 1 + TILE_COUNT) % TILE_COUNT;
+    }
+  }
+  return { to: pos, passed: passed };
+}
+// 통합 이동 함수: 출발점 통과/도착 보너스(+100)를 여기서만 지급한다.
+function applyMove(teamIdx, delta, source){
+  const tm = S.teams[teamIdx];
+  const from = tm.pos;
+  const info = computeMove(from, delta);
+  tm.pos = info.to;
+  let bonus = 0;
+  if(info.passed || info.to === START_TILE){
+    bonus = TILES[START_TILE].amount;
+    tm.score += bonus;
+    if(source !== 'chance'){
+      addLog('🏕️ ' + teamName(teamIdx) + ' 진영이 출발점을 지나왔어요! +' + bonus + '달란트');
+      sfxGood(); burstConfetti(70);
+      showToast(teamName(teamIdx) + ' 진영 출발점 통과! +' + bonus + '달란트 🎉');
+    }
+  }
+  return { from: from, to: info.to, passed: info.passed, bonus: bonus };
+}
+
+// 주사위 굴리기 (모든 화면에서 호출 가능 · 팀장 화면은 자기 차례일 때만)
+async function rollDice(){
+  if(isAnimating) return;
+  if(currentView === 'team' && S.turn !== myTeamId){ showToast('지금은 ' + teamName(S.turn) + ' 진영 차례예요!'); return; }
+  if(S.modal){ showToast('먼저 진행 중인 미션을 마쳐 주세요!'); return; }
+  if(S.busyUntil && S.busyUntil > Date.now()) return;
+
+  const curIdx = S.turn;
+  const curMeta = teamMeta(curIdx);
+  const curNm = teamName(curIdx);
+  isAnimating = true;
+  pushHistory();
+  S.busyUntil = Date.now() + 6000;
+  S.rolling = true;
+  S.rollSeq = (S.rollSeq || 0) + 1;
+  lastActorActionAt = Date.now();
+  sfxDice();
+  saveState(); // 다른 화면에도 '굴리는 중' 표시
+
+  const d1El = $('die1'), d2El = $('die2');
+  const final1 = 1 + randInt(6);
+  const final2 = 1 + randInt(6);
+  for(let i = 0; i < 7; i++){
+    drawDie(d1El, 1 + randInt(6));
+    drawDie(d2El, 1 + randInt(6));
+    await wait(70);
+  }
+  S.dice = [final1, final2];
+  S.diceSum = final1 + final2;
+  S.rolling = false;
+  drawDie(d1El, final1); drawDie(d2El, final2);
+  const ds = $('diceSum'); if(ds) ds.textContent = '합계 ' + S.diceSum + '!';
+  const isDouble = (final1 === final2);
+  showToast(curMeta.icon + ' ' + curNm + ': ' + final1 + ' + ' + final2 + ' = ' + S.diceSum + '칸!' + (isDouble ? ' (더블!)' : ''));
+  saveState();
+  await wait(260);
+
+  // 한 칸씩 이동
+  let passedStart = false;
+  for(let s = 0; s < S.diceSum; s++){
+    const prev = S.teams[curIdx].pos;
+    const next = (prev + 1) % TILE_COUNT;
+    S.teams[curIdx].pos = next;
+    if(next === START_TILE) passedStart = true;
+    sfxHop();
+    saveState();
+    const dock = $('dock-' + next);
+    if(dock && dock.lastElementChild){
+      const p = dock.lastElementChild;
+      p.classList.remove('hop');
+      void p.offsetWidth;
+      p.classList.add('hop');
+    }
+    await wait(165);
+  }
+  if(passedStart){
+    const bonus = TILES[START_TILE].amount;
+    S.teams[curIdx].score += bonus;
+    addLog('🏕️ ' + curNm + ' 진영이 출발점을 지나왔어요! +' + bonus + '달란트');
+    showToast(curNm + ' 진영 출발점 통과! +' + bonus + '달란트 🎉');
+    sfxGood(); burstConfetti(85);
+  }
+  if(isDouble && !S.extraTurn){
+    S.extraTurn = true;
+    addLog('✨ ' + curNm + ' 진영 주사위 더블! 한 번 더 기회!');
+  }
+  S.busyUntil = 0;
+  isAnimating = false;
+  resolveTile(curIdx, S.teams[curIdx].pos, 0, false);
+}
+
+// 칸 도착 처리 (chain으로 무한 연쇄 방지: 최대 2단계)
+function resolveTile(teamIdx, pos, chain, noHistory){
+  chain = chain || 0;
+  noHistory = !!noHistory;
+  const t = TILES[pos];
+  const tm = S.teams[teamIdx];
+  const nm = teamName(teamIdx);
+  if(chain > MAX_CHAIN){ openRestModal(teamIdx, pos, '미션이 너무 길게 이어져 여기서 잠시 쉬어가요!', noHistory); return; }
+
+  if(t.type === 'quiz'){
+    openQuiz(teamIdx, t.qkind || 'mc', { tileIdx: pos, reward: t.amount, chain: chain, noHistory: noHistory });
+    return;
+  }
+  if(t.type === 'chance'){
+    if(chain > 0){
+      openRestModal(teamIdx, pos, '찬스 카드가 연달아 나오지 않도록 이번 칸은 그냥 쉬어가요!', noHistory);
+      return;
+    }
+    openRandomChance(teamIdx, { tileIdx: pos, chain: chain });
+    return;
+  }
+  if(t.type === 'memory'){
+    startMemoryGame(teamIdx, { tileIdx: pos, reward: t.amount, chain: chain, noHistory: noHistory });
+    return;
+  }
+  if(t.type === 'bonus' && t.move != null){
+    if(!noHistory) pushHistory();
+    addLog('☁️ ' + nm + ' 진영 ' + t.name + '! ' + (t.move > 0 ? '+' : '') + t.move + '칸 앞으로 이동');
+    const res = applyMove(teamIdx, t.move, 'tile');
+    S.modal = null;
+    saveState();
+    resolveTile(teamIdx, res.to, chain + 1, true);
+    return;
+  }
+  if(t.type === 'bonus'){
+    if(!noHistory) pushHistory();
+    tm.score += t.amount;
+    addLog(t.ico + ' ' + nm + ' 진영 ' + t.name + '! +' + t.amount + '달란트');
+    S.modal = { kind:'info', ico:t.ico, title: nm + ' 진영 — ' + t.name + '!', body: esc(t.desc) + '<br><b>+' + t.amount + '달란트 획득!</b>', tone:'ok' };
+    sfxGood(); burstConfetti(45);
+    lastActorActionAt = Date.now();
+    saveState();
+    return;
+  }
+  if(t.type === 'trial'){
+    if(!noHistory) pushHistory();
+    const amt = Math.abs(t.amount);
+    tm.score = Math.max(0, tm.score - amt);
+    addLog(t.ico + ' ' + nm + ' 진영 ' + t.name + ' (-' + amt + '달란트)');
+    S.modal = { kind:'info', ico:t.ico, title: nm + ' 진영 — ' + t.name, body: esc(t.desc) + '<br><b>-' + amt + '달란트</b>', tone:'no' };
+    sfxBad();
+    lastActorActionAt = Date.now();
+    saveState();
+    return;
+  }
+  if(t.type === 'corner'){
+    if(!noHistory) pushHistory();
+    if(t.act !== 'start'){
+      tm.score += t.amount;
+      addLog(t.ico + ' ' + nm + ' 진영 ' + t.name + ' 도착! +' + t.amount + '달란트');
+    } else {
+      addLog(t.ico + ' ' + nm + ' 진영 ' + t.name + ' 도착! 출발점 보너스 +' + t.amount + '달란트');
+    }
+    S.modal = { kind:'info', ico:t.ico, title: nm + ' 진영 — ' + t.name + '!', body: esc(t.desc) + '<br><b>+' + t.amount + '달란트 보너스!</b>', tone:'ok' };
+    sfxFanfare(); burstConfetti(70);
+    lastActorActionAt = Date.now();
+    saveState();
+    return;
+  }
+  openRestModal(teamIdx, pos, esc(t.desc), noHistory);
+}
+function openRestModal(teamIdx, pos, msg, noHistory){
+  const t = TILES[pos];
+  if(!noHistory) pushHistory();
+  const nm = teamName(teamIdx);
+  S.modal = { kind:'info', ico:t.ico, title: nm + ' 진영 — ' + t.name, body: msg || esc(t.desc), tone:'ok' };
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+/* ---------- 16. 퀴즈 ---------- */
+function drawQuestion(kind){
+  const pool = (kind === 'ox') ? QUIZ_OX : QUIZ_MC;
+  let deck = (S.deck && Array.isArray(S.deck[kind])) ? S.deck[kind].slice() : [];
+  if(deck.length === 0){
+    deck = shuffle(pool.map(function(_, i){ return i; }));
+    // 새 덱의 마지막에 뽑을 문제가 직전 문제와 같지 않게
+    if(deck.length > 1 && deck[deck.length - 1] === S.lastQ[kind]){
+      const tmp = deck[0]; deck[0] = deck[deck.length - 1]; deck[deck.length - 1] = tmp;
+    }
+  }
+  const idx = deck.pop();
+  S.deck[kind] = deck;
+  S.lastQ[kind] = idx;
+  return idx;
+}
+function openQuiz(teamIdx, qkind, opts){
+  opts = opts || {};
+  if(!opts.noHistory) pushHistory();
+  const qIdx = drawQuestion(qkind);
+  const reward = (opts.reward != null) ? opts.reward : (qkind === 'ox' ? TILES[9].amount : TILES[2].amount);
+  S.modal = {
+    kind:'quiz', qkind: qkind, teamIdx: teamIdx, qIdx: qIdx, reward: reward,
+    tileIdx: (opts.tileIdx != null ? opts.tileIdx : null),
+    answered:false, chosen:null, correct:null, chain: opts.chain || 0
+  };
+  addLog((qkind === 'ox' ? '⭕ ' : '📖 ') + teamName(teamIdx) + ' 진영 ' + (qkind === 'ox' ? 'OX ' : '') + '퀴즈! (+' + reward + '달란트)');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function openManualQuiz(kind){
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  const isOx = (kind === 'ox');
+  openQuiz(S.turn, isOx ? 'ox' : 'mc', {
+    reward: isOx ? TILES[9].amount : TILES[2].amount,
+    tileIdx: null, chain: 0
+  });
+}
+function answerQuiz(idx){
+  if(isAnimating) return;
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz' || m.answered) return;
+  if(currentView === 'team' && myTeamId !== m.teamIdx){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
+  const isOx = m.qkind === 'ox';
+  const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+  if(!q) return;
+  const ok = (idx === q.ans);
+  pushHistory();
+  m.chosen = idx; m.answered = true; m.correct = ok;
+  const nm = teamName(m.teamIdx);
+  if(ok){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('📖 ' + nm + ' 진영 ' + (isOx ? 'OX ' : '') + '퀴즈 정답! +' + m.reward + '달란트');
+    sfxGood(); burstConfetti(60);
+  } else {
+    addLog('📖 ' + nm + ' 진영 ' + (isOx ? 'OX ' : '') + '퀴즈 아쉬운 오답!');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function hostForceQuiz(res){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz') return;
+  if(isAnimating) return;
+  if(res === 'redraw'){
+    pushHistory();
+    m.qIdx = drawQuestion(m.qkind);
+    m.answered = false; m.chosen = null; m.correct = null;
+    addLog('🔁 ' + teamName(m.teamIdx) + ' 진영 퀴즈를 다른 문제로 다시 냈어요.');
+    lastActorActionAt = Date.now();
+    saveState();
+    showToast('새 문제로 다시 냈어요.');
+    return;
+  }
+  if(m.answered) return;
+  if(res !== 'correct' && res !== 'wrong') return;
+  pushHistory();
+  const nm = teamName(m.teamIdx);
+  m.answered = true; m.chosen = null; m.correct = (res === 'correct');
+  if(res === 'correct'){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('📖 ' + nm + ' 진영 퀴즈 사회자 정답 처리 +' + m.reward + '달란트');
+    sfxGood(); burstConfetti(50);
+  } else {
+    addLog('📖 ' + nm + ' 진영 퀴즈 사회자 오답 처리');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function hostSkipMission(){
+  if(!S.modal) return;
+  if(isAnimating) return;
+  if(S.modal.kind === 'podium'){ closePodium(); return; }
+  pushHistory();
+  advanceTurn();
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast('미션을 건너뛰고 다음 차례로 넘겼어요.');
+}
+function skipChanceArrival(){
+  const m = S.modal;
+  if(!m || m.kind !== 'chance') return;
+  pushHistory();
+  advanceTurn();
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+/* ---------- 17. 찬스 카드 ---------- */
+function applyChanceCard(card, teamIdx){
+  const tm = S.teams[teamIdx];
+  const parts = [];
+  let moved = null;
+  if(card.score){
+    if(card.score.team){ tm.score += card.score.team; parts.push('+' + card.score.team + '달란트'); }
+    if(card.score.all){
+      S.teams.forEach(function(t){ t.score += card.score.all; });
+      parts.push('모든 진영 +' + card.score.all + '달란트');
+    }
+    if(card.score.top != null){
+      const mx = Math.max.apply(null, S.teams.map(function(t){ return t.score; }));
+      const isTop = (tm.score === mx);
+      const amt = isTop ? card.score.top : card.score.notTop;
+      tm.score += amt;
+      parts.push((isTop ? '1등 보너스' : '응원 보너스') + ' +' + amt + '달란트');
+    }
+  }
+  if(card.extraTurn){ S.extraTurn = true; parts.push('추가 턴'); }
+  if(card.move != null){
+    moved = applyMove(teamIdx, card.move, 'chance');
+    parts.push((card.move > 0 ? '+' : '') + card.move + '칸 이동 (' + moved.from + '번 → ' + moved.to + '번 ' + TILES[moved.to].name + ')');
+    if(moved.bonus > 0) parts.push('출발점 통과 +' + moved.bonus + '달란트');
+  }
+  return { note: parts.join(' · '), moved: moved };
+}
+function openRandomChance(teamIdx, opts){
+  opts = opts || {};
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  pushHistory();
+  let pool = CHANCE_CARDS.filter(function(c){ return c.id !== S.lastChance; });
+  if(!pool.length) pool = CHANCE_CARDS;
+  const card = pool[randInt(pool.length)];
+  S.lastChance = card.id;
+  const res = applyChanceCard(card, teamIdx);
+  S.modal = {
+    kind:'chance', teamIdx: teamIdx, cardId: card.id, title: card.title, tone: card.kind, text: card.text,
+    resultNote: res.note, moved: res.moved, pendingArrival: !!res.moved,
+    tileIdx: (opts.tileIdx != null ? opts.tileIdx : null), chain: opts.chain || 0
+  };
+  addLog('🎁 ' + teamName(teamIdx) + ' 찬스: ' + card.title + (res.note ? ' · ' + res.note : ''));
+  if(card.kind === 'ok'){ sfxGood(); burstConfetti(60); } else { sfxBad(); }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function confirmChance(){
+  const m = S.modal;
+  if(!m || m.kind !== 'chance') return;
+  if(currentView === 'team' && myTeamId !== m.teamIdx){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
+  if(isAnimating) return;
+  pushHistory();
+  const teamIdx = m.teamIdx;
+  if(m.pendingArrival && m.moved){
+    const to = m.moved.to;
+    S.modal = null;
+    resolveTile(teamIdx, to, 1, true);
+  } else {
+    advanceTurn();
+    lastActorActionAt = Date.now();
+    saveState();
+  }
+}
+
+/* ---------- 18. 7초 순서 기억하기 ---------- */
+function startMemoryGame(teamIdx, opts){
+  opts = opts || {};
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  if(!opts.noHistory) pushHistory();
+  const pool = shuffle(MEM_ITEMS.map(function(_, i){ return i; })).slice(0, 4);
+  const shuffled = shuffle(pool);
+  const reward = (opts.reward != null) ? opts.reward : TILES[11].amount;
+  S.modal = {
+    kind:'memory', teamIdx: teamIdx, seq: pool, shuffled: shuffled, picked: [], phase:'show',
+    deadline: Date.now() + QUIZ_TIME_MS, duration: QUIZ_TIME_MS, reward: reward, result: null,
+    tileIdx: (opts.tileIdx != null ? opts.tileIdx : null), chain: opts.chain || 0
+  };
+  addLog('🧠 ' + teamName(teamIdx) + ' 진영 7초 순서 기억하기! (성공 +' + reward + '달란트)');
+  lastMemSec = null;
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function memTick(){
+  const m = S.modal;
+  if(!m || m.kind !== 'memory' || m.phase !== 'show'){ lastMemSec = null; return; }
+  const rem = Math.max(0, m.deadline - Date.now());
+  const fill = $('memFill');
+  if(fill) fill.style.width = Math.max(0, Math.min(100, (rem / (m.duration || QUIZ_TIME_MS)) * 100)) + '%';
+  const sec = Math.ceil(rem / 1000);
+  if(sec !== lastMemSec){
+    if(sec <= 3 && sec > 0) sfxTick();
+    lastMemSec = sec;
+  }
+  if(rem <= 0) memBeginPick();
+}
+function memBeginPick(){
+  const m = S.modal;
+  if(!m || m.kind !== 'memory' || m.phase !== 'show') return;
+  if(m.deadline && Date.now() < m.deadline - 5) return;
+  m.phase = 'pick'; m.deadline = 0;
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function memSkipWait(){
+  const m = S.modal;
+  if(m && m.kind === 'memory' && m.phase === 'show'){
+    m.deadline = 0;
+    memBeginPick();
+  }
+}
+function pickMem(shuffledIdx){
+  const m = S.modal;
+  if(!m || m.kind !== 'memory' || m.phase !== 'pick') return;
+  if(currentView === 'team' && myTeamId !== m.teamIdx){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
+  if(m.picked.indexOf(shuffledIdx) >= 0) return;
+  pushHistory();
+  m.picked.push(shuffledIdx);
+  playTone(440 + m.picked.length * 90, .09, 'sine', .12);
+  if(m.picked.length === m.seq.length){
+    const ok = m.picked.every(function(si, i){ return m.shuffled[si] === m.seq[i]; });
+    m.phase = 'done'; m.result = ok ? 'ok' : 'no';
+    const nm = teamName(m.teamIdx);
+    if(ok){
+      S.teams[m.teamIdx].score += m.reward;
+      addLog('🧠 ' + nm + ' 진영 7초 기억하기 대성공! +' + m.reward + '달란트');
+      sfxFanfare(); burstConfetti(95);
+    } else {
+      addLog('🧠 ' + nm + ' 진영 7초 기억하기 아쉽게 실패!');
+      sfxBad();
+    }
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function hostForceMemory(ok){
+  const m = S.modal;
+  if(!m || m.kind !== 'memory' || m.phase === 'done') return;
+  pushHistory();
+  m.phase = 'done'; m.result = ok ? 'ok' : 'no';
+  const nm = teamName(m.teamIdx);
+  if(ok){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('🧠 ' + nm + ' 진영 기억하기 사회자 성공 처리 +' + m.reward + '달란트');
+    sfxFanfare(); burstConfetti(70);
+  } else {
+    addLog('🧠 ' + nm + ' 진영 기억하기 사회자 실패 처리');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+/* ---------- 19. 차례·되돌리기·점수·라운드 ---------- */
+function advanceTurn(){
+  S.modal = null;
+  if(S.extraTurn){
+    S.extraTurn = false;
+    addLog('🔁 ' + teamName(S.turn) + ' 진영 추가 턴 시작!');
+  } else {
+    S.turn = (S.turn + 1) % 4;
+    if(S.turn === 0){
+      S.round++;
+      if(S.round > S.maxRounds){
+        S.modal = { kind:'podium' };
+        addLog('🏆 모든 라운드 완료! 시상식으로 넘어가요!');
+        return;
+      }
+      addLog('📣 ROUND ' + S.round + ' 시작!');
+    }
+  }
+}
+function nextTurn(){
+  if(isAnimating) return;
+  if(currentView === 'team'){
+    const m = S.modal;
+    if(m && m.teamIdx != null && m.teamIdx !== myTeamId){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
+    if(!m && S.turn !== myTeamId){ showToast('지금은 우리 팀 차례가 아니에요!'); return; }
+  }
+  pushHistory();
+  advanceTurn();
+  lastActorActionAt = Date.now();
+  saveState();
+  if(S.modal && S.modal.kind === 'podium'){ sfxFanfare(); burstConfetti(140); }
+}
+function undoLast(){
+  if(isAnimating) return;
+  if(!S.history || !S.history.length){ showToast('되돌릴 기록이 없어요.'); return; }
+  const hist = S.history.slice();
+  const prev = hist.pop();
+  if(!prev) return;
+  const keepSeq = S.seq || 0;
+  S = normalizeState(prev);
+  S.history = hist;
+  S.seq = keepSeq;
+  lastActorActionAt = Date.now();
+  showToast('↩️ 한 단계 되돌렸어요. (남은 되돌리기 ' + hist.length + '단계)');
+  saveState();
+}
+function adjustScore(idx, delta){
+  if(isAnimating) return;
+  pushHistory();
+  S.teams[idx].score = Math.max(0, S.teams[idx].score + delta);
+  addLog('⚖️ ' + teamName(idx) + ' 진영 점수 보정 ' + (delta > 0 ? '+' : '') + delta);
+  if(delta > 0) sfxGood(); else sfxBad();
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function changeMaxRounds(delta){
+  if(isAnimating) return;
+  const next = Math.max(2, Math.min(12, S.maxRounds + delta));
+  if(next === S.maxRounds) return;
+  pushHistory();
+  S.maxRounds = next;
+  addLog('🔢 총 라운드를 ' + S.maxRounds + '라운드로 바꿨어요.');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function changeRound(delta){
+  if(isAnimating) return;
+  const next = Math.max(1, Math.min(S.maxRounds, Math.min(S.round, S.maxRounds) + delta));
+  if(next === Math.min(S.round, S.maxRounds)) return;
+  pushHistory();
+  S.round = next;
+  S.modal = null;
+  addLog('🔢 현재 라운드를 ' + S.round + '라운드로 바꿨어요.');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function saveTeamNames(){
+  const next = [];
+  let changed = false;
+  for(let i = 0; i < 4; i++){
+    const el = $('tn-' + i);
+    const v = el ? el.value.trim().slice(0, 12) : '';
+    const nm = v || S.teams[i].name;
+    next.push(nm);
+    if(nm !== S.teams[i].name) changed = true;
+  }
+  if(!changed){ closeLocal(); return; }
+  pushHistory();
+  for(let i = 0; i < 4; i++) S.teams[i].name = next[i];
+  addLog('✏️ 팀 이름을 바꿨어요: ' + next.join(' · '));
+  closeLocal();
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast('팀 이름을 저장했어요!');
+}
+function doReset(){
+  closeLocal();
+  const keepRoom = (CFG.db && CFG.room) ? CFG.room : (S.roomCode || '7421');
+  const keepMax = S.maxRounds || 6;
+  const keepSeq = S.seq || 0;
+  S = defaultState({ roomCode: keepRoom, maxRounds: keepMax, seq: keepSeq });
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast('🔄 새 게임을 시작했어요!');
+}
+function showPodium(){
+  if(isAnimating) return;
+  pushHistory();
+  S.modal = { kind:'podium' };
+  lastActorActionAt = Date.now();
+  saveState();
+  sfxFanfare(); burstConfetti(140);
+}
+function closePodium(){
+  if(!S.modal || S.modal.kind !== 'podium') return;
+  pushHistory();
+  S.modal = null;
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+/* ---------- 20. 부팅 ---------- */
+function onHashChange(){
+  const H = parseHash();
+  if(H.team != null) myTeamId = H.team;
+  currentView = H.view || 'board';
+  applyViewUI();
+  renderAll();
+}
+(function boot(){
+  try{ soundOn = localStorage.getItem(SOUND_KEY) !== '0'; }catch(e){ soundOn = true; }
+  CFG = loadCfg();
+  S = normalizeState(loadStateRaw());
+  const H = parseHash();
+  if(H.db){
+    const u = normalizeDbUrl(H.db);
+    if(u) CFG.db = u;
+  }
+  if(H.room && CFG.db) CFG.room = H.room;
+  if(CFG.db && !CFG.room){
+    CFG.room = /^\d{4,6}$/.test(String(S.roomCode || '')) ? String(S.roomCode) : String(1000 + randInt(9000));
+  }
+  if(CFG.db && CFG.room) S.roomCode = CFG.room;
+  saveCfg();
+  if(H.team != null) myTeamId = H.team;
+  currentView = H.view || 'board';
+  applyViewUI();
+  initBoard();
+  initChannel();
+  const lb = $('localBackdrop');
+  if(lb){
+    lb.addEventListener('click', function(ev){ if(ev.target === lb) closeLocal(); });
+  }
+  window.addEventListener('resize', updateTopbarHeight);
+  window.addEventListener('hashchange', onHashChange);
+  updateTopbarHeight();
+  renderAll();
+  if(CFG.db && CFG.room){
+    startRemoteSub();
+  } else {
+    setConn('local');
+  }
+  setInterval(memTick, 100);
+})();
+
+</script>
+</body>
+</html>
