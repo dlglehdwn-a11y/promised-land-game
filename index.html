@@ -131,6 +131,10 @@ input{font-family:inherit;font-size:16px}
 .tile.type-ox{background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 100%);border-color:#fb923c}
 .tile.type-chance{background:linear-gradient(180deg,#fefce8 0%,#fef08a 100%);border-color:#eab308}
 .tile.type-memory{background:linear-gradient(180deg,#f5f3ff 0%,#ddd6fe 100%);border-color:#8b5cf6}
+.tile.type-cho{background:linear-gradient(180deg,#fffbeb 0%,#fde68a 100%);border-color:#eab308}
+.tile.type-manna{background:linear-gradient(180deg,#fffbeb 0%,#fde68a 100%);border-color:#f59e0b}
+.tile.type-jericho{background:linear-gradient(180deg,#fff7ed 0%,#fed7aa 100%);border-color:#ea580c}
+.tile.type-bomb{background:linear-gradient(180deg,#f5f3ff 0%,#e9d5ff 100%);border-color:#7c3aed}
 .tile.type-bonus{background:linear-gradient(180deg,#ecfdf5 0%,#bbf7d0 100%);border-color:#22c55e}
 .tile.type-trial{background:linear-gradient(180deg,#fff1f2 0%,#fecdd3 100%);border-color:#fb7185}
 .tile.highlight{border-color:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.7),0 10px 24px rgba(0,0,0,.28);z-index:6;transform:scale(1.03)}
@@ -368,7 +372,166 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
 }
 .toast.on{transform:translateX(-50%) translateY(0)}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+/* ===== v3: 퀴즈 타이머 · 스틸 찬스 · 신규 미니게임 ===== */
+.quiz-timer{display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:8px 12px;border-radius:16px;background:linear-gradient(135deg,#1e3a5f 0%,#2b5384 100%);color:#fff;box-shadow:0 6px 16px rgba(30,58,95,.22)}
+.quiz-timer .qt-label{font-size:12px;font-weight:800;color:#e2e8f0;white-space:nowrap}
+.quiz-timer .qt-track{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+.quiz-timer .qt-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fde68a,#fbbf24,#f59e0b);transition:width .12s linear,background .3s ease;box-shadow:0 0 12px rgba(251,191,36,.6)}
+.quiz-timer .qt-num{min-width:2.2em;text-align:center;font-size:clamp(22px,2vw,34px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.quiz-timer.low{background:linear-gradient(135deg,#7f1d1d,#b91c1c);animation:qtPulse .5s ease-in-out infinite}
+.quiz-timer.low .qt-fill{background:linear-gradient(90deg,#fca5a5,#ef4444,#dc2626);box-shadow:0 0 14px rgba(239,68,68,.8)}
+.quiz-timer.low .qt-num{color:#fff;text-shadow:0 0 12px rgba(254,202,202,.95)}
+@keyframes qtPulse{0%,100%{transform:scale(1);box-shadow:0 6px 16px rgba(127,29,29,.35)}50%{transform:scale(1.03);box-shadow:0 0 0 6px rgba(239,68,68,.32),0 8px 22px rgba(127,29,29,.5)}}
+.modal-led .quiz-timer{padding:10px 18px;gap:14px}
+.modal-led .quiz-timer .qt-track{height:22px}
+.modal-led .quiz-timer .qt-num{font-size:clamp(34px,3.2vw,54px)}
+.timeup-badge{display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff;font-weight:900;padding:4px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(220,38,38,.4);animation:popBadge .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes popBadge{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.shake{animation:shakeX .45s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* 초성 카드 타일 */
+.cho-stage{margin:10px 0 4px;text-align:center}
+.cho-tiles{display:flex;justify-content:center;gap:clamp(6px,1vw,16px);flex-wrap:wrap;margin:4px 0 12px}
+.cho-tile{display:inline-flex;align-items:center;justify-content:center;width:clamp(58px,8.6vw,112px);height:clamp(68px,10vw,130px);font-size:clamp(32px,5.2vw,68px);font-weight:900;color:#78350f;background:linear-gradient(180deg,#fef9c3 0%,#fde68a 48%,#f59e0b 100%);border:3px solid #b45309;border-radius:18px;box-shadow:0 7px 0 #92400e,0 14px 24px rgba(146,64,14,.32),inset 0 2px 0 rgba(255,255,255,.75);text-shadow:0 2px 0 rgba(255,255,255,.55);transform:rotate(var(--tilt,0deg));animation:choPop .42s cubic-bezier(.2,1.5,.4,1) both}
+.cho-tile:nth-child(odd){--tilt:-2deg}
+.cho-tile:nth-child(even){--tilt:2deg}
+@keyframes choPop{from{transform:translateY(16px) scale(.5) rotate(var(--tilt,0deg));opacity:0}to{transform:translateY(0) scale(1) rotate(var(--tilt,0deg));opacity:1}}
+.cho-hint{display:inline-flex;align-items:center;gap:8px;background:#1e3a5f;color:#fff;padding:8px 16px;border-radius:999px;font-size:clamp(13px,1.2vw,20px);font-weight:800;box-shadow:0 4px 12px rgba(30,58,95,.25);max-width:100%;line-height:1.35;text-align:left}
+.cho-hint b{background:#fbbf24;color:#1e293b;font-size:.78em;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.mg-banner{position:relative;display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(120deg,#1e3a5f,#2f5f93);box-shadow:0 6px 16px rgba(30,58,95,.2);margin:6px 0 10px}
+.mg-banner svg.banner-art{height:clamp(42px,4.4vw,64px);width:auto;flex:0 0 auto}
+.mg-banner b{font-size:clamp(16px,1.35vw,24px);display:block;line-height:1.25}
+.mg-banner span{font-size:clamp(11px,.95vw,16px);color:#fde68a;font-weight:800;display:block}
+.manna-banner{background:linear-gradient(120deg,#7c2d12,#b45309 55%,#f59e0b)}
+.manna-banner span,.jeri-banner span{color:#fef3c7}
+.jeri-banner{background:linear-gradient(120deg,#7c2d12,#b91c1c 55%,#ea580c)}
+.bomb-banner{background:linear-gradient(120deg,#0f172a,#3b0764 55%,#991b1b)}
+.mg-stat{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.mg-count-big{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.mg-count-big span{font-size:clamp(28px,3vw,46px);font-weight:900;color:#b45309;line-height:1;display:inline-block;font-variant-numeric:tabular-nums}
+.mg-count-big span.pop{animation:countPop .28s cubic-bezier(.2,1.7,.4,1)}
+@keyframes countPop{0%{transform:scale(1.5);color:#dc2626}100%{transform:scale(1);color:#b45309}}
+.mg-count-big small{font-size:clamp(13px,1vw,18px);font-weight:800;color:#92400e}
+.mg-progress{flex:1}
+.mg-bar{height:14px;border-radius:999px;background:#e7d9c3;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.mg-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#f59e0b);transition:width .12s linear}
+.mg-time{font-weight:900;font-size:clamp(15px,1.2vw,22px);color:#1e3a5f;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+.modal-led .mg-bar{height:20px}
+/* 만나 받기 */
+.manna-field{position:relative;height:300px;border-radius:18px;overflow:hidden;border:3px solid #d4a85a;background:linear-gradient(180deg,#fff7d6 0%,#fde3a7 45%,#e9b872 100%);box-shadow:inset 0 0 26px rgba(120,53,15,.18)}
+.modal-led .manna-field{height:clamp(280px,42vh,360px)}
+.manna-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.manna-item{position:absolute;top:2px;left:50%;width:clamp(48px,5vw,66px);height:clamp(48px,5vw,66px);padding:0;background:transparent;border:0;box-shadow:none;cursor:pointer;z-index:3;will-change:transform;min-height:0;filter:drop-shadow(0 4px 6px rgba(146,64,14,.35));touch-action:manipulation}
+.manna-item svg{width:100%;height:100%;display:block;pointer-events:none}
+.manna-item:active{transform:scale(1.22)}
+.manna-basket{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:clamp(124px,15vw,196px);z-index:2;pointer-events:none}
+.manna-basket svg{width:100%;height:auto;display:block}
+.manna-basket.bump{animation:basketBump .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes basketBump{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.14,.88)}100%{transform:translateX(-50%) scale(1)}}
+.manna-field.readonly .manna-item{pointer-events:none}
+.manna-tip{font-size:clamp(12px,1vw,16px);font-weight:800;color:#92400e;text-align:center;margin-top:6px}
+/* 여리고 함성 */
+.jeri-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(120px,1fr);gap:14px;align-items:center;margin-top:6px}
+.jeri-wall{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(7,1fr);gap:3px;height:clamp(200px,23vw,260px);padding:8px;border-radius:14px;background:#4b3626;box-shadow:inset 0 4px 10px rgba(0,0,0,.38),0 8px 18px rgba(75,54,38,.28);overflow:hidden;transition:box-shadow .2s ease}
+.brick{border-radius:4px;background:linear-gradient(180deg,#cbb79c,#9c8468);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18);transition:background .12s ease,box-shadow .12s ease}
+.brick.lit{background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px rgba(251,191,36,.55)}
+.jeri-wall.shake{animation:wallShake .16s linear infinite;box-shadow:inset 0 4px 10px rgba(0,0,0,.38),0 0 0 4px rgba(239,68,68,.45),0 0 22px rgba(239,68,68,.55)}
+@keyframes wallShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.4deg)}50%{transform:translate(2px,-1px) rotate(.3deg)}75%{transform:translate(-1px,1px) rotate(-.2deg)}}
+.jeri-cracks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jeri-cracks path{fill:none;stroke:#3b2412;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s ease;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+.jeri-wall.c1 .cr1,.jeri-wall.c2 .cr2,.jeri-wall.c3 .cr3{opacity:1}
+.jeri-wall.collapsed{overflow:visible;border-color:transparent;background:transparent;box-shadow:none;animation:none}
+.jeri-wall.collapsed .brick{background:linear-gradient(180deg,#fde68a,#f59e0b);animation:brickFall .9s cubic-bezier(.3,.7,.4,1) forwards;animation-delay:var(--bd,0ms)}
+.jeri-wall.collapsed .jeri-cracks{display:none}
+@keyframes brickFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--bx,0px),var(--by,120px)) rotate(var(--br,90deg));opacity:.12}}
+.jeri-cheer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.jeri-cheer b{font-size:clamp(38px,5.6vw,88px);font-weight:900;color:#fff;text-shadow:0 4px 0 #b45309,0 0 26px rgba(251,191,36,.95);transform:rotate(-6deg);animation:cheerPop .55s cubic-bezier(.2,1.8,.4,1) both;white-space:nowrap}
+@keyframes cheerPop{0%{transform:scale(.2) rotate(-18deg);opacity:0}60%{transform:scale(1.18) rotate(-4deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+.jeri-side{text-align:center}
+.jeri-pct{font-weight:900;color:#b91c1c;line-height:1;font-size:clamp(36px,4.4vw,68px);font-variant-numeric:tabular-nums}
+.jeri-pct small{font-size:.42em;color:#92400e;margin-left:2px}
+.jeri-side .mg-bar{margin:6px 0}
+.jeri-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.jeri-tap-btn{width:100%;min-height:96px;border-radius:24px;font-size:clamp(22px,2vw,30px);font-weight:900;color:#fff;background:radial-gradient(circle at 30% 25%,#f97316,#b91c1c 70%);box-shadow:0 8px 0 #7f1d1d,0 14px 24px rgba(185,28,28,.35);letter-spacing:-.5px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.jeri-tap-btn:active,.jeri-tap-btn.tapped{transform:translateY(5px) scale(.97);box-shadow:0 3px 0 #7f1d1d,0 6px 12px rgba(185,28,28,.3)}
+.jeri-mic-btn{width:100%;min-height:52px;font-size:16px;background:#1e3a5f;color:#fff;border-radius:16px}
+.jeri-mic-btn.on{background:#dc2626}
+.jeri-mic-live{display:none;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#1e40af;background:#eff6ff;border:2px solid #93c5fd;border-radius:12px;padding:6px 10px}
+.jeri-mic-live.on{display:flex}
+.mic-bars{display:inline-flex;align-items:flex-end;gap:3px;height:22px}
+.mic-bars i{width:5px;background:#2563eb;border-radius:3px;height:6px;display:block;transition:height .08s linear}
+/* 폭탄 돌리기 */
+.bomb-stage{position:relative;text-align:center;padding:6px 0 2px}
+.bomb-holder{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;font-weight:900;font-size:clamp(16px,1.5vw,24px);color:#fff;background:var(--tc,#dc2626);box-shadow:0 6px 16px rgba(0,0,0,.25);margin-bottom:4px}
+.bomb-art{width:clamp(140px,14vw,190px);margin:4px auto;position:relative}
+.bomb-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(15,23,42,.35))}
+.bomb-art.shake{animation:bombShake .18s linear infinite}
+@keyframes bombShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+.fuse-spark{animation:sparkFlicker .3s steps(2,end) infinite}
+@keyframes sparkFlicker{0%{opacity:1;transform:scale(1)}100%{opacity:.65;transform:scale(1.25)}}
+.bomb-fuse{max-width:520px;margin:6px auto 4px}
+.bomb-fuse .mg-bar-fill{background:linear-gradient(90deg,#f59e0b,#f97316,#dc2626);transition:width .1s linear}
+.bomb-fuse.hot .mg-bar-fill{background:linear-gradient(90deg,#ef4444,#dc2626);box-shadow:0 0 14px rgba(239,68,68,.7)}
+.bomb-time{font-size:clamp(26px,2.6vw,42px);font-weight:900;color:#b91c1c;font-variant-numeric:tabular-nums}
+.bomb-pass-btn{width:100%;max-width:460px;min-height:76px;border-radius:22px;font-size:clamp(20px,1.8vw,28px);font-weight:900;color:#fff;background:radial-gradient(circle at 30% 25%,#f97316,#dc2626 65%);box-shadow:0 8px 0 #7f1d1d,0 14px 24px rgba(220,38,38,.35);margin-top:6px}
+.bomb-pass-btn:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 #7f1d1d}
+.bomb-wait{padding:14px;border-radius:14px;background:#f1f5f9;border:2px dashed #94a3b8;font-weight:800;color:#334155;margin-top:8px;font-size:clamp(14px,1.15vw,18px)}
+.bomb-boom-art{width:clamp(150px,17vw,220px);margin:0 auto;animation:boomPop .5s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes boomPop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* 5초 기억하기 */
+.mem-timer-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.mem-count{min-width:1.4em;text-align:center;font-size:clamp(42px,4.6vw,76px);font-weight:900;color:#b45309;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #fff,0 4px 12px rgba(217,119,6,.25);display:inline-block}
+.mem-count.low{color:#dc2626}
+.mem-count.pop{animation:memNumPop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes memNumPop{0%{transform:scale(1.7);color:#dc2626}100%{transform:scale(1);color:#b45309}}
+.mem-timer-row .timer-track{flex:1;height:18px;margin:0}
+.mem-timer-row .timer-fill.low{background:linear-gradient(90deg,#f97316,#dc2626)}
+.mem-grid .mem-card{animation:cardFlip .5s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes cardFlip{0%{transform:rotateY(90deg) scale(.8);opacity:0}100%{transform:rotateY(0) scale(1);opacity:1}}
+/* 스틸 찬스 */
+.steal-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(120deg,#7c2d12,#ea580c 55%,#f59e0b);color:#fff;border-radius:16px;padding:10px 16px;margin:8px 0;font-weight:900;font-size:clamp(15px,1.35vw,24px);box-shadow:0 6px 16px rgba(234,88,12,.32);animation:stealGlow 1s ease-in-out infinite}
+@keyframes stealGlow{0%,100%{box-shadow:0 6px 16px rgba(234,88,12,.32)}50%{box-shadow:0 0 0 5px rgba(251,191,36,.45),0 8px 22px rgba(234,88,12,.5)}}
+.steal-banner.try{background:linear-gradient(120deg,#1e3a5f,#2563eb);animation:none;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.steal-count{display:inline-flex;align-items:baseline;gap:3px;background:#fff;color:#b91c1c;border-radius:999px;padding:2px 12px;font-size:1.05em;white-space:nowrap}
+.steal-count b{font-size:1.3em;font-variant-numeric:tabular-nums}
+.steal-bar{height:14px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;margin:0 0 10px}
+.steal-bar .steal-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fde68a,#fbbf24,#ef4444);transition:width .1s linear}
+.steal-buzz-btn{width:100%;min-height:92px;border-radius:24px;font-size:clamp(22px,2.1vw,30px);font-weight:900;color:#fff;background:radial-gradient(circle at 30% 25%,#fbbf24,#d97706 55%,#b45309);box-shadow:0 8px 0 #78350f,0 14px 26px rgba(180,83,9,.4);letter-spacing:-.5px;animation:buzzPulse .7s ease-in-out infinite;margin-top:10px}
+.steal-buzz-btn:active{transform:translateY(5px) scale(.97);box-shadow:0 3px 0 #78350f}
+.steal-buzz-btn:disabled{animation:none;opacity:.5}
+@keyframes buzzPulse{0%,100%{box-shadow:0 8px 0 #78350f,0 14px 26px rgba(180,83,9,.4)}50%{box-shadow:0 8px 0 #78350f,0 0 0 10px rgba(251,191,36,.4),0 18px 34px rgba(180,83,9,.65)}}
+.steal-wait-note{margin-top:10px;padding:12px;border-radius:14px;background:#fff7ed;border:2px dashed #fb923c;color:#9a3412;font-weight:900;text-align:center;font-size:clamp(14px,1.15vw,18px);line-height:1.45}
+.steal-tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 10px;font-size:.8em;font-weight:900;margin-left:6px}
+.quiz-opt.eliminated{background:#fff1f2;border-color:#fca5a5;color:#b91c1c;text-decoration:line-through;text-decoration-thickness:2.5px;opacity:.9}
+/* 미니게임 결과 화면 */
+.mg-result-hero{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0;padding:10px;border-radius:18px;background:linear-gradient(180deg,#fffbeb,#fde68a);border:3px solid #f59e0b}
+.manna-basket-res{width:clamp(120px,13vw,180px)}
+.manna-basket-res svg{width:100%;height:auto;display:block}
+.mg-result-num{font-weight:900;color:#b45309;line-height:1;white-space:nowrap}
+.mg-result-num span{font-size:clamp(44px,5vw,84px)}
+.mg-result-num small{font-size:clamp(15px,1.2vw,22px);margin-left:4px;color:#92400e}
+.bomb-stage.boom{min-height:120px}
+.bomb-stage.boom .jeri-cheer b{font-size:clamp(60px,6.4vw,100px);color:#fde047;text-shadow:0 5px 0 #b45309,0 0 30px rgba(253,224,71,.95)}
+.bomb-res-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.bomb-res-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#fff;border:2px solid var(--tc,#cbd5e1);color:#1e293b;font-weight:900;font-size:clamp(13px,1.05vw,18px)}
+.bomb-res-chip.lost{background:#fee2e2;border-color:#dc2626;color:#991b1b;text-decoration:line-through;text-decoration-thickness:2px}
+/* 타이머 설정 */
+.timer-chip{background:#fff;border:2px solid #cbd5e1;color:#1e293b;font-size:13px;padding:4px 10px;min-height:38px;border-radius:10px}
+.timer-chip b{color:#b45309}
+.timer-chip:disabled,.timer-chip.off{opacity:.5}
+.timer-settings{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-top:10px}
+.timer-settings b{font-size:13.5px;color:#1e3a5f}
+.timer-settings .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.timer-settings .row span{font-size:12.5px;font-weight:800;color:#475569}
 /* Responsive */
+@media(max-width:680px){
+  .jeri-stage{grid-template-columns:1fr}
+  .jeri-wall{height:190px}
+  .mg-banner{padding:7px 11px;gap:9px}
+  .mg-banner svg.banner-art{height:38px}
+  .manna-field{height:280px}
+  .steal-buzz-btn{min-height:84px}
+}
 @media(max-width:980px){
   .board-layout{grid-template-columns:1fr}
   .side-panel{flex-direction:row;flex-wrap:wrap;overflow:visible}
@@ -411,6 +574,232 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
   .modal h2{font-size:19px}
   .host-controls{grid-template-columns:1fr}
   .link-row .url{max-width:110px}
+}
+.pop-fx{position:fixed;z-index:120;pointer-events:none;font-weight:900;font-size:26px;color:#b45309;text-shadow:0 2px 0 #fff,0 4px 10px rgba(146,64,14,.45);animation:popFx .62s ease-out forwards}
+@keyframes popFx{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-140%) scale(1.35);opacity:0}}
+/* ===== v3 가독성 업그레이드 (강단 10m 뒤에서도 한눈에) ===== */
+.brand h1{font-size:20px;letter-spacing:-.4px}
+.brand-badge{font-size:13px;padding:3px 9px}
+.mode-switch button{font-size:15px;padding:7px 14px;min-height:42px}
+.conn-pill{font-size:12.5px;padding:6px 11px}
+.room-pill{font-size:13px;padding:5px 11px}
+.icon-btn{font-size:17px;min-width:44px}
+.round-box small{font-size:12px;color:#e2e8f0}
+.round-box strong{font-size:clamp(20px,1.75vw,26px)}
+.round-badge{font-size:13px;padding:5px 11px}
+.panel-title{font-size:14.5px;margin-bottom:7px}
+.team-card{padding:7px 9px;gap:9px}
+.team-avatar{width:40px;height:40px;flex-basis:40px;font-size:21px}
+.team-name{font-size:16.5px;font-weight:900}
+.team-sub{font-size:12px;color:#475569;font-weight:800;margin-top:2px}
+.team-score b{font-size:23px}
+.team-score span{font-size:11px;color:#475569;font-weight:800}
+.log-item{font-size:13px;line-height:1.4;color:#1e293b;padding:6px 8px}
+.tile{padding:2px 3px 19px}
+.tile-tag{font-size:clamp(9.5px,.78vw,14px);padding:1px 6px;background:rgba(255,255,255,.95);color:#1e293b}
+.tile-num{font-size:clamp(10px,.8vw,14px)}
+.tile-ico{font-size:clamp(20px,1.95vw,36px);margin-top:2px}
+.tile-name{font-size:clamp(12.5px,1.32vw,23px);font-weight:900;line-height:1.12;margin-top:2px}
+.tile-pts{font-size:clamp(11.5px,1.02vw,18px);font-weight:900;margin-top:2px;padding:0 8px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.tile-pts.plus{background:#15803d;color:#fff}
+.tile-pts.minus{background:#dc2626;color:#fff}
+.tile-pts.card{background:#b45309;color:#fff}
+.tile-pts.move{background:#1d4ed8;color:#fff}
+.arena-title{font-size:clamp(15px,1.45vw,24px);padding:5px 17px}
+.turn-banner{font-size:clamp(17px,1.65vw,28px);padding:7px 20px}
+.dice-sum{font-size:clamp(17px,1.7vw,28px)}
+.btn-primary{font-size:18px;padding:13px 26px}
+.btn-navy,.btn-soft,.btn-green{font-size:15px;padding:12px 17px}
+.arena-hint{font-size:clamp(12px,.95vw,15px);color:#fff8dc}
+/* 사회자 화면 */
+.host-grid h2{font-size:22px}
+.host-status{font-size:15px;line-height:1.65}
+.host-round{font-size:14.5px}
+.host-round .sep{width:12px}
+.host-round button{font-size:14px;min-height:40px;padding:5px 12px}
+.timer-chip{font-size:14px;min-height:40px;padding:5px 12px}
+.adj-card{font-size:15.5px}
+.adj-btns button{font-size:14.5px;min-height:40px;min-width:46px}
+.host-controls .hc{font-size:15.5px;padding:12px 8px}
+.host-mission-panel .quiz-opt{font-size:15.5px;min-height:46px}
+.host-mission-panel h2{font-size:21px}
+.empty-mission{font-size:16px}
+.reveal-box{font-size:15px}
+/* 팀장 화면 */
+.captain-hero h2{font-size:28px}
+.captain-hero p{font-size:16.5px}
+.captain-roll{font-size:22px}
+.score-chip{font-size:14px}
+.score-chip b{font-size:17px}
+.tiny-title{font-size:14px}
+.team-picker .pick-btn{font-size:16px;min-height:52px}
+/* 모달 공통 (폰 390×844 기준도 이 크기를 기본으로) */
+.modal h2{font-size:24px;line-height:1.34}
+.modal p{font-size:16px}
+.modal-tag{font-size:13.5px;padding:5px 13px}
+.reward-badge{font-size:17px}
+.quiz-opts{gap:12px;margin:14px 0}
+.quiz-opt{padding:16px 14px;font-size:18.5px;font-weight:900;min-height:58px;line-height:1.3;border-width:2.5px}
+.quiz-opt.ox{font-size:22px;min-height:64px}
+.feedback-box{font-size:17px;padding:13px 16px}
+.spectator-note{font-size:16px;padding:12px 14px}
+.arrive-note{font-size:16px}
+.timer-track{height:18px}
+.mem-grid .mem-card{min-height:104px}
+.mem-card .m-ico{font-size:36px}
+.mem-card .m-lbl{font-size:16px}
+.mem-count{font-size:clamp(48px,5vw,84px)}
+.cho-tile{width:clamp(64px,9.2vw,120px);height:clamp(74px,10.8vw,140px);font-size:clamp(36px,5.6vw,78px)}
+.cho-hint{font-size:clamp(14px,1.3vw,21px);padding:9px 18px}
+.quiz-timer .qt-label{font-size:14px}
+.quiz-timer .qt-track{height:18px}
+.quiz-timer .qt-num{font-size:clamp(28px,2.5vw,42px)}
+.quiz-timer{padding:9px 14px}
+.mg-banner b{font-size:clamp(18px,1.5vw,26px)}
+.mg-banner span{font-size:clamp(13px,1.05vw,17px)}
+.mg-count-big span{font-size:clamp(32px,3.3vw,52px)}
+.mg-count-big small{font-size:clamp(15px,1.15vw,20px)}
+.mg-time{font-size:clamp(17px,1.35vw,24px)}
+.mg-banner{padding:9px 18px}
+.manna-tip{font-size:clamp(13px,1.05vw,17px)}
+.jeri-pct{font-size:clamp(40px,4.6vw,76px)}
+.jeri-tap-btn{font-size:clamp(24px,2.1vw,32px);min-height:102px}
+.jeri-mic-btn{font-size:17px;min-height:56px}
+.bomb-holder{font-size:clamp(18px,1.6vw,26px);padding:9px 20px}
+.bomb-time{font-size:clamp(30px,2.8vw,46px)}
+.bomb-pass-btn{font-size:clamp(22px,1.95vw,30px);min-height:82px}
+.bomb-wait{font-size:clamp(15px,1.25vw,19px)}
+.steal-banner{font-size:clamp(17px,1.55vw,26px);padding:11px 18px}
+.steal-wait-note{font-size:clamp(15px,1.25vw,19px)}
+.steal-buzz-btn{font-size:clamp(24px,2.2vw,32px);min-height:100px}
+.mem-timer-row .timer-track{height:20px}
+/* LED 큰 화면 (1280×720) — 모달 확대 */
+.modal.modal-led{width:min(1120px,96vw);padding:24px 34px}
+.modal.modal-led h2{font-size:clamp(30px,2.9vw,46px);line-height:1.32}
+.modal.modal-led .quiz-opt{font-size:clamp(22px,1.95vw,34px);min-height:78px;padding:18px 22px}
+.modal.modal-led .quiz-opt.ox{min-height:86px}
+.modal.modal-led .feedback-box{font-size:clamp(20px,1.7vw,29px);padding:16px 20px}
+.modal.modal-led .btn-primary.big-btn{font-size:clamp(21px,1.75vw,30px);padding:18px 28px}
+.modal.modal-led .modal-tag{font-size:clamp(15px,1.15vw,19px)}
+.modal.modal-led .reward-badge{font-size:clamp(18px,1.35vw,23px)}
+.modal.modal-led .quiz-timer .qt-num{font-size:clamp(42px,3.9vw,66px);min-width:2em}
+.modal.modal-led .quiz-timer .qt-label{font-size:clamp(15px,1.15vw,19px)}
+.modal.modal-led .quiz-timer .qt-track{height:24px}
+.modal.modal-led .cho-hint{font-size:clamp(18px,1.5vw,25px)}
+.modal.modal-led .cho-tile{width:clamp(96px,9.6vw,130px);height:clamp(112px,11.2vw,152px);font-size:clamp(58px,5.7vw,86px)}
+.modal.modal-led .spectator-note{font-size:clamp(18px,1.45vw,24px)}
+.modal.modal-led .mem-count{font-size:clamp(56px,5.2vw,90px)}
+.modal.modal-led .mem-card{min-height:128px}
+.modal.modal-led .mem-card .m-ico{font-size:48px}
+.modal.modal-led .mem-card .m-lbl{font-size:22px}
+.modal.modal-led .mg-banner b{font-size:clamp(22px,1.7vw,30px)}
+.modal.modal-led .mg-banner span{font-size:clamp(15px,1.2vw,20px)}
+.modal.modal-led .mg-count-big span{font-size:clamp(40px,3.6vw,58px)}
+.modal.modal-led .mg-count-big small{font-size:clamp(18px,1.3vw,23px)}
+.modal.modal-led .mg-time{font-size:clamp(20px,1.5vw,27px)}
+.modal.modal-led .jeri-pct{font-size:clamp(60px,5.2vw,92px)}
+.modal.modal-led .steal-banner{font-size:clamp(20px,1.75vw,30px)}
+.modal.modal-led .steal-count b{font-size:1.45em}
+.modal.modal-led .steal-wait-note{font-size:clamp(18px,1.4vw,24px)}
+.modal.modal-led .bomb-holder{font-size:clamp(21px,1.7vw,29px)}
+.modal.modal-led .bomb-time{font-size:clamp(36px,3vw,52px)}
+.modal.modal-led .bomb-wait{font-size:clamp(18px,1.4vw,24px)}
+.modal.modal-led .manna-tip{font-size:clamp(16px,1.2vw,20px)}
+.modal.modal-led .jeri-stage{grid-template-columns:minmax(0,1.55fr) minmax(170px,1fr)}
+.modal.modal-led .jeri-side .muted.small{font-size:15px}
+.modal.modal-led .modal-head{margin-bottom:10px}
+.modal-led .bomb-art{width:clamp(170px,16vw,230px)}
+.modal.modal-led .timeup-badge{font-size:1em}
+.pop-fx{font-size:30px}
+@media(max-width:680px){
+  .brand h1{display:none}
+  .mode-switch button{font-size:13.5px;padding:6px 10px;min-height:44px}
+  .room-pill{display:none}
+  .panel-title{font-size:13.5px}
+  .team-name{font-size:15px}
+  .team-score b{font-size:20px}
+  .tile-tag{display:none}
+  .tile-num{top:2px;left:3px;font-size:9px}
+  .tile-ico{font-size:18px;margin-top:3px}
+  .tile-name{font-size:10.5px;line-height:1.1}
+  .tile-pts{font-size:9px;padding:0 5px}
+  .arena-title{font-size:12px;padding:3px 10px}
+  .turn-banner{font-size:14px;padding:5px 12px}
+  .dice-sum{font-size:14px}
+  .btn-primary{font-size:14px;padding:10px 16px}
+  .btn-navy,.btn-soft,.btn-green{font-size:13px;padding:10px 12px}
+  .modal{padding:16px;border-radius:20px}
+  .modal h2{font-size:21px;line-height:1.32}
+  .modal p{font-size:15px}
+  .modal-tag{font-size:12px;padding:4px 10px}
+  .reward-badge{font-size:15px}
+  .quiz-opt{font-size:17.5px;padding:15px 13px;min-height:58px}
+  .quiz-opt.ox{font-size:21px;min-height:64px}
+  .feedback-box{font-size:16px;padding:12px 14px}
+  .spectator-note{font-size:15px;padding:11px 12px}
+  .cho-tile{width:clamp(60px,15.2vw,84px);height:clamp(70px,17.5vw,96px);font-size:clamp(34px,9.2vw,52px);border-radius:14px;box-shadow:0 5px 0 #92400e,0 10px 18px rgba(146,64,14,.3),inset 0 2px 0 rgba(255,255,255,.75)}
+  .cho-hint{font-size:13.5px;padding:8px 13px}
+  .quiz-timer{padding:7px 10px;gap:8px}
+  .quiz-timer .qt-label{font-size:12px}
+  .quiz-timer .qt-track{height:14px}
+  .quiz-timer .qt-num{font-size:clamp(26px,7.5vw,36px);min-width:1.9em}
+  .mg-banner{padding:7px 11px;gap:9px}
+  .mg-banner b{font-size:17px}
+  .mg-banner span{font-size:12px}
+  .mg-count-big span{font-size:34px}
+  .mg-count-big small{font-size:14px}
+  .mg-time{font-size:16px}
+  .jeri-pct{font-size:46px}
+  .jeri-wall{height:190px}
+  .jeri-tap-btn{font-size:23px;min-height:92px}
+  .jeri-mic-btn{font-size:16px;min-height:52px}
+  .bomb-holder{font-size:17px;padding:8px 15px}
+  .bomb-time{font-size:30px}
+  .bomb-pass-btn{font-size:22px;min-height:78px}
+  .bomb-wait{font-size:14.5px}
+  .steal-banner{font-size:15.5px;padding:9px 12px;gap:6px}
+  .steal-wait-note{font-size:14.5px}
+  .steal-buzz-btn{font-size:23px;min-height:92px}
+  .mem-count{font-size:52px}
+  .mem-card .m-ico{font-size:34px}
+  .mem-card .m-lbl{font-size:15px}
+  .captain-hero h2{font-size:26px}
+  .captain-hero p{font-size:15.5px}
+  .captain-roll{font-size:21px}
+}
+/* ===== 🎬 3·2·1·짠! 게임 인트로 ===== */
+.intro-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:clamp(360px,50vh,470px);padding:14px 12px 12px;border-radius:20px;background:radial-gradient(circle at 50% 12%,#33619c 0%,#1e3a5f 58%,#142a45 100%);color:#fff;box-shadow:inset 0 0 46px rgba(0,0,0,.4);overflow:hidden}
+.intro-stage::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(251,191,36,.09) 0deg 10deg,transparent 10deg 20deg);animation:introRays 18s linear infinite;pointer-events:none}
+@keyframes introRays{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.intro-stage>*{position:relative;z-index:1}
+.intro-team{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;font-weight:900;font-size:clamp(14px,1.25vw,20px);box-shadow:0 4px 12px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.65)}
+.intro-art{margin:0;line-height:0}
+.intro-art svg{height:clamp(76px,8.6vw,120px);width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.intro-title{font-size:clamp(30px,3.9vw,58px);font-weight:900;letter-spacing:-1px;color:#fde68a;text-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1.1;word-break:keep-all}
+.intro-sub{font-size:clamp(13px,1.1vw,18px);font-weight:800;color:#e2e8f0}
+.intro-num{margin-top:2px;font-size:clamp(96px,14vw,190px);font-weight:900;line-height:.95;color:#fff;text-shadow:0 6px 0 #b45309,0 0 36px rgba(251,191,36,.9);font-variant-numeric:tabular-nums;min-height:.95em;display:flex;align-items:center;justify-content:center}
+.intro-num.go{font-size:clamp(62px,9vw,130px);color:#fde047;letter-spacing:-2px;transform:rotate(-4deg);text-shadow:0 6px 0 #b45309,0 0 44px rgba(253,224,71,.95)}
+.intro-num.pop{animation:introPop .46s cubic-bezier(.2,1.75,.4,1) both}
+@keyframes introPop{0%{transform:scale(2.2);opacity:.2}62%{transform:scale(.92);opacity:1}100%{transform:scale(1)}}
+.intro-num.go.pop{animation:introGoPop .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes introGoPop{0%{transform:scale(.3) rotate(-18deg);opacity:0}65%{transform:scale(1.18) rotate(-2deg);opacity:1}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+.intro-progress{width:min(440px,82%);height:12px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:4px}
+.intro-progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#fde68a);box-shadow:0 0 12px rgba(251,191,36,.7);transition:width .1s linear}
+.modal-led .intro-stage{min-height:clamp(420px,62vh,560px);padding:16px 20px}
+.modal-led .intro-title{font-size:clamp(44px,4.6vw,72px)}
+.modal-led .intro-sub{font-size:clamp(17px,1.35vw,23px)}
+.modal-led .intro-team{font-size:clamp(18px,1.45vw,24px);padding:8px 20px}
+.modal-led .intro-art svg{height:clamp(100px,9.5vw,150px)}
+.modal-led .intro-num{font-size:clamp(130px,15vw,230px)}
+.modal-led .intro-num.go{font-size:clamp(84px,9.5vw,150px)}
+@media(max-width:680px){
+  .intro-stage{min-height:340px;padding:10px 8px}
+  .intro-team{font-size:13.5px;padding:5px 13px}
+  .intro-art svg{height:76px}
+  .intro-title{font-size:29px}
+  .intro-sub{font-size:12.5px}
+  .intro-num{font-size:104px}
+  .intro-num.go{font-size:68px}
 }
 </style>
 </head>
@@ -530,9 +919,10 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
         <button type="button" class="btn-navy" onclick="nextTurn()">⏭️ 다음 팀으로</button>
         <button type="button" class="btn-soft" onclick="openManualQuiz('mc')">❓ 객관식 퀴즈</button>
         <button type="button" class="btn-soft" onclick="openManualQuiz('ox')">⭕ OX 퀴즈</button>
+        <button type="button" class="btn-soft" onclick="openManualQuiz('cho')">🔠 초성 퀴즈</button>
       </div>
       <div class="host-row">
-        <button type="button" class="btn-soft" onclick="startMemoryGame(S.turn)">🧠 7초 순서 기억하기</button>
+        <button type="button" class="btn-soft" onclick="startMemoryGame(S.turn)">🧠 5초 순서 기억하기</button>
         <button type="button" class="btn-soft" onclick="openRandomChance(S.turn)">🎁 찬스 카드 뽑기</button>
         <button type="button" class="btn-soft" onclick="undoLast()" id="btnUndoHost">↩️ 되돌리기</button>
       </div>
@@ -552,6 +942,15 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
         <button type="button" onclick="changeRound(-1)" aria-label="현재 라운드 줄이기">−</button>
         <b id="hostRound">1</b>
         <button type="button" onclick="changeRound(1)" aria-label="현재 라운드 늘리기">+</button>
+      </div>
+      <div class="host-round host-timer-row" id="hostTimerBar">
+        <span>⏱️ 퀴즈 제한시간</span>
+        <button type="button" id="hostTimerToggle" onclick="toggleQuizTimer()">켜짐</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('mc')">객관식 <b id="tValMc">10</b>초</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('ox')">OX <b id="tValOx">5</b>초</button>
+        <button type="button" class="timer-chip" onclick="cycleQuizTime('cho')">초성 <b id="tValCho">10</b>초</button>
+        <button type="button" id="hostStealToggle" onclick="toggleSteal()">🙋 스틸 찬스 켜짐</button>
+        <button type="button" id="hostIntroToggle" onclick="toggleIntro()">🎬 인트로 켜짐</button>
       </div>
       <div id="hostAdjList"></div>
       <div class="host-xlinks">
@@ -601,11 +1000,13 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
 <script>
 
 /* =====================================================================
-   약속의 땅으로 — 유초등부 성경 부루마블 (v2 업그레이드)
+   약속의 땅으로 — 유초등부 성경 부루마블 (v3 업그레이드)
    - 100% 자급자족 단일 HTML: 외부 CDN·스크립트·폰트 없음 (전부 인라인)
    - 같은 기기: BroadcastChannel + localStorage 실시간 동기화
    - 다른 기기(선택): Firebase RTDB REST(fetch PUT/GET) + EventSource(SSE) + 폴링
    - 모든 화면(말판/사회자/팀장)이 같은 미션(S.modal)을 보고 직접 조작 가능
+   - v3: 퀴즈 제한시간(객관식 10초 · OX 5초 · 초성 10초) + 긴박 효과음,
+         5초 순서 기억하기, 미니게임 4종(성경 초성 퀴즈 · 만나 받기 · 여리고 함성 · 폭탄 돌리기)
    ===================================================================== */
 
 /* ---------- 1. 데이터 ---------- */
@@ -621,24 +1022,24 @@ const TEAMS_META = [
 const TILES = [
   { name:'고센 땅 출발', ico:'🏕️', type:'corner', act:'start', tag:'출발', amount:100,  desc:'출발점을 지나거나 도착할 때마다 하나님께서 돌봐 주셔서 +100달란트!' },
   { name:'모세의 지팡이', ico:'🪄', type:'bonus',  tag:'축복', amount:100,  desc:'하나님의 능력! +100달란트를 받아요.' },
-  { name:'성경 퀴즈',     ico:'❓', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 정답을 맞히면 +150달란트!' },
+  { name:'성경 초성 퀴즈', ico:'🔠', type:'quiz',   qkind:'cho', tag:'미니게임', amount:150, desc:'초성 카드를 보고 정답을 골라요! 10초 안에 맞히면 +150달란트!' },
   { name:'유월절 어린양', ico:'🐑', type:'chance', tag:'찬스', desc:'축복 또는 시련 찬스 카드를 뽑아요!' },
   { name:'구름기둥 길',   ico:'☁️', type:'bonus',  move:1, tag:'점프', desc:'하나님의 인도! 한 칸 더 앞으로 이동하고, 도착한 칸의 미션도 이어가요.' },
   { name:'홍해 기적',     ico:'🌊', type:'corner', tag:'명소', amount:150,  desc:'바다가 갈라지는 기적! +150달란트를 얻어요.' },
   { name:'마라의 쓴물',   ico:'💧', type:'trial',  tag:'시련', amount:-50,  desc:'불평하지 않고 기도해요! (잠깐 쉬기 -50)' },
   { name:'엘림 오아시스', ico:'🌴', type:'bonus',  tag:'휴식', amount:120,  desc:'시원한 샘과 종려나무! +120달란트!' },
-  { name:'만나와 메추라기', ico:'🍞', type:'chance', tag:'찬스', desc:'하늘에서 내려온 양식! 찬스 카드 뽑기!' },
+  { name:'만나 받기',     ico:'🍞', type:'manna', tag:'미니게임', amount:180, target:10, duration:12000, desc:'12초 동안 하늘에서 떨어지는 만나를 톡톡 눌러 10개를 모으면 +180달란트!' },
   { name:'성경 OX 퀴즈',  ico:'⭕', type:'quiz',   qkind:'ox', tag:'퀴즈', amount:120, desc:'O·X 퀴즈에 도전해요! 정답을 맞히면 +120달란트!' },
   { name:'시내산 십계명', ico:'📜', type:'corner', tag:'명소', amount:200,  desc:'하나님의 말씀을 받았어요! +200달란트!' },
-  { name:'7초 기억하기',  ico:'🧠', type:'memory', tag:'미니게임', amount:200, desc:'7초 동안 순서를 기억하고 맞히면 +200달란트!' },
+  { name:'5초 기억하기',  ico:'🧠', type:'memory', tag:'미니게임', amount:200, desc:'5초 동안 순서를 기억하고 맞히면 +200달란트!' },
   { name:'반석의 샘물',   ico:'⛲', type:'bonus',  tag:'축복', amount:100,  desc:'목마른 백성에게 주신 물! +100달란트!' },
   { name:'황금열쇠 찬스', ico:'🗝️', type:'chance', tag:'찬스', desc:'놀라운 반전이 숨어 있는 찬스 카드!' },
-  { name:'성경 퀴즈',     ico:'📖', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 정답을 맞히면 +150달란트!' },
+  { name:'성경 퀴즈',     ico:'📖', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:150, desc:'객관식 성경 퀴즈! 10초 안에 정답을 맞히면 +150달란트!' },
   { name:'요단강 건너기', ico:'✨', type:'corner', tag:'명소', amount:150,  desc:'믿음으로 요단강을 건넜어요! +150달란트!' },
   { name:'열두 돌 기념비', ico:'🪨', type:'bonus',  tag:'축복', amount:120,  desc:'기적을 잊지 않아요! +120달란트!' },
   { name:'불기둥 밤길',   ico:'🔥', type:'chance', tag:'찬스', desc:'어두운 밤을 지켜 주는 불기둥 찬스!' },
-  { name:'여리고성 행진', ico:'🎺', type:'quiz',   qkind:'mc', tag:'퀴즈', amount:180, desc:'큰 소리로 정답을 외쳐요! 정답을 맞히면 +180달란트!' },
-  { name:'가나안 열매',   ico:'🍇', type:'memory', tag:'미니게임', amount:200, desc:'약속의 땅 축복 미니게임! 성공하면 +200달란트!' },
+  { name:'여리고 함성',   ico:'📣', type:'jericho', tag:'미니게임', amount:200, duration:10000, target:40, desc:'10초 동안 함성(연타·마이크)을 모아 성벽 게이지를 100%로 채우면 +200달란트!' },
+  { name:'가나안 입성 폭탄', ico:'💣', type:'bomb', tag:'미니게임', amount:100, desc:'터지기 전에 옆 진영으로 폭탄을 넘겨요! 폭탄이 터진 진영은 0달란트, 나머지 세 진영은 +100달란트!' },
 ];
 
 // 6x6 테두리 위치(1-indexed row/col). 0번 = 왼쪽 아래(6,1).
@@ -702,6 +1103,35 @@ const QUIZ_OX = [
 ];
 const OX_OPTS = ['O (맞다)', 'X (아니다)'];
 
+// 성경 초성 퀴즈 24문항 (4지선다 · 초성 타일 + 힌트 + 해설 + 성구 · 개역개정 기준)
+// ini: 정답 낱글자의 첫소리(초성)를 한 글자씩 구분해 적는다. (예: 'ㅁㅅ' = 모세)
+const QUIZ_CHOSEONG = [
+  { ini:'ㅁㅅ', hint:'애굽에서 이스라엘 백성을 이끌고 나온 지도자', opts:['모세','여호수아','아브라함','다윗'], ans:0, exp:'하나님은 떨기나무 불꽃 가운데서 모세를 부르셨어요.', ref:'출애굽기 3:10' },
+  { ini:'ㄴㅇ', hint:'큰 배(방주)를 만들어 가족과 동물을 태운 사람', opts:['노아','요나','베드로','바울'], ans:0, exp:'노아는 하나님의 말씀대로 방주를 지었어요.', ref:'창세기 6:14-22' },
+  { ini:'ㄷㅇ', hint:'물맷돌 하나로 거인 골리앗을 이긴 소년', opts:['사울','다윗','솔로몬','삼손'], ans:1, exp:'다윗은 "전쟁은 여호와께 속한 것"이라 믿고 담대히 나아갔어요.', ref:'사무엘상 17:45-49' },
+  { ini:'ㅇㅂㄹㅎ', hint:'믿음의 조상, 갈대아 우르를 떠난 사람', opts:['이삭','야곱','아브라함','요셉'], ans:2, exp:'아브라함은 하나님의 부르심을 따라 고향을 떠났어요.', ref:'창세기 12:1-4' },
+  { ini:'ㄱㄹㅇㅅ', hint:'다윗이 물맷돌로 쓰러뜨린 거인', opts:['골리앗','발람','히람','아합'], ans:0, exp:'골리앗은 블레셋의 거인 전사였어요.', ref:'사무엘상 17:4-7' },
+  { ini:'ㅂㄷㄹㅎ', hint:'예수님이 태어나신 마을', opts:['나사렛','베들레헴','갈릴리','예루살렘'], ans:1, exp:'예수님은 유대 베들레헴에서 태어나셨어요.', ref:'미가서 5:2, 마태복음 2:1' },
+  { ini:'ㅇㄹㅅㄹ', hint:'예수님이 십자가에 달리시고 부활하신 도시', opts:['베들레헴','나사렛','예루살렘','여리고'], ans:2, exp:'예수님은 예루살렘에서 십자가에 달리시고 사흘 만에 부활하셨어요.', ref:'마태복음 27-28장' },
+  { ini:'ㅅㄹㅁ', hint:'‘지혜의 왕’이라 불린 이스라엘의 왕', opts:['다윗','솔로몬','히스기야','요시야'], ans:1, exp:'솔로몬은 일천 번제를 드린 뒤 지혜를 구했어요.', ref:'열왕기상 3:9-12' },
+  { ini:'ㅇㅂㅇㅇ', hint:'보리떡 다섯 개와 물고기 두 마리로 오천 명을 먹인 기적', opts:['오병이어','만나','가나의 혼인잔치','오순절'], ans:0, exp:'작은 소년의 도시락을 예수님이 기적의 잔치로 바꾸셨어요.', ref:'요한복음 6:9-13' },
+  { ini:'ㅎㅅㄴ', hint:'예수님이 예루살렘에 입성하실 때 사람들이 외친 말', opts:['할렐루야','호산나','아멘','마라나타'], ans:1, exp:'"호산나 다윗의 자손이여"라며 예수님을 환영했어요.', ref:'마태복음 21:9' },
+  { ini:'ㅂㅇ', hint:'다메섹에서 예수님을 만나 회개한 사도', opts:['베드로','요한','바울','야고보'], ans:2, exp:'사울이라 불리던 바울은 다메섹 길에서 부활하신 예수님을 만났어요.', ref:'사도행전 9:1-6' },
+  { ini:'ㅎㅎ', hint:'모세가 지팡이를 내밀자 두 갈래로 갈라진 바다', opts:['홍해','갈릴리 바다','요단강','사해'], ans:0, exp:'하나님이 큰 동풍으로 홍해를 갈라 마른 땅이 되게 하셨어요.', ref:'출애굽기 14:21' },
+  { ini:'ㅅㄴㅅ', hint:'하나님께서 십계명을 주신 산', opts:['감람산','갈멜산','시내산','아라랏산'], ans:2, exp:'시내산에서 하나님께서 십계명을 주셨어요.', ref:'출애굽기 19-20장' },
+  { ini:'ㅁㄴ', hint:'광야에서 매일 아침 하늘에서 내려 주신 양식', opts:['만나','떡','보리빵','무화과'], ans:0, exp:'하얀 씨 같은 만나를 아침마다 내려 주셨어요.', ref:'출애굽기 16:14-15' },
+  { ini:'ㄹㅎ', hint:'여리고의 정탐꾼들을 숨겨 준 여인', opts:['미리암','드보라','룻','라합'], ans:3, exp:'기생 라합은 하나님을 믿고 정탐꾼들을 도와주었어요.', ref:'여호수아 2:1-4' },
+  { ini:'ㄱㄴㅇ', hint:'이스라엘에게 약속하신 ‘젖과 꿀이 흐르는 땅’', opts:['애굽','가나안','바벨론','광야'], ans:1, exp:'하나님은 젖과 꿀이 흐르는 가나안 땅을 약속하셨어요.', ref:'출애굽기 3:8' },
+  { ini:'ㅇㄷㄱ', hint:'언약궤를 멘 제사장들의 발이 닿자 강물이 멈춘 강', opts:['흑해','요단강','나일강','유프라테스강'], ans:1, exp:'요단강의 물이 위에서부터 멈추어 백성이 마른 땅으로 건넜어요.', ref:'여호수아 3:13-16' },
+  { ini:'ㅇㅇㅈ', hint:'어린양의 피를 문설주에 바르고 지킨 절기', opts:['유월절','초막절','맥추절','나팔절'], ans:0, exp:'어린양의 피를 문에 바른 이스라엘 가정은 재앙을 넘겼어요.', ref:'출애굽기 12:7, 13' },
+  { ini:'ㅇㄹㄱ', hint:'7일째 일곱 바퀴를 돌고 외치자 성벽이 무너진 성', opts:['예루살렘','여리고','사마리아','다메섹'], ans:1, exp:'여리고 성은 하나님의 말씀대로 행하자 무너졌어요.', ref:'여호수아 6:15-20' },
+  { ini:'ㅅㅁ', hint:'하나님께서 이스라엘 가운데 거하시려고 지으라 하신 천막 성소', opts:['성전','성막','회당','궁궐'], ans:1, exp:'"내가 그들 중에 거할 성소를 그들에게 짓게 하라" 하셨어요.', ref:'출애굽기 25:8-9' },
+  { ini:'ㅇㅎㅅㅇ', hint:'모세의 뒤를 이어 가나안을 정복한 지도자', opts:['여호수아','갈렙','아론','사무엘'], ans:0, exp:'하나님은 모세의 수종자 여호수아를 이끄는 지도자로 세우셨어요.', ref:'여호수아 1:1-6' },
+  { ini:'ㄴㅂㅅ', hint:'모세가 약속의 땅 가나안을 바라본 산', opts:['시내산','호렙산','느보산','감람산'], ans:2, exp:'모세는 느보산에서 가나안 땅을 바라보았어요.', ref:'신명기 34:1-4' },
+  { ini:'ㅅㄱㅁ', hint:'하나님께서 시내산에서 모세에게 주신 열 가지 계명', opts:['십계명','팔복','주기도문','사도신경'], ans:0, exp:'하나님은 두 돌판에 새긴 열 가지 계명을 주셨어요.', ref:'출애굽기 20:1-17' },
+  { ini:'ㅂㄷㄹ', hint:'‘반석’이라는 뜻의 이름을 가진 예수님의 제자', opts:['베드로','바울','야고보','스데반'], ans:0, exp:'예수님은 시몬에게 베드로(반석)라는 이름을 주셨어요.', ref:'마태복음 16:18' },
+];
+
 // 찬스 카드 9종 — 점수/이동/추가턴을 데이터(effects)로 선언하고 applyChanceCard가 해석한다.
 // move가 있는 카드는 모두 applyMove()를 통해 출발점 통과 보너스(+100)와 도착 칸 미션을 처리한다.
 const CHANCE_CARDS = [
@@ -731,7 +1161,15 @@ const TILE_COUNT = 20;
 const START_TILE = 0;
 const MAX_CHAIN = 2;
 const MAX_HISTORY = 30;
-const QUIZ_TIME_MS = 7000;
+const MEM_TIME_MS = 5000;                 // 5초 순서 기억하기
+const QUIZ_TIMER_DEFAULT = { on:true, mc:10, ox:5, cho:10 };  // 객관식 10초 · OX 5초 · 초성 10초
+const QUIZ_TIME_STEPS = { mc:[5, 10, 15, 20], ox:[3, 5, 8, 10], cho:[5, 10, 15] };
+const MANNA_COUNT = 18;                   // 12초 동안 떨어지는 만나 개수 (목표 10개)
+const MANNA_FALL_MS = 1650;
+const BOMB_MIN_MS = 12000, BOMB_MAX_MS = 20000;
+const JERICHO_TARGET = 40;                // 연타 40번(또는 마이크 응원) = 100%
+const CHOSEONG_TIME_SEC = 10;
+const INTRO_MS = 3200;                    // 3 · 2 · 1 · 짠! 게임 인트로 (800ms × 4)
 
 const STORE_KEY = 'promised-land-state-v2';
 const CFG_KEY = 'promised-land-cfg-v2';
@@ -753,18 +1191,23 @@ function teamMeta(i){ return TEAMS_META[i] || TEAMS_META[0]; }
 function teamName(i){ return (S && S.teams && S.teams[i] && S.teams[i].name) ? S.teams[i].name : TEAMS_META[i].name; }
 function tilePts(t){
   if(t.type === 'chance') return '카드';
+  if(t.type === 'bomb') return '폭탄!';
   if(t.move != null) return (t.move > 0 ? '+' : '') + t.move + '칸';
   return (t.amount > 0 ? '+' : '') + t.amount;
 }
 function tilePtsClass(t){
   if(t.type === 'chance') return 'card';
+  if(t.type === 'bomb') return 'minus';
   if(t.move != null) return 'move';
   return (t.amount < 0) ? 'minus' : 'plus';
 }
 function tileTypeLabel(t){
-  if(t.type === 'quiz') return t.qkind === 'ox' ? 'O·X 퀴즈 칸' : '객관식 퀴즈 칸';
+  if(t.type === 'quiz') return t.qkind === 'ox' ? 'O·X 퀴즈 칸' : (t.qkind === 'cho' ? '성경 초성 퀴즈 칸' : '객관식 퀴즈 칸');
   if(t.type === 'chance') return '찬스 카드 칸';
-  if(t.type === 'memory') return '7초 순간기억 미니게임 칸';
+  if(t.type === 'memory') return '5초 순간기억 미니게임 칸';
+  if(t.type === 'manna') return '만나 받기 미니게임 칸';
+  if(t.type === 'jericho') return '여리고 함성 미니게임 칸';
+  if(t.type === 'bomb') return '가나안 입성 폭탄 미니게임 칸';
   if(t.type === 'bonus') return t.move != null ? '이동(점프) 칸' : '축복 칸';
   if(t.type === 'trial') return '시련 칸';
   if(t.type === 'corner') return t.act === 'start' ? '출발점' : '명소 칸';
@@ -797,6 +1240,15 @@ let isAnimating = false;
 let hostReveal = false;
 let lastActorActionAt = 0;
 let lastMemSec = null;
+let clockSkew = 0;        // 다른 기기의 시계와의 차이 보정값 (nowTs() = Date.now() - clockSkew)
+let lastModalSig = '';    // 같은 미션을 불필요하게 다시 그리지 않기 위한 서명
+let mannaCache = { key:'', items:[] };
+let lastTickState = { quizInst:'', quizSec:null, memInst:'', memSec:null, jeriInst:'', jeriSec:null, bombInst:'', bombSec:null, mannaInst:'', mannaCount:-1, mannaTotal:0, jeriShown:null, introInst:'', introStep:-1 };
+let jerichoMic = { on:false, stream:null, ctx:null, analyser:null, data:null, raf:0, lastAt:0 };
+let stealClaimBusy = false;
+const STEAL_WAIT_MS = 5000;   // 스틸 찬스 버저 대기 5초
+function nowTs(){ return Date.now() - clockSkew; }
+function newInst(){ return Date.now().toString(36) + '-' + randInt(100000); }
 let chan = null;
 let conn = { kind:'local', msg:'' };
 let es = null, pollTimer = null, pushTimer = null, fetchTimer = null;
@@ -807,7 +1259,7 @@ function defaultState(opts){
   opts = opts || {};
   const rc = opts.roomCode || (CFG && CFG.room) || '7421';
   return {
-    v: 2,
+    v: 3,
     roomCode: String(rc),
     round: 1,
     maxRounds: opts.maxRounds || 6,
@@ -818,10 +1270,13 @@ function defaultState(opts){
     rolling: false,
     busyUntil: 0,
     rollSeq: 0,
-    deck: { mc: [], ox: [] },
-    lastQ: { mc: -1, ox: -1 },
+    timer: { on: QUIZ_TIMER_DEFAULT.on, mc: QUIZ_TIMER_DEFAULT.mc, ox: QUIZ_TIMER_DEFAULT.ox, cho: QUIZ_TIMER_DEFAULT.cho },
+    steal: true,          // 🙋 도전! 스틸 찬스 (객관식·초성 퀴즈 오답/시간초과 시 다른 진영에 5초 버저 기회)
+    intro: true,          // 🎬 3·2·1·짠! 게임 인트로 카운트다운
+    deck: { mc: [], ox: [], cho: [] },
+    lastQ: { mc: -1, ox: -1, cho: -1 },
     lastChance: null,
-    modal: null,          // 진행 중인 미션: quiz | chance | memory | info | podium | null
+    modal: null,          // 진행 중인 미션: quiz | chance | memory | manna | jericho | bomb | info | podium | null
     teams: TEAMS_META.map(function(m){
       return { id:m.id, name:m.name, dir:m.dir, score:100, pos:0 };
     }),
@@ -851,10 +1306,21 @@ function normalizeState(st){
   }
   if(!Array.isArray(s.logs)) s.logs = d.logs;
   if(!Array.isArray(s.history)) s.history = [];
-  if(!s.deck || typeof s.deck !== 'object') s.deck = { mc: [], ox: [] };
+  if(!s.deck || typeof s.deck !== 'object') s.deck = { mc: [], ox: [], cho: [] };
   if(!Array.isArray(s.deck.mc)) s.deck.mc = [];
   if(!Array.isArray(s.deck.ox)) s.deck.ox = [];
-  if(!s.lastQ || typeof s.lastQ !== 'object') s.lastQ = { mc:-1, ox:-1 };
+  if(!Array.isArray(s.deck.cho)) s.deck.cho = [];
+  if(!s.lastQ || typeof s.lastQ !== 'object') s.lastQ = { mc:-1, ox:-1, cho:-1 };
+  if(s.lastQ.cho == null) s.lastQ.cho = -1;
+  if(!s.timer || typeof s.timer !== 'object') s.timer = { on: QUIZ_TIMER_DEFAULT.on, mc: QUIZ_TIMER_DEFAULT.mc, ox: QUIZ_TIMER_DEFAULT.ox, cho: QUIZ_TIMER_DEFAULT.cho };
+  s.timer = {
+    on: s.timer.on !== false,
+    mc: [5, 10, 15, 20].indexOf(+s.timer.mc) >= 0 ? +s.timer.mc : QUIZ_TIMER_DEFAULT.mc,
+    ox: [3, 5, 8, 10].indexOf(+s.timer.ox) >= 0 ? +s.timer.ox : QUIZ_TIMER_DEFAULT.ox,
+    cho: [5, 10, 15].indexOf(+s.timer.cho) >= 0 ? +s.timer.cho : QUIZ_TIMER_DEFAULT.cho,
+  };
+  s.steal = s.steal !== false;
+  s.intro = s.intro !== false;
   s.round = Math.max(1, Number.isFinite(+s.round) ? Math.floor(+s.round) : 1);
   s.maxRounds = Math.max(2, Math.min(12, Number.isFinite(+s.maxRounds) ? Math.floor(+s.maxRounds) : 6));
   s.turn = ((Number.isFinite(+s.turn) ? Math.floor(+s.turn) : 0) % 4 + 4) % 4;
@@ -864,6 +1330,16 @@ function normalizeState(st){
   s.rolling = !!s.rolling;
   if(s.modal && typeof s.modal === 'object' && !s.modal.kind) s.modal = null;
   if(s.modal === undefined) s.modal = null;
+  // Firebase RTDB는 빈 배열 []을 저장하지 않고 지워버리므로, 원격에서 받은 모달의 배열 필드를 되살린다
+  if(s.modal){
+    if(s.modal.kind === 'memory'){
+      if(!Array.isArray(s.modal.seq)) s.modal.seq = [];
+      if(!Array.isArray(s.modal.shuffled)) s.modal.shuffled = [];
+      if(!Array.isArray(s.modal.picked)) s.modal.picked = [];
+    }
+    if(s.modal.kind === 'manna' && !Array.isArray(s.modal.collected)) s.modal.collected = [];
+    if(s.modal.kind === 'bomb' && !Number.isFinite(+s.modal.holder)) s.modal.holder = s.modal.teamIdx;
+  }
   return s;
 }
 function snapshotOf(st){
@@ -919,7 +1395,7 @@ function displayRoom(){
 /* ---------- 4. 저장·동기화 ---------- */
 function saveState(){
   lastActorActionAt = Date.now();
-  S.updatedAt = Date.now();
+  S.updatedAt = nowTs();   // 기준 시계(다른 기기와 보정한 시계) 기준으로 기록
   S.seq = (Number.isFinite(+S.seq) ? +S.seq : 0) + 1;
   saveLocalState();
   if(chan){ try{ chan.postMessage({ type:'state', state: JSON.parse(JSON.stringify(S)) }); }catch(e){} }
@@ -932,6 +1408,9 @@ function adoptRemote(state, isBoot){
   const next = normalizeState(state);
   if(!isBoot && (next.seq || 0) <= (S.seq || 0)) return;
   const prev = S;
+  // 다른 기기의 시계와 차이를 보정: next.updatedAt(그 기기 시각)과 지금 이 기기 시각의 차이
+  const skew = Date.now() - (Number.isFinite(+next.updatedAt) ? +next.updatedAt : Date.now());
+  clockSkew = (Math.abs(skew) < 3600000) ? skew : 0;
   S = next;
   maybeSfxForTransition(prev, next);
   renderAll();
@@ -942,17 +1421,37 @@ function maybeSfxForTransition(prev, next){
   if(currentView !== 'board') return; // 소리는 LED 말판 화면 한 곳에서만
   if(Date.now() - lastActorActionAt < 700) return;
   const pm = prev && prev.modal, nm = next && next.modal;
-  if(nm && (!pm || pm.kind !== nm.kind || pm.qIdx !== nm.qIdx)){
+  if(nm && (!pm || pm.kind !== nm.kind || pm.instance !== nm.instance || pm.qIdx !== nm.qIdx || pm.cardId !== nm.cardId)){
     if(nm.kind === 'chance' || nm.kind === 'info'){ (nm.tone === 'no' ? sfxBad : sfxGood)(); }
     else if(nm.kind === 'podium'){ sfxFanfare(); burstConfetti(140); }
     else if(nm.kind === 'quiz'){ sfxTick(); }
     return;
   }
-  if(nm && nm.kind === 'quiz' && nm.answered && (!pm || !pm.answered)){
-    (nm.correct ? sfxGood : sfxBad)();
+  if(!nm || !pm || nm.kind !== pm.kind) return;
+  if(nm.kind === 'quiz' && pm.instance === nm.instance){
+    if(nm.phase !== pm.phase){
+      if(nm.phase === 'steal_wait'){ (nm.origTimedOut ? sfxTimeUp : sfxBad)(); }
+      else if(nm.phase === 'steal_try'){ sfxBuzzer(); }
+      else if(nm.phase === 'done'){
+        if(nm.correct && nm.stealTeam != null){ sfxFanfare(); burstConfetti(100); }
+        else if(nm.correct){ sfxGood(); burstConfetti(60); }
+        else if(nm.timedOut){ sfxTimeUp(); }
+        else if(!nm.hostRevealOnly && !nm.stealNobody){ sfxBad(); }
+      }
+    }
+    return;
   }
-  if(nm && nm.kind === 'memory' && nm.phase === 'done' && (!pm || pm.phase !== 'done')){
+  if(nm.kind === 'memory' && nm.phase === 'done' && pm.phase !== 'done'){
     (nm.result === 'ok' ? sfxFanfare : sfxBad)();
+    return;
+  }
+  if((nm.kind === 'manna' || nm.kind === 'jericho') && nm.phase === 'done' && pm.phase !== 'done'){
+    if(nm.result === 'ok'){ sfxFanfare(); burstConfetti(110); } else sfxBad();
+    return;
+  }
+  if(nm.kind === 'bomb' && nm.phase === 'done' && pm.phase !== 'done'){
+    if(nm.result === 'boom'){ sfxBoom(); burstConfetti(70); } else { sfxFanfare(); burstConfetti(90); }
+    return;
   }
 }
 
@@ -1123,6 +1622,52 @@ async function remotePutNow(){
 
 
 /* ---------- 5. 소리 (AudioContext 존재 확인 후 재생) ---------- */
+// v3: OneDrive 음향효과에서 고른 짧은 효과음(MP3 모노 48kbps, sfx/ 폴더)을 먼저 재생하고,
+//      로딩 전·오프라인·file://·재생 실패 시에는 바로 아래 Web Audio 합성음으로 자동 폴백한다.
+const SFX_FILES = {
+  correct: 'sfx/correct.mp3',
+  'intro-start': 'sfx/intro-start.mp3',
+  wrong: 'sfx/wrong.mp3',
+  timeup: 'sfx/timeup.mp3',
+  pop: 'sfx/pop.mp3',
+  boom: 'sfx/boom.mp3',
+  fanfare: 'sfx/fanfare.mp3'
+};
+let sfxBuffers = {};
+let sfxLoadState = { started:false, ok:0, fail:0 };
+function preloadSfx(){
+  if(sfxLoadState.started) return;
+  sfxLoadState.started = true;
+  if(!isWebMode()) return; // file:// · 미니앱 인라인 등에서는 합성음 폴백만 사용
+  let ac;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    ac = audioCtx;
+  }catch(e){ return; }
+  Object.keys(SFX_FILES).forEach(function(k){
+    fetch(SFX_FILES[k], { cache:'force-cache' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(res, rej){ try{ ac.decodeAudioData(ab, res, rej); }catch(e){ rej(e); } }); })
+      .then(function(buf){ if(buf){ sfxBuffers[k] = buf; sfxLoadState.ok++; } else sfxLoadState.fail++; })
+      .catch(function(){ sfxLoadState.fail++; });
+  });
+}
+function playSfx(name){
+  if(!soundOn) return false;
+  const buf = sfxBuffers[name];
+  if(!buf) return false;
+  const ac = getAudioCtx();
+  if(!ac) return false;
+  try{
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const g = ac.createGain(); g.gain.value = 1;
+    src.connect(g); g.connect(ac.destination);
+    src.start(0);
+    return true;
+  }catch(e){ return false; }
+}
 function getAudioCtx(){
   if(!soundOn) return null;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -1150,10 +1695,40 @@ function playTone(freq, dur, type, vol, delay){
 }
 function sfxDice(){ for(let i = 0; i < 6; i++) playTone(260 + Math.random() * 260, .06, 'square', .05, i * 0.07); }
 function sfxHop(){ playTone(520, .09, 'sine', .09); }
-function sfxGood(){ playTone(523, .12, 'triangle', .13, 0); playTone(659, .12, 'triangle', .13, .1); playTone(784, .24, 'triangle', .15, .2); }
-function sfxBad(){ playTone(240, .16, 'sawtooth', .07, 0); playTone(190, .24, 'sawtooth', .07, .14); }
-function sfxFanfare(){ [523, 659, 784, 1046].forEach(function(f, i){ playTone(f, .28, 'triangle', .13, i * 0.11); }); }
+function sfxGood(){ if(playSfx('correct')) return; playTone(523, .12, 'triangle', .13, 0); playTone(659, .12, 'triangle', .13, .1); playTone(784, .24, 'triangle', .15, .2); }
+function sfxBad(){ if(playSfx('wrong')) return; playTone(240, .16, 'sawtooth', .07, 0); playTone(190, .24, 'sawtooth', .07, .14); }
+function sfxFanfare(){ if(playSfx('fanfare')) return; [523, 659, 784, 1046].forEach(function(f, i){ playTone(f, .28, 'triangle', .13, i * 0.11); }); }
 function sfxTick(){ playTone(880, .05, 'sine', .06); }
+// v3: 남은 초(5→1)에 따라 점점 높아지는 째깍/비프음
+function sfxClockTick(sec){
+  const s = Math.max(1, Math.min(5, Math.round(sec) || 5));
+  const f = 640 + (5 - s) * 150;      // 5초 640Hz → 1초 1240Hz
+  playTone(f, .06, 'square', .05);
+  playTone(f * 1.5, .045, 'sine', .035, .012);
+}
+// "땡!" 시간 초과 버저
+function sfxTimeUp(){
+  if(playSfx('timeup')) return;
+  playTone(220, .16, 'square', .14, 0);
+  playTone(170, .42, 'square', .14, .19);
+  playTone(120, .5, 'sawtooth', .08, .19);
+}
+function sfxPop(freq){ playTone(freq || 760, .07, 'sine', .12); playTone((freq || 760) * 1.5, .05, 'triangle', .06, .02); }
+function sfxBuzzer(){ playTone(440, .13, 'square', .13, 0); playTone(554, .13, 'square', .12, .06); playTone(440, .22, 'square', .13, .16); }
+function sfxBoom(){ if(playSfx('boom')) return; playTone(90, .55, 'sawtooth', .16, 0); playTone(60, .7, 'square', .12, .04); playTone(240, .12, 'square', .1, 0); }
+// 🎬 3·2·1·짠! 게임 인트로 효과음 (음이 조금씩 올라가는 묵직한 둥/삐 + 시원한 시작 팡)
+function sfxIntroCount(n){
+  const f = 330 + (3 - n) * 110;   // 3: 330Hz · 2: 440Hz · 1: 550Hz
+  playTone(f, .2, 'triangle', .17, 0);
+  playTone(f * 0.5, .24, 'sine', .1, 0);
+  playTone(f * 2, .06, 'square', .04, 0);
+}
+function sfxIntroStart(){
+  if(playSfx('intro-start')) return;
+  [523, 659, 784, 1046].forEach(function(f, i){ playTone(f, .16, 'triangle', .16, i * .06); });
+  playTone(1568, .5, 'triangle', .14, .24);
+  playTone(1046, .5, 'sine', .08, .24);
+}
 function toggleSound(){
   soundOn = !soundOn;
   try{ localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); }catch(e){}
@@ -1300,6 +1875,7 @@ function initBoard(){
     if(t.type === 'corner') cls += ' corner';
     else cls += ' type-' + t.type;
     if(t.type === 'quiz' && t.qkind === 'ox') cls += ' type-ox';
+    if(t.type === 'quiz' && t.qkind === 'cho') cls += ' type-cho';
     div.className = cls;
     div.id = 'tile-' + i;
     div.style.gridRow = pos[0];
@@ -1377,7 +1953,7 @@ function renderAll(){
       return '<div class="team-card ' + (isAct ? 'active' : '') + '" data-t="' + idx + '">' +
         '<div class="team-avatar" style="background:' + m.color + '">' + m.icon + '</div>' +
         '<div class="team-info"><div class="team-name">' + esc(tm.name) + (isLead ? ' <span class="crown">👑</span>' : '') + '</div>' +
-        '<div class="team-sub">' + esc(tm.dir) + ' · ' + tm.pos + '번 ' + esc(TILES[tm.pos].name) + '</div></div>' +
+        '<div class="team-sub">' + tm.pos + '번 ' + esc(TILES[tm.pos].name) + '</div></div>' +
         '<div class="team-score"><b style="color:' + m.color + '">' + tm.score + '</b><span>달란트</span></div>' +
         '</div>';
     }).join('');
@@ -1449,6 +2025,9 @@ function renderAll(){
   // 미션 모달 + 사회자 미션 패널
   renderSharedModal();
   renderHostReveal();
+  // v3: 타이머 설정 표시 · 미니게임/타이머 동적 화면 동기화
+  updateTimerUI();
+  syncDynamicModal();
 
   // busy 종료 시 다시 렌더 (버튼 잠금 해제)
   if(!isAnimating && S.busyUntil && S.busyUntil > Date.now()){
@@ -1511,6 +2090,10 @@ function teamRoll(){
 }
 
 /* ---------- 11. 미션 모달 (모든 화면 동일) ---------- */
+function quizPool(qkind){ return qkind === 'ox' ? QUIZ_OX : (qkind === 'cho' ? QUIZ_CHOSEONG : QUIZ_MC); }
+function quizKindLabel(qkind){ return qkind === 'ox' ? 'OX 퀴즈' : (qkind === 'cho' ? '초성 퀴즈' : '성경 퀴즈'); }
+function quizActiveTeam(m){ return (m.phase === 'steal_try' && m.stealTeam != null) ? m.stealTeam : m.teamIdx; }
+function stealAvailable(m){ return m.qkind !== 'ox' && m.stealAllowed !== false; }
 function renderSharedModal(){
   const m = S.modal;
   const hostMode = currentView === 'host';
@@ -1518,6 +2101,12 @@ function renderSharedModal(){
   const content = $('modalContent');
   const hostMission = $('hostMission');
   if(!backdrop || !content || !hostMission) return;
+  const sig = m ? (currentView + '|' + modalSig(m, hostMode)) : '';
+  if(sig === lastModalSig){
+    if(m && !hostMode) backdrop.classList.add('on'); else backdrop.classList.remove('on');
+    return;
+  }
+  lastModalSig = sig;
   if(hostMode){
     backdrop.classList.remove('on');
     content.innerHTML = '';
@@ -1536,52 +2125,247 @@ function renderSharedModal(){
       backdrop.classList.remove('on');
     }
   }
+  if(!m || m.kind !== 'jericho' || m.phase !== 'play') stopJerichoMic();
 }
-function renderModalBody(m, hostMode){
-  const meta = teamMeta(m.teamIdx);
-  const nm = (m.teamIdx != null) ? teamName(m.teamIdx) : '';
-  const teamTag = (m.teamIdx != null)
-    ? '<span class="modal-tag" style="background:' + meta.bg + ';color:' + meta.color + '">' + meta.icon + ' ' + esc(nm) + ' 진영</span>'
-    : '';
-  const canAct = !hostMode && (currentView !== 'team' || myTeamId === m.teamIdx);
+// 같은 미션을 불필요하게 다시 그리지 않기 위한 서명 (동적 수치는 syncDynamicModal이 갱신)
+function modalSig(m, hostMode){
+  if(!m) return '';
+  const base = currentView + '|' + myTeamId + '|' + (hostMode ? 'h' : 'n') + '|' + (m.instance || 0) + '|' + m.kind + '|' + (m.qkind || '') + '|' + (m.introOn ? (nowTs() < m.introEndsAt ? 'I' : 'N') : 'N');
+  switch(m.kind){
+    case 'quiz': return base + '|' + m.qIdx + '|' + (m.phase || 'ask') + '|' + (m.answered ? 1 : 0) + '|' + m.chosen + '|' + (m.correct ? 1 : 0) + '|' + (m.timedOut ? 1 : 0) + '|' + (m.stealTeam == null ? '-' : m.stealTeam) + '|' + m.reward + '|' + (m.hostRevealOnly ? 1 : 0) + '|' + (m.stealNobody ? 1 : 0) + '|' + (m.timed ? 1 : 0);
+    case 'chance': return base + '|' + m.pendingArrival + '|' + (m.moved ? JSON.stringify(m.moved) : '') + '|' + m.cardId;
+    case 'memory': return base + '|' + m.phase + '|' + (m.picked || []).length + '|' + (m.result || '') + '|' + (m.seq || []).join(',') + '|' + (m.shuffled || []).join(',');
+    case 'manna': return base + '|' + m.phase + '|' + (m.result || '');
+    case 'jericho': return base + '|' + m.phase + '|' + (m.result || '');
+    case 'bomb': return base + '|' + m.phase + '|' + (m.result || '') + '|' + (m.holder == null ? '-' : m.holder) + '|' + (m.explodedTeam == null ? '-' : m.explodedTeam);
+    case 'info': return base + '|' + m.title + '|' + m.body;
+    case 'podium': return base;
+  }
+  return base + '|' + (S.seq || 0);
+}
 
+/* ----- v3 미니게임 인라인 SVG 일러스트 ----- */
+const SVG_MANNA_FLAKE = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="mg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fffbe8"/><stop offset="55%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></radialGradient></defs><circle cx="32" cy="35" r="20" fill="url(#mg1)" stroke="#b45309" stroke-width="3"/><path d="M18 29 Q26 19 36 21" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85"/><path d="M32 3 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/><circle cx="13" cy="14" r="2.6" fill="#fbbf24"/><circle cx="52" cy="11" r="2" fill="#fde68a"/></svg>';
+const SVG_MANNA_BASKET = '<svg viewBox="0 0 200 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="bk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a15e"/><stop offset="1" stop-color="#8b5a2b"/></linearGradient></defs><path d="M28 34 Q100 -6 172 34" fill="none" stroke="#7c4a1e" stroke-width="7" stroke-linecap="round"/><path d="M22 34 H178 L164 90 H36 Z" fill="url(#bk1)" stroke="#6b3f1a" stroke-width="4" stroke-linejoin="round"/><path d="M30 50 H170 M34 66 H166 M40 80 H160" stroke="#7c4a1e" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M56 34 L64 90 M100 34 V90 M144 34 L136 90" stroke="#7c4a1e" stroke-width="3" opacity=".45"/><rect x="14" y="27" width="172" height="13" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="3"/></svg>';
+const SVG_MANNA_SKY = '<svg class="manna-sky" viewBox="0 0 400 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="330" cy="50" r="34" fill="#fff7c2" opacity=".85"/><path d="M0 240 Q80 200 170 235 T400 225 L400 320 L0 320 Z" fill="#e2b06a" opacity=".55"/><path d="M0 275 Q120 245 240 270 T400 262 L400 320 L0 320 Z" fill="#d49a52" opacity=".5"/><g fill="#fff8e1" opacity=".85"><ellipse cx="80" cy="48" rx="38" ry="14"/><ellipse cx="112" cy="40" rx="26" ry="12"/><ellipse cx="230" cy="76" rx="30" ry="11"/></g></svg>';
+const SVG_BANNER_MANNA = '<svg class="banner-art" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="46" r="18" fill="#fde68a" opacity=".9"/><path d="M0 56 H120" stroke="#fde68a" stroke-width="3" opacity=".5"/><g fill="#fef3c7" stroke="#f59e0b" stroke-width="2"><circle cx="58" cy="18" r="7"/><circle cx="80" cy="30" r="6"/><circle cx="100" cy="14" r="7"/><circle cx="70" cy="46" r="5"/></g></svg>';
+const SVG_BANNER_JERICHO = '<svg class="banner-art" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="58" y="22" width="56" height="36" rx="3" fill="#c9b59a" stroke="#7c5a3a" stroke-width="2"/><path d="M58 34 H114 M58 46 H114 M76 22 V58 M95 22 V58" stroke="#7c5a3a" stroke-width="2" opacity=".7"/><path d="M8 44 L46 34 V48 L8 54 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><path d="M46 30 L56 24 V58 L46 52 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/><path d="M58 18 Q70 14 80 18 M60 10 Q72 6 84 10" fill="none" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/></svg>';
+const SVG_BANNER_BOMB = '<svg class="banner-art" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="62" cy="40" r="19" fill="#334155" stroke="#0f172a" stroke-width="3"/><rect x="55" y="17" width="14" height="9" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/><path d="M69 17 Q82 4 96 12" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M96 12 l3 -8 2 6 7 -2 -5 5 4 5 -7 -1 -2 7 -2 -7 -6 1 4 -5z" fill="#fde047" stroke="#f97316" stroke-width="1.5"/></svg>';
+const SVG_BOMB = '<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bm1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#475569"/><stop offset="55%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><path d="M78 36 Q98 14 112 26" fill="none" stroke="#a16207" stroke-width="6" stroke-linecap="round"/><g class="fuse-spark" style="transform-origin:112px 26px"><path d="M112 26 l4 -10 2 7 9 -2 -7 6 6 7 -9 -2 -3 9 -3 -9 -8 1 6 -6z" fill="#fde047" stroke="#f97316" stroke-width="2"/></g><rect x="52" y="32" width="24" height="16" rx="4" fill="#64748b" stroke="#334155" stroke-width="3"/><circle cx="58" cy="78" r="38" fill="url(#bm1)" stroke="#0f172a" stroke-width="4"/><ellipse cx="44" cy="64" rx="10" ry="6" fill="#fff" opacity=".25" transform="rotate(-30 44 64)"/><text x="58" y="89" text-anchor="middle" font-size="30" font-weight="900" fill="#fbbf24" font-family="sans-serif">!</text></svg>';
+const SVG_BOOM = '<svg class="bomb-boom-art" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="80,4 94,38 130,22 112,54 154,64 112,74 130,106 94,90 80,118 66,90 30,106 48,74 6,64 48,54 30,22 66,38" fill="#f97316" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round"/><polygon points="80,26 90,52 116,52 96,68 104,94 80,78 56,94 64,68 44,52 70,52" fill="#fde047" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="64" r="13" fill="#fff" opacity=".92"/></svg>';
+const SVG_BANNER_CHO = '<svg class="banner-art" viewBox="0 0 120 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="12" width="30" height="40" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/><rect x="46" y="8" width="30" height="44" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="3"/><rect x="80" y="12" width="30" height="40" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="27" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">ㅁ</text><text x="61" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">ㅅ</text><text x="95" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">?</text></svg>';
+
+/* ----- 🎬 인트로 3·2·1·짠! 전용 일러스트 ----- */
+const SVG_INTRO_QUIZ = '<svg viewBox="0 0 130 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20 Q40 8 65 22 Q90 8 118 20 V78 Q90 68 65 80 Q40 68 12 78 Z" fill="#fef3c7" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/><path d="M65 22 V80" stroke="#b45309" stroke-width="3"/><path d="M22 32 Q36 26 54 32 M22 44 Q36 38 54 44 M22 56 Q36 50 54 56" stroke="#d97706" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="91" y="62" text-anchor="middle" font-size="42" font-weight="900" fill="#b45309">?</text></svg>';
+const SVG_INTRO_OX = '<svg viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="40" cy="48" r="29" fill="none" stroke="#22c55e" stroke-width="14"/><path d="M82 24 L122 72 M122 24 L82 72" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/></svg>';
+const SVG_INTRO_CHO = '<svg viewBox="0 0 140 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="18" width="36" height="58" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="4"/><rect x="52" y="10" width="36" height="66" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="4"/><rect x="96" y="18" width="36" height="58" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="4"/><text x="26" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#78350f">ㅁ</text><text x="70" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#78350f">ㅅ</text><text x="114" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#78350f">?</text></svg>';
+const SVG_INTRO_MEMORY = '<svg viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="24" width="30" height="48" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="4"/><rect x="40" y="14" width="30" height="58" rx="7" fill="#fbbf24" stroke="#92400e" stroke-width="4"/><rect x="74" y="24" width="30" height="48" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="4"/><rect x="108" y="24" width="30" height="48" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="4"/><text x="21" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">1</text><text x="55" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">2</text><text x="89" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">3</text><text x="123" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">4</text></svg>';
+const SVG_INTRO_MANNA = '<svg viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#d97706" stroke-width="2.5"><circle cx="28" cy="20" r="10" fill="#fde68a"/><circle cx="66" cy="12" r="9" fill="#fef3c7"/><circle cx="104" cy="20" r="10" fill="#fde68a"/><circle cx="46" cy="36" r="7" fill="#fef3c7"/><circle cx="86" cy="36" r="7" fill="#fde68a"/></g><path d="M24 54 H116 L106 90 H34 Z" fill="#d6a15e" stroke="#6b3f1a" stroke-width="4" stroke-linejoin="round"/><path d="M40 46 Q70 32 100 46" fill="none" stroke="#7c4a1e" stroke-width="5" stroke-linecap="round"/></svg>';
+const SVG_INTRO_JERICHO = '<svg viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="66" y="28" width="68" height="60" rx="4" fill="#c9b59a" stroke="#7c5a3a" stroke-width="4"/><path d="M66 46 H134 M66 64 H134 M89 28 V88 M112 28 V88" stroke="#7c5a3a" stroke-width="3" opacity=".75"/><path d="M6 60 L48 46 V70 L6 78 Z" fill="#fbbf24" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 40 L62 32 V84 L48 76 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/><path d="M66 24 Q80 18 94 24 M68 12 Q84 6 100 12" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/></svg>';
+function introInfo(m){
+  if(m.kind === 'quiz'){
+    if(m.qkind === 'ox') return { title:'OX 퀴즈!', sub:'맞으면 O, 아니면 X! 빠르게 골라요!', svg: SVG_INTRO_OX };
+    if(m.qkind === 'cho') return { title:'성경 초성 퀴즈!', sub:'초성 카드를 보고 정답을 골라요!', svg: SVG_INTRO_CHO };
+    return { title:'성경 퀴즈!', sub:'제한 시간 안에 정답을 골라요!', svg: SVG_INTRO_QUIZ };
+  }
+  if(m.kind === 'memory') return { title:'5초 기억하기!', sub:'5초 동안 순서를 외워요!', svg: SVG_INTRO_MEMORY };
+  if(m.kind === 'manna') return { title:'만나 받기!', sub:'떨어지는 만나를 톡톡 눌러 모아요!', svg: SVG_INTRO_MANNA };
+  if(m.kind === 'jericho') return { title:'여리고 함성!', sub:'함성을 모아 성벽을 무너뜨려요!', svg: SVG_INTRO_JERICHO };
+  if(m.kind === 'bomb') return { title:'폭탄 돌리기!', sub:'터지기 전에 옆 진영으로 넘겨요!', svg: SVG_BOMB };
+  return { title:'도전!', sub:'', svg:'' };
+}
+function renderIntroBody(m, hostMode){
+  const meta = teamMeta(m.teamIdx);
+  const info = introInfo(m);
+  const elapsed = Math.max(0, INTRO_MS - Math.max(0, m.introEndsAt - nowTs()));
+  const step = Math.min(3, Math.floor(elapsed / 800));
+  const label = step < 3 ? String(3 - step) : '짠!';
+  let body = '<div class="intro-stage" id="introStage">' +
+    '<div class="intro-team" style="background:' + meta.color + '">' + meta.icon + ' ' + esc(teamName(m.teamIdx)) + ' 진영 준비!</div>' +
+    '<div class="intro-art">' + info.svg + '</div>' +
+    '<div class="intro-title">' + esc(info.title) + '</div>' +
+    '<div class="intro-sub">' + esc(info.sub) + '</div>' +
+    '<div class="intro-num' + (step === 3 ? ' go' : '') + ' pop" id="introNum">' + label + '</div>' +
+    '<div class="intro-progress"><div id="introBar" style="width:' + Math.round(elapsed / INTRO_MS * 100) + '%"></div></div>' +
+  '</div>';
+  if(hostMode){
+    body += '<div class="host-controls">' +
+      '<button type="button" class="btn-primary hc" onclick="skipIntro()">▶ 인트로 건너뛰기 (바로 시작)</button>' +
+      '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>' +
+    '</div>';
+  }
+  return body;
+}
+function skipIntro(){
+  const m = S.modal;
+  if(!m || !m.introOn) return;
+  const now = nowTs();
+  const delta = Math.max(0, m.introEndsAt - now);
+  m.introOn = false;
+  m.introEndsAt = 0;
+  if(m.kind === 'quiz' && m.timed && m.endsAt) m.endsAt -= delta;
+  if(m.kind === 'memory' && m.deadline) m.deadline -= delta;
+  if(m.kind === 'manna' || m.kind === 'jericho' || m.kind === 'bomb'){
+    if(m.startAt) m.startAt -= delta;
+    if(m.endsAt) m.endsAt -= delta;
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+function renderJerichoWall(m){
+  const collapsed = m.phase === 'done' && m.result === 'ok';
+  let html = '<div class="jeri-wall' + (collapsed ? ' collapsed' : '') + '" id="jeriWall">';
+  let seed = 7 + (m.teamIdx || 0) * 13;
+  function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed % 1000) / 1000; }
+  for(let i = 0; i < 56; i++){
+    const r = Math.floor(i / 8), c = i % 8;
+    let style = 'grid-row:' + (7 - r) + ';grid-column:' + (c + 1) + ';';
+    if(collapsed){
+      style += '--bx:' + Math.round((rnd() - 0.5) * 220) + 'px;--by:' + Math.round(70 + rnd() * 150) + 'px;--br:' + Math.round((rnd() - 0.5) * 420) + 'deg;--bd:' + (r * 40 + c * 14) + 'ms;';
+    }
+    html += '<span class="brick' + (collapsed ? ' lit' : '') + '" style="' + style + '"></span>';
+  }
+  html += '<svg class="jeri-cracks" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true"><path class="cr1" d="M60 26 L88 66 L68 96 L100 134"/><path class="cr2" d="M214 44 L190 84 L216 112 L196 152 L222 186"/><path class="cr3" d="M142 8 L126 52 L154 86 L132 122 L152 160 L138 212"/></svg>';
+  html += '</div>';
+  return html;
+}
+
+function renderModalBody(m, hostMode){
+  if(inIntro(m) && (m.kind === 'quiz' || m.kind === 'memory' || m.kind === 'manna' || m.kind === 'jericho' || m.kind === 'bomb')) return renderIntroBody(m, hostMode);
+  const hostTagNm = (m.teamIdx != null) ? teamName(m.teamIdx) : '';
+  const teamTagOf = function(ti){
+    const meta = teamMeta(ti), nm = teamName(ti);
+    return '<span class="modal-tag" style="background:' + meta.bg + ';color:' + meta.color + '">' + meta.icon + ' ' + esc(nm) + ' 진영</span>';
+  };
+  const teamTag = (m.teamIdx != null) ? teamTagOf(m.teamIdx) : '';
+  const isTeamView = currentView === 'team';
+  const canAct = !hostMode && (currentView !== 'team' || (m.teamIdx != null && myTeamId === m.teamIdx));
+
+  /* ===== 퀴즈 (객관식 · OX · 초성) + 타이머 + 스틸 찬스 ===== */
   if(m.kind === 'quiz'){
     const isOx = m.qkind === 'ox';
-    const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+    const isCho = m.qkind === 'cho';
+    const q = quizPool(m.qkind)[m.qIdx];
     if(!q) return '';
+    const phase = m.phase || 'ask';
+    const activeTeam = quizActiveTeam(m);
+    const activeMeta = teamMeta(activeTeam);
+    const activeNm = teamName(activeTeam);
+    const canActQ = !hostMode && (currentView !== 'team' || myTeamId === activeTeam);
+    const stealWait = phase === 'steal_wait';
+    const stealTry = phase === 'steal_try';
+    const done = phase === 'done';
     const opts = isOx ? OX_OPTS : q.opts;
+    const eliminated = (stealWait || stealTry || done) && m.origChosen != null ? m.origChosen : -1;
     const optsHtml = opts.map(function(opt, i){
       let cls = 'quiz-opt' + (isOx ? ' ox' : '');
-      if(m.answered){
+      if(done){
         if(i === q.ans) cls += ' correct';
         else if(i === m.chosen) cls += ' wrong';
+        else if(eliminated === i) cls += ' eliminated';
+      } else if(eliminated === i){
+        cls += ' eliminated';
       }
-      const dis = (hostMode || m.answered || !canAct) ? ' disabled' : '';
+      const dis = (hostMode || done || stealWait || (stealTry && i === eliminated) || !canActQ) ? ' disabled' : '';
       const label = isOx ? (i === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((i + 1) + '. ' + esc(opt));
       return '<button type="button" class="' + cls + '" onclick="answerQuiz(' + i + ')"' + dis + '>' + label + '</button>';
     }).join('');
+    const headTag = stealTry ? teamTagOf(activeTeam) : teamTag;
     let body =
       '<div class="modal-head">' +
-        '<span class="tag-row">' + teamTag +
-          '<span class="modal-tag">' + (isOx ? '⭕ O·X 퀴즈' : '📖 성경 퀴즈') + '</span>' +
+        '<span class="tag-row">' + headTag +
+          '<span class="modal-tag">' + (isOx ? '⭕ O·X 퀴즈' : (isCho ? '🔠 성경 초성 퀴즈' : '📖 성경 퀴즈')) + '</span>' +
           (m.tileIdx != null ? '<span class="modal-tag">' + m.tileIdx + '번 칸</span>' : '<span class="modal-tag">사회자 출제</span>') +
+          (stealTry ? '<span class="modal-tag" style="background:#dbeafe;color:#1d4ed8">⚡ 스틸 도전</span>' : '') +
         '</span>' +
-        '<span class="reward-badge">정답 +' + m.reward + '달란트</span>' +
-      '</div>' +
-      '<h2>' + esc(q.q) + '</h2>' +
-      '<div class="quiz-opts">' + optsHtml + '</div>';
-    if(m.answered){
+        '<span class="reward-badge">' + (stealTry ? '스틸 성공 +' : '정답 +') + m.reward + '달란트</span>' +
+      '</div>';
+    if((phase === 'ask' || stealTry) && m.timed && m.endsAt){
+      const leftSec = Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000));
+      body += '<div class="quiz-timer" id="quizTimer">' +
+        '<span class="qt-label">⏱️ 남은 시간</span>' +
+        '<div class="qt-track"><div class="qt-fill" id="quizFill" style="width:100%"></div></div>' +
+        '<div class="qt-num" id="quizTimeNum">' + leftSec + '</div>' +
+      '</div>';
+    }
+    if(stealWait){
+      const waitSec = Math.max(0, Math.ceil((m.stealDeadline - nowTs()) / 1000));
+      body += '<div class="steal-banner" id="stealBanner"><span>⚡ 도전 찬스! 먼저 누르는 팀에게 기회!</span><span class="steal-count"><b id="stealCount">' + waitSec + '</b>초</span></div>' +
+              '<div class="steal-bar"><div class="steal-fill" id="stealFill" style="width:100%"></div></div>';
+    } else if(stealTry){
+      body += '<div class="steal-banner try"><span>⚡ ' + activeMeta.icon + ' ' + esc(activeNm) + ' 진영 스틸 도전! 같은 제한 시간이 주어졌어요!</span></div>';
+    }
+    // 팀장 폰의 스틸 대기 화면: 문제·보기보다 큼직한 [🙋 도전!] 버저를 바로 누르게 한다
+    if(stealWait && !hostMode && isTeamView){
+      if(myTeamId === m.teamIdx){
+        body += '<div class="steal-wait-note" style="margin-top:18px">우리 진영은 아쉽게 끝났어요.<br>다른 진영의 도전을 지켜봐요! 👀</div>';
+      } else {
+        body += '<button type="button" class="steal-buzz-btn" id="stealBuzzBtn" style="margin-top:18px" onclick="stealBuzz()">🙋 도전! (먼저 누르기!)</button>' +
+                '<div class="steal-wait-note">지금 버저를 눌러 정답에 도전하세요!<br>먼저 누른 진영에게 같은 제한 시간이 주어져요! 🎯</div>';
+      }
+      return body;
+    }
+    if(isCho){
+      const chars = String(q.ini || '').split('');
+      body += '<div class="cho-stage"><div class="cho-tiles">' + chars.map(function(ch, i){
+        return '<span class="cho-tile" style="animation-delay:' + (i * 0.08) + 's">' + esc(ch) + '</span>';
+      }).join('') + '</div>' +
+      '<div class="cho-hint"><b>💡 힌트</b> ' + esc(q.hint) + '</div></div>';
+    } else {
+      body += '<h2>' + esc(q.q) + '</h2>';
+    }
+    body += '<div class="quiz-opts">' + optsHtml + '</div>';
+
+    if(stealWait){
+      body += '<div class="feedback-box no">' +
+        (m.origTimedOut ? '<span class="timeup-badge">⏰ 땡!</span> ' + esc(teamName(m.teamIdx)) + ' 진영 시간 초과!' : '아쉬워요! ' + esc(teamName(m.teamIdx)) + ' 진영 오답!') +
+        '<div class="feedback-exp">다른 진영! 5초 안에 [🙋 도전!] 버튼을 먼저 눌러 정답을 가져가세요!</div></div>';
+      if(!hostMode && isTeamView){
+        if(myTeamId === m.teamIdx){
+          body += '<div class="steal-wait-note">우리 진영은 아쉽게 끝났어요.<br>다른 진영의 도전을 지켜봐요! 👀</div>';
+        } else {
+          body += '<div class="steal-wait-note">지금 버저를 눌러 정답에 도전하세요! 🎯</div>' +
+                  '<button type="button" class="steal-buzz-btn" id="stealBuzzBtn" onclick="stealBuzz()">🙋 도전! (먼저 누르기!)</button>';
+        }
+      } else if(!hostMode && currentView === 'board'){
+        body += '<div class="steal-wait-note">⚡ 다른 진영 팀장 폰의 <b>🙋 도전!</b> 버튼을 먼저 누르는 팀에게 기회가 넘어가요!</div>';
+      }
+      if(hostMode) body += hostControls('quiz', m);
+      return body;
+    }
+
+    if(done){
       const ansLabel = isOx ? (q.ans === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((q.ans + 1) + '. ' + esc(opts[q.ans]));
-      body +=
-        '<div class="feedback-box ' + (m.correct ? 'ok' : 'no') + '">' +
-          (m.correct ? ('🎉 정답이에요! +' + m.reward + '달란트!') : ('아쉬워요! 정답은 ' + ansLabel)) +
-          (m.chosen == null ? ' <small>(사회자 판정)</small>' : '') +
-          '<div class="feedback-exp">' + esc(q.exp) + '</div>' +
-          '<div class="feedback-ref">' + esc(q.ref) + '</div>' +
-        '</div>';
+      let fbHead;
+      if(m.hostRevealOnly){
+        fbHead = '<span class="modal-tag" style="background:#dbeafe;color:#1d4ed8">🔍 사회자 정답 공개</span> 정답은 ' + ansLabel;
+      } else if(m.stealNobody){
+        fbHead = '<span class="timeup-badge">⏰ 도전 시간 종료!</span> 아무도 버저를 누르지 않았어요. 정답은 ' + ansLabel;
+      } else if(m.correct){
+        fbHead = (m.stealWin || m.stealTeam != null)
+          ? ('⚡ 스틸 성공! ' + esc(activeNm) + ' 진영 +' + m.reward + '달란트! 🎉')
+          : ('🎉 정답이에요! +' + m.reward + '달란트!');
+      } else {
+        fbHead = (m.stealTeam != null
+          ? ('아쉬워요! ' + esc(activeNm) + ' 진영 스틸 도전도 ' + (m.timedOut ? '시간 초과!' : '오답!') + ' 정답은 ' + ansLabel)
+          : ((m.timedOut ? '<span class="timeup-badge">⏰ 땡!</span> 시간 초과예요! 정답은 ' : '아쉬워요! 정답은 ') + ansLabel));
+      }
+      body += '<div class="feedback-box ' + (m.correct ? 'ok' : 'no') + (m.timedOut || m.stealNobody ? ' shake' : '') + '">' +
+        fbHead +
+        (m.chosen == null && m.hostRevealOnly ? '' : (m.chosen == null && !m.stealNobody && !m.hostRevealOnly ? ' <small>(사회자 판정)</small>' : '')) +
+        '<div class="feedback-exp">' + esc(q.exp) + '</div>' +
+        '<div class="feedback-ref">' + esc(q.ref) + '</div>' +
+      '</div>';
       if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
-    } else if(!hostMode && !canAct){
-      body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+      if(hostMode) body += hostControls('quiz', m);
+      return body;
+    }
+
+    // phase ask / steal_try (아직 답하지 않음)
+    if(!hostMode && !canActQ){
+      const who = (stealTry ? '스틸 도전 중인 ' : '') + esc(activeNm);
+      body += '<div class="spectator-note">지금은 ' + who + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
     }
     if(hostMode) body += hostControls('quiz', m);
     return body;
@@ -1603,29 +2387,35 @@ function renderModalBody(m, hostMode){
     if(!hostMode){
       body += '<button type="button" class="btn-primary big-btn" onclick="confirmChance()">' +
         (m.pendingArrival ? '확인 · 도착 칸 미션 ▶' : '확인 · 다음 차례로 ⏭️') + '</button>';
-      if(currentView === 'team' && myTeamId !== m.teamIdx){
-        body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+      if(isTeamView && myTeamId !== m.teamIdx){
+        body += '<div class="spectator-note">지금은 ' + esc(hostTagNm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
       }
     }
     if(hostMode) body += hostControls('chance', m);
     return body;
   }
 
+  /* ===== 5초 순서 기억하기 ===== */
   if(m.kind === 'memory'){
-    const left = (m.phase === 'show') ? Math.max(0, m.deadline - Date.now()) : 0;
-    const pct = (m.phase === 'show') ? Math.max(0, Math.min(100, (left / (m.duration || QUIZ_TIME_MS)) * 100)) : 0;
+    const dur = m.duration || MEM_TIME_MS;
+    const left = (m.phase === 'show') ? Math.max(0, m.deadline - nowTs()) : 0;
+    const pct = (m.phase === 'show') ? Math.max(0, Math.min(100, (left / dur) * 100)) : 0;
     let body =
       '<div class="modal-head">' +
-        '<span class="tag-row">' + teamTag + '<span class="modal-tag">🧠 7초 순서 기억하기</span></span>' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">🧠 5초 순서 기억하기</span></span>' +
         '<span class="reward-badge">성공 +' + m.reward + '달란트</span>' +
       '</div>';
     if(m.phase === 'show'){
+      const sec = Math.max(0, Math.ceil(left / 1000));
       body +=
-        '<h2>7초 동안 순서를 기억하세요!</h2>' +
-        '<div class="timer-track"><div class="timer-fill" id="memFill" style="width:' + pct + '%"></div></div>' +
+        '<h2>5초 동안 순서를 기억하세요!</h2>' +
+        '<div class="mem-timer-row">' +
+          '<div class="mem-count' + (sec <= 2 ? ' low' : '') + '" id="memCount">' + sec + '</div>' +
+          '<div class="timer-track"><div class="timer-fill' + (left <= 2000 ? ' low' : '') + '" id="memFill" style="width:' + pct + '%"></div></div>' +
+        '</div>' +
         '<div class="mem-grid">' + m.seq.map(function(id, i){
           const it = MEM_ITEMS[id];
-          return '<div class="mem-card"><div class="m-num">' + (i + 1) + '번째</div><div class="m-ico">' + it.ico + '</div><div class="m-lbl">' + esc(it.label) + '</div></div>';
+          return '<div class="mem-card" style="animation-delay:' + (i * 0.09) + 's"><div class="m-num">' + (i + 1) + '번째</div><div class="m-ico">' + it.ico + '</div><div class="m-lbl">' + esc(it.label) + '</div></div>';
         }).join('') + '</div>' +
         '<div class="mem-seq"></div>';
       if(!hostMode) body += '<div id="memFoot"><button type="button" class="btn-soft" style="width:100%;min-height:48px" onclick="memSkipWait()">바로 문제 풀기 ▶</button></div>';
@@ -1646,7 +2436,7 @@ function renderModalBody(m, hostMode){
           const it = MEM_ITEMS[m.shuffled[si]];
           return '<span class="mem-pill">' + (k + 1) + '. ' + it.ico + ' ' + esc(it.label) + '</span>';
         }).join('') + '</div>';
-      if(!hostMode && !canAct) body += '<div class="spectator-note">지금은 ' + esc(nm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
+      if(!hostMode && !canAct) body += '<div class="spectator-note">지금은 ' + esc(hostTagNm) + ' 진영 차례예요. 함께 지켜봐요! 👀</div>';
       if(hostMode) body += hostControls('memory', m);
       return body;
     }
@@ -1659,6 +2449,172 @@ function renderModalBody(m, hostMode){
       '</div>';
     if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
     if(hostMode) body += hostControls('memory', m);
+    return body;
+  }
+
+  /* ===== 만나 받기 미니게임 ===== */
+  if(m.kind === 'manna'){
+    const canTap = !hostMode && isTeamView && myTeamId === m.teamIdx;
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">🍞 만나 받기 미니게임</span>' +
+          (m.tileIdx != null ? '<span class="modal-tag">' + m.tileIdx + '번 칸</span>' : '') + '</span>' +
+        '<span class="reward-badge">목표 ' + m.target + '개 · +' + m.reward + '달란트</span>' +
+      '</div>' +
+      '<div class="mg-banner manna-banner">' + SVG_BANNER_MANNA +
+        '<div class="mg-banner-txt"><b>만나 받기</b><span>12초 동안 떨어지는 만나를 톡톡 눌러 ' + m.target + '개를 모아요!</span></div>' +
+      '</div>';
+    if(m.phase === 'play'){
+      const pct = Math.min(100, Math.round(m.collected.length / m.target * 100));
+      body +=
+        '<div class="mg-stat">' +
+          '<div class="mg-count-big"><span id="mannaCount">' + m.collected.length + '</span><small>/ ' + m.target + '개</small></div>' +
+          '<div class="mg-progress"><div class="mg-bar"><div class="mg-bar-fill" id="mannaBar" style="width:' + pct + '%"></div></div></div>' +
+          '<div class="mg-time" id="mannaTime">' + Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000)) + '초</div>' +
+        '</div>' +
+        '<div class="manna-field' + (canTap ? '' : ' readonly') + '" id="mannaField">' + SVG_MANNA_SKY;
+      mannaItems(m).forEach(function(it, i){
+        body += '<button type="button" tabindex="-1" class="manna-item" id="mf-' + i + '" style="left:' + it.x + '%;display:none" onclick="catchManna(' + i + ',event)" aria-label="만나 ' + (i + 1) + '">' + SVG_MANNA_FLAKE + '</button>';
+      });
+      body += '<div class="manna-basket" id="mannaBasket">' + SVG_MANNA_BASKET + '</div></div>';
+      if(canTap){
+        body += '<div class="manna-tip">👇 떨어지는 만나를 톡톡 눌러 ' + m.target + '개를 모아요!</div>';
+      } else if(!hostMode && isTeamView){
+        body += '<div class="spectator-note">지금은 ' + esc(hostTagNm) + ' 진영이 만나를 모으고 있어요! 함께 응원해요! 👏</div>';
+      } else if(!hostMode && currentView === 'board'){
+        body += '<div class="manna-tip">📱 ' + esc(hostTagNm) + ' 진영 팀장 폰에서 떨어지는 만나를 톡톡 누르고 있어요!</div>';
+      }
+      if(hostMode) body += hostControls('manna', m);
+      return body;
+    }
+    const ok = m.result === 'ok';
+    body +=
+      '<div class="mg-result-hero">' +
+        '<div class="manna-basket-res">' + SVG_MANNA_BASKET + '</div>' +
+        '<div class="mg-result-num"><span>' + m.collected.length + '</span><small>/ ' + m.target + '개</small></div>' +
+      '</div>' +
+      '<div class="feedback-box ' + (ok ? 'ok' : 'no') + '">' +
+        (ok ? ('🎉 목표 달성! 만나 ' + m.collected.length + '개를 모았어요! +' + m.reward + '달란트!')
+            : ('아쉬워요! 만나를 ' + m.collected.length + '개 모았어요. (목표 ' + m.target + '개)')) +
+      '</div>';
+    if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    if(hostMode) body += hostControls('manna', m);
+    return body;
+  }
+
+  /* ===== 여리고 함성 미니게임 ===== */
+  if(m.kind === 'jericho'){
+    const pct = Math.min(100, Math.round(m.hits / m.target * 100));
+    const canPlay = !hostMode && isTeamView && myTeamId === m.teamIdx;
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">📣 여리고 함성 미니게임</span>' +
+          (m.tileIdx != null ? '<span class="modal-tag">' + m.tileIdx + '번 칸</span>' : '') + '</span>' +
+        '<span class="reward-badge">성벽 100% · +' + m.reward + '달란트</span>' +
+      '</div>' +
+      '<div class="mg-banner jeri-banner">' + SVG_BANNER_JERICHO +
+        '<div class="mg-banner-txt"><b>여리고 함성</b><span>10초 동안 함성을 모아 성벽 게이지를 100%로 채워요!</span></div>' +
+      '</div>';
+    if(m.phase === 'play'){
+      body +=
+        '<div class="jeri-stage">' + renderJerichoWall(m) +
+          '<div class="jeri-side">' +
+            '<div class="jeri-pct"><span id="jeriPct">' + pct + '</span><small>%</small></div>' +
+            '<div class="mg-bar"><div class="mg-bar-fill" id="jeriBar" style="width:' + pct + '%"></div></div>' +
+            '<div class="mg-time" id="jeriTime" style="text-align:center">' + Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000)) + '초</div>' +
+            '<div class="muted small" style="margin-top:4px">연타 <span id="jeriHits">' + m.hits + '</span> / ' + m.target + '</div>' +
+          '</div>' +
+        '</div>';
+      if(canPlay){
+        body +=
+          '<div class="jeri-actions">' +
+            '<button type="button" class="jeri-tap-btn" id="jeriTapBtn" onpointerdown="jerichoTap(event)">📣 함성! 연타!</button>' +
+            '<button type="button" class="jeri-mic-btn" id="jeriMicBtn" onclick="toggleJerichoMic()">🎤 마이크로 응원하기</button>' +
+            '<div class="jeri-mic-live" id="jeriMicLive"><span class="mic-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span> 마이크로 함성을 모으는 중!</div>' +
+          '</div>';
+      } else if(!hostMode && isTeamView){
+        body += '<div class="spectator-note">지금은 ' + esc(hostTagNm) + ' 진영이 여리고성을 향해 외치고 있어요! 함께 응원해요! 👏</div>';
+      } else if(!hostMode && currentView === 'board'){
+        body += '<div class="manna-tip" style="color:#9a3412">📱 ' + esc(hostTagNm) + ' 진영 팀장 폰에서 함성을 모으고 있어요!</div>';
+      }
+      if(hostMode) body += hostControls('jericho', m);
+      return body;
+    }
+    const ok = m.result === 'ok';
+    body +=
+      '<div class="jeri-stage">' + renderJerichoWall(m) +
+        '<div class="jeri-side">' +
+          '<div class="jeri-pct"><span>' + pct + '</span><small>%</small></div>' +
+          '<div class="mg-bar"><div class="mg-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '</div>' +
+        (ok ? '<div class="jeri-cheer"><b>와아아!</b></div>' : '') +
+      '</div>' +
+      '<div class="feedback-box ' + (ok ? 'ok' : 'no') + '">' +
+        (ok ? ('🎉 성벽이 무너졌어요! 여리고 함성 대성공! +' + m.reward + '달란트!')
+            : ('아쉬워요! 성벽이 아직 튼튼해요. (' + pct + '% · 목표 100%)')) +
+      '</div>';
+    if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    if(hostMode) body += hostControls('jericho', m);
+    return body;
+  }
+
+  /* ===== 가나안 입성 폭탄 돌리기 ===== */
+  if(m.kind === 'bomb'){
+    const holder = (m.holder != null) ? m.holder : m.teamIdx;
+    const hm = teamMeta(holder), hnm = teamName(holder);
+    let body =
+      '<div class="modal-head">' +
+        '<span class="tag-row">' + teamTag + '<span class="modal-tag">💣 폭탄 돌리기 미니게임</span>' +
+          (m.tileIdx != null ? '<span class="modal-tag">' + m.tileIdx + '번 칸</span>' : '') + '</span>' +
+        '<span class="reward-badge">터뜨린 진영 0 · 나머지 +' + m.reward + '</span>' +
+      '</div>' +
+      '<div class="mg-banner bomb-banner">' + SVG_BANNER_BOMB +
+        '<div class="mg-banner-txt"><b>가나안 입성 폭탄!</b><span>터지기 전에 옆 진영으로 넘겨요! 터뜨린 진영은 0달란트!</span></div>' +
+      '</div>';
+    if(m.phase === 'play'){
+      body +=
+        '<div class="bomb-stage">' +
+          '<div class="bomb-holder" id="bombHolderTag" style="--tc:' + hm.color + '">' + hm.icon + ' ' + esc(hnm) + ' 진영이 들고 있어요!</div>' +
+          '<div class="bomb-art" id="bombArt">' + SVG_BOMB + '</div>' +
+          '<div class="bomb-fuse" id="bombFuseWrap"><div class="mg-bar"><div class="mg-bar-fill" id="bombFuseFill" style="width:100%"></div></div></div>' +
+          '<div class="bomb-time"><span id="bombTimeNum">' + Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000)) + '</span>초</div>';
+      if(!hostMode && isTeamView){
+        if(myTeamId === holder){
+          body += '<div class="bomb-actions"><button type="button" class="bomb-pass-btn" id="bombPassBtn" onclick="bombPass()">💣 넘기기! (옆 진영으로)</button></div>';
+        } else {
+          body += '<div class="bomb-wait">지금은 ' + hm.icon + ' ' + esc(hnm) + ' 진영이 폭탄을 들고 있어요!<br>곧 우리 진영으로 넘어올지도 몰라요… 😬</div>';
+        }
+      } else if(!hostMode && currentView === 'board'){
+        body += '<div class="bomb-wait">📱 ' + hm.icon + ' ' + esc(hnm) + ' 진영 팀장 폰에서 <b>[💣 넘기기!]</b>를 눌러요!</div>';
+      }
+      body += '</div>';
+      if(hostMode) body += hostControls('bomb', m);
+      return body;
+    }
+    const boom = m.result === 'boom';
+    if(boom){
+      const chips = S.teams.map(function(t, i){
+        const mm = teamMeta(i);
+        const lost = (i === m.explodedTeam);
+        return '<span class="bomb-res-chip' + (lost ? ' lost' : '') + '" style="--tc:' + mm.color + '">' + mm.icon + ' ' + esc(t.name) + ' <b>' + (lost ? '0' : '+' + m.reward) + '</b></span>';
+      }).join('');
+      body +=
+        '<div class="bomb-stage boom">' + SVG_BOOM +
+          '<div class="jeri-cheer" style="position:static"><b>펑!</b></div>' +
+        '</div>' +
+        '<div class="feedback-box no shake">' +
+          '💥 펑!! ' + esc(hnm) + ' 진영이 폭탄을 터뜨렸어요! 😱<div class="feedback-exp">터뜨린 진영은 0달란트, 나머지 세 진영은 +' + m.reward + '달란트!</div>' +
+          '<div class="bomb-res-row">' + chips + '</div>' +
+        '</div>';
+    } else {
+      body +=
+        '<div class="feedback-box ok">' +
+          '🎉 폭탄 해체 성공! ' + esc(teamName(m.teamIdx)) + ' 진영 +' + m.reward + '달란트!' +
+          '<div class="feedback-exp">폭탄을 터뜨리지 않고 무사히 넘겼어요!</div>' +
+        '</div>';
+    }
+    if(!hostMode) body += '<button type="button" class="btn-primary big-btn" onclick="nextTurn()">다음 차례로 넘기기 ⏭️</button>';
+    if(hostMode) body += hostControls('bomb', m);
     return body;
   }
 
@@ -1675,15 +2631,27 @@ function renderModalBody(m, hostMode){
   if(m.kind === 'podium') return renderPodiumBody();
   return '';
 }
+
 function hostControls(kind, m){
   let btns = '';
   if(kind === 'quiz'){
-    if(!m.answered){
+    const phase = m.phase || 'ask';
+    if(phase === 'ask'){
       btns += '<button type="button" class="btn-green hc" onclick="hostForceQuiz(\'correct\')">✅ 정답으로 통과</button>' +
-              '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'wrong\')">❌ 오답 처리</button>';
+              '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'wrong\')">❌ 오답 처리</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'redraw\')">🔁 다른 문제로 재출제</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else if(phase === 'steal_wait'){
+      btns += '<button type="button" class="btn-primary hc" onclick="hostForceQuiz(\'reveal\')">🔍 바로 정답 공개</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else if(phase === 'steal_try'){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceQuiz(\'correct\')">✅ 스틸 정답 통과</button>' +
+              '<button type="button" class="btn-primary hc" onclick="hostForceQuiz(\'reveal\')">🔍 바로 정답 공개</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else {
+      btns += '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'redraw\')">🔁 다른 문제로 재출제</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
     }
-    btns += '<button type="button" class="btn-soft hc" onclick="hostForceQuiz(\'redraw\')">🔁 다른 문제로 재출제</button>' +
-            '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
   } else if(kind === 'chance'){
     if(m.pendingArrival){
       btns += '<button type="button" class="btn-primary hc" onclick="confirmChance()">▶ 도착 칸 미션 시작</button>' +
@@ -1694,13 +2662,349 @@ function hostControls(kind, m){
   } else if(kind === 'memory'){
     if(m.phase !== 'done'){
       btns += '<button type="button" class="btn-green hc" onclick="hostForceMemory(true)">✅ 성공 처리</button>' +
-              '<button type="button" class="btn-soft hc" onclick="hostForceMemory(false)">❌ 실패 처리</button>';
+              '<button type="button" class="btn-soft hc" onclick="hostForceMemory(false)">❌ 실패 처리</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else {
+      btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
     }
-    btns += '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+  } else if(kind === 'manna'){
+    if(m.phase !== 'done'){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceManna(true)">✅ 성공 처리</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceManna(false)">❌ 실패 처리</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else {
+      btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
+    }
+  } else if(kind === 'jericho'){
+    if(m.phase !== 'done'){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceJericho(true)">✅ 성공 처리</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceJericho(false)">❌ 실패 처리</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else {
+      btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
+    }
+  } else if(kind === 'bomb'){
+    if(m.phase !== 'done'){
+      btns += '<button type="button" class="btn-green hc" onclick="hostForceBomb(\'success\')">✅ 성공 처리 (폭탄 해체)</button>' +
+              '<button type="button" class="btn-soft hc" onclick="hostForceBomb(\'fail\')">💥 실패 처리 (지금 폭발!)</button>' +
+              '<button type="button" class="btn-navy hc" onclick="hostSkipMission()">⏭️ 건너뛰기 (다음 차례)</button>';
+    } else {
+      btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
+    }
   } else {
     btns += '<button type="button" class="btn-navy hc" onclick="nextTurn()">⏭️ 다음 차례로</button>';
   }
   return '<div class="host-controls">' + btns + '</div>';
+}
+
+/* ----- v3: 타이머·미니게임 동적 화면 갱신 (renderAll/50ms 틱에서 호출) ----- */
+function syncDynamicModal(){
+  if(!S || !S.modal) return;
+  const m = S.modal;
+  if(m.introOn && m.introEndsAt && nowTs() < m.introEndsAt){
+    const elapsed = Math.max(0, INTRO_MS - (m.introEndsAt - nowTs()));
+    const step = Math.min(3, Math.floor(elapsed / 800));
+    const label = step < 3 ? String(3 - step) : '짠!';
+    const numEl = $('introNum');
+    if(numEl && numEl.textContent !== label){
+      numEl.textContent = label;
+      numEl.classList.toggle('go', step === 3);
+      numEl.classList.remove('pop'); void numEl.offsetWidth; numEl.classList.add('pop');
+    }
+    const bar = $('introBar'); if(bar) bar.style.width = Math.max(0, Math.min(100, elapsed / INTRO_MS * 100)) + '%';
+    if(currentView === 'board'){
+      const key = (m.instance || '') + '|intro';
+      if(lastTickState.introInst !== key){ lastTickState.introInst = key; lastTickState.introStep = -1; }
+      if(lastTickState.introStep !== step){
+        lastTickState.introStep = step;
+        if(step < 3) sfxIntroCount(3 - step); else sfxIntroStart();
+      }
+    }
+    return;
+  }
+  if(m.kind === 'quiz'){
+    const phase = m.phase || 'ask';
+    if(phase === 'steal_wait' && m.stealDeadline){
+      const rem = Math.max(0, m.stealDeadline - nowTs());
+      const fill = $('stealFill'); if(fill){ fill.style.width = Math.max(0, Math.min(100, rem / 5000 * 100)) + '%'; }
+      const sec = Math.max(0, Math.ceil(rem / 1000));
+      const cnt = $('stealCount'); if(cnt && cnt.textContent !== String(sec)) cnt.textContent = String(sec);
+      const ban = $('stealBanner'); if(ban) ban.style.animationDuration = (sec <= 3 ? '.35s' : '1s');
+      if(currentView === 'board'){
+        const key = (m.instance || '') + '|w';
+        if(lastTickState.quizInst !== key){ lastTickState.quizInst = key; lastTickState.quizSec = null; }
+        if(sec !== lastTickState.quizSec){
+          lastTickState.quizSec = sec;
+          if(sec >= 1 && sec <= 5) sfxClockTick(sec);
+        }
+      }
+      return;
+    }
+    if((phase === 'ask' || phase === 'steal_try') && m.timed && m.endsAt){
+      const rem = Math.max(0, m.endsAt - nowTs());
+      const pct = Math.max(0, Math.min(100, rem / (m.duration || 1000) * 100));
+      const fill = $('quizFill'); if(fill) fill.style.width = pct + '%';
+      const sec = Math.max(0, Math.ceil(rem / 1000));
+      const num = $('quizTimeNum'); if(num && num.textContent !== String(sec)) num.textContent = String(sec);
+      const box = $('quizTimer'); if(box) box.classList.toggle('low', rem <= 5000 && rem > 0);
+      if(currentView === 'board'){
+        const key = (m.instance || '') + '|' + phase;
+        if(lastTickState.quizInst !== key){ lastTickState.quizInst = key; lastTickState.quizSec = null; }
+        if(sec !== lastTickState.quizSec){
+          lastTickState.quizSec = sec;
+          if(sec >= 1 && sec <= 5) sfxClockTick(sec);
+        }
+      }
+    }
+    return;
+  }
+  if(m.kind === 'memory' && m.phase === 'show'){
+    const dur = m.duration || MEM_TIME_MS;
+    const rem = Math.max(0, m.deadline - nowTs());
+    const fill = $('memFill');
+    if(fill){ fill.style.width = Math.max(0, Math.min(100, rem / dur * 100)) + '%'; fill.classList.toggle('low', rem <= 2000); }
+    const num = $('memCount');
+    const sec = Math.max(0, Math.ceil(rem / 1000));
+    if(num){
+      if(num.textContent !== String(sec)){ num.textContent = String(sec); num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); }
+      num.classList.toggle('low', sec <= 2);
+    }
+    if(currentView === 'board' && rem > 0){
+      const key = m.instance || 'mem';
+      if(lastTickState.memInst !== key){ lastTickState.memInst = key; lastTickState.memSec = null; }
+      if(sec !== lastTickState.memSec){
+        lastTickState.memSec = sec;
+        if(sec >= 1 && sec <= 3) sfxClockTick(sec);
+      }
+    }
+    return;
+  }
+  if(m.kind === 'manna'){
+    const field = $('mannaField');
+    const cntEl = $('mannaCount');
+    if(field){
+      const items = mannaItems(m);
+      const t = nowTs() - m.startAt;
+      const H = field.clientHeight || 300;
+      for(let i = 0; i < items.length; i++){
+        const it = items[i];
+        const el = $('mf-' + i); if(!el) continue;
+        const caught = m.collected.indexOf(i) >= 0;
+        if(caught || m.phase !== 'play' || t < it.at || t > it.at + it.fall){ el.style.display = 'none'; }
+        else {
+          el.style.display = '';
+          const p = Math.max(0, Math.min(1, (t - it.at) / it.fall));
+          el.style.left = it.x + '%';
+          el.style.transform = 'translate(-50%,' + Math.round(p * (H - 38)) + 'px) rotate(' + (it.rot + p * it.spin) + 'deg)';
+        }
+      }
+      if(m.phase === 'play'){
+        const tm = $('mannaTime'); if(tm) tm.textContent = Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000)) + '초';
+        const bar = $('mannaBar'); if(bar) bar.style.width = Math.min(100, Math.round(m.collected.length / m.target * 100)) + '%';
+      }
+      const cnt = m.collected.length;
+      if(lastTickState.mannaInst !== m.instance){ lastTickState.mannaInst = m.instance; lastTickState.mannaCount = -1; }
+      if(cntEl && cntEl.textContent !== String(cnt)) cntEl.textContent = String(cnt);
+      if(cnt > lastTickState.mannaCount && lastTickState.mannaCount >= 0){
+        const basket = $('mannaBasket'); if(basket){ basket.classList.remove('bump'); void basket.offsetWidth; basket.classList.add('bump'); }
+        if(cntEl){ cntEl.classList.remove('pop'); void cntEl.offsetWidth; cntEl.classList.add('pop'); }
+      }
+      lastTickState.mannaCount = cnt;
+    }
+    return;
+  }
+  if(m.kind === 'jericho' && m.phase === 'play'){
+    const pct = Math.min(100, Math.round(m.hits / m.target * 100));
+    const bar = $('jeriBar'); if(bar) bar.style.width = pct + '%';
+    const pe = $('jeriPct'); if(pe && pe.textContent !== String(pct)) pe.textContent = String(pct);
+    const jh = $('jeriHits'); if(jh && jh.textContent !== String(m.hits)) jh.textContent = String(m.hits);
+    const wall = $('jeriWall');
+    if(wall){
+      const bricks = wall.querySelectorAll('.brick');
+      const lit = Math.round(pct / 100 * bricks.length);
+      for(let i = 0; i < bricks.length; i++) bricks[i].classList.toggle('lit', i < lit);
+      wall.classList.toggle('shake', pct >= 70 && pct < 100);
+      wall.classList.toggle('c1', pct >= 25);
+      wall.classList.toggle('c2', pct >= 50);
+      wall.classList.toggle('c3', pct >= 75);
+    }
+    const tm = $('jeriTime'); if(tm) tm.textContent = Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000)) + '초';
+    if(currentView === 'board' && m.endsAt){
+      const sec = Math.max(0, Math.ceil((m.endsAt - nowTs()) / 1000));
+      const key = m.instance || 'j';
+      if(lastTickState.jeriInst !== key){ lastTickState.jeriInst = key; lastTickState.jeriSec = null; }
+      if(sec !== lastTickState.jeriSec){
+        lastTickState.jeriSec = sec;
+        if(sec >= 1 && sec <= 3) sfxClockTick(sec);
+      }
+    }
+    return;
+  }
+  if(m.kind === 'bomb' && m.phase === 'play'){
+    const rem = Math.max(0, m.endsAt - nowTs());
+    const pct = Math.max(0, Math.min(100, rem / (m.duration || 1) * 100));
+    const fill = $('bombFuseFill'); if(fill) fill.style.width = pct + '%';
+    const fw = $('bombFuseWrap'); if(fw) fw.classList.toggle('hot', pct <= 30);
+    const art = $('bombArt');
+    if(art){ art.classList.toggle('hot', pct <= 30); art.classList.toggle('shake', pct <= 40); }
+    const tn = $('bombTimeNum'); if(tn) tn.textContent = String(Math.max(0, Math.ceil(rem / 1000)));
+    if(currentView === 'board'){
+      const sec = Math.max(0, Math.ceil(rem / 1000));
+      const key = m.instance || 'b';
+      if(lastTickState.bombInst !== key){ lastTickState.bombInst = key; lastTickState.bombSec = null; }
+      if(sec !== lastTickState.bombSec){
+        lastTickState.bombSec = sec;
+        if(sec >= 1 && sec <= 3) sfxClockTick(sec);
+      }
+    }
+    return;
+  }
+}
+
+/* ----- v3: 퀴즈 제한시간 · 스틸 찬스 설정 UI ----- */
+function updateTimerUI(){
+  if(!S) return;
+  const t = S.timer || QUIZ_TIMER_DEFAULT;
+  const set = function(id, val){ const el = $(id); if(el && el.textContent !== String(val)) el.textContent = String(val); };
+  set('tValMc', t.mc); set('tValOx', t.ox); set('tValCho', t.cho);
+  set('setTValMc', t.mc); set('setTValOx', t.ox); set('setTValCho', t.cho);
+  ['hostTimerToggle', 'setTimerToggle'].forEach(function(id){
+    const el = $(id);
+    if(el){ el.textContent = t.on ? '⏱️ 켜짐' : '⏱️ 꺼짐'; el.classList.toggle('off', !t.on); }
+  });
+  ['tValMc','tValOx','tValCho','setTValMc','setTValOx','setTValCho'].forEach(function(id){
+    const el = $(id); if(el && el.parentElement) el.parentElement.classList.toggle('off', !t.on);
+  });
+  ['hostStealToggle', 'setStealToggle'].forEach(function(id){
+    const el = $(id);
+    if(el){ el.textContent = '🙋 스틸 찬스 ' + (S.steal !== false ? '켜짐' : '꺼짐'); el.classList.toggle('off', S.steal === false); }
+  });
+  ['hostIntroToggle', 'setIntroToggle'].forEach(function(id){
+    const el = $(id);
+    if(el){ el.textContent = '🎬 인트로 3·2·1 ' + (S.intro !== false ? '켜짐' : '꺼짐'); el.classList.toggle('off', S.intro === false); }
+  });
+}
+function toggleQuizTimer(){
+  if(!S) return;
+  S.timer.on = !S.timer.on;
+  addLog('⏱️ 퀴즈 제한시간을 ' + (S.timer.on ? '켰어요.' : '껐어요.'));
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast(S.timer.on ? '⏱️ 퀴즈 제한시간 켜짐' : '⏱️ 퀴즈 제한시간 꺼짐');
+}
+function cycleQuizTime(kind){
+  if(!S) return;
+  const steps = QUIZ_TIME_STEPS[kind]; if(!steps) return;
+  const cur = S.timer[kind];
+  const next = steps[(steps.indexOf(cur) + 1) % steps.length];
+  S.timer[kind] = next;
+  const label = kind === 'mc' ? '객관식' : (kind === 'ox' ? 'OX' : '초성');
+  addLog('⏱️ ' + label + ' 제한시간을 ' + next + '초로 바꿨어요.');
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast('⏱️ ' + label + ' 제한시간 ' + next + '초');
+}
+function toggleSteal(){
+  if(!S) return;
+  S.steal = (S.steal === false);
+  addLog('🙋 스틸 찬스를 ' + (S.steal ? '켰어요.' : '껐어요.'));
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast(S.steal ? '🙋 스틸 찬스 켜짐 (객관식·초성)' : '🙋 스틸 찬스 꺼짐');
+}
+function toggleIntro(){
+  if(!S) return;
+  S.intro = (S.intro === false);
+  addLog('🎬 게임 인트로 3·2·1을 ' + (S.intro ? '켰어요.' : '껐어요.'));
+  lastActorActionAt = Date.now();
+  saveState();
+  showToast(S.intro ? '🎬 게임 인트로 3·2·1·짠! 켜짐' : '🎬 게임 인트로 꺼짐');
+}
+
+/* ----- v3: 여리고 함성 — 마이크(선택) 모드 ----- */
+function stopJerichoMic(){
+  if(typeof jerichoMic === 'undefined' || !jerichoMic) return;
+  jerichoMic.on = false;
+  if(jerichoMic.raf){ try{ cancelAnimationFrame(jerichoMic.raf); }catch(e){} jerichoMic.raf = 0; }
+  if(jerichoMic.stream){ try{ jerichoMic.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} jerichoMic.stream = null; }
+  jerichoMic.analyser = null; jerichoMic.data = null;
+  const btn = $('jeriMicBtn'); if(btn){ btn.classList.remove('on'); btn.textContent = '🎤 마이크로 응원하기'; }
+  const live = $('jeriMicLive'); if(live) live.classList.remove('on');
+}
+function jerichoMicLoop(){
+  if(!jerichoMic.on) return;
+  const m = S.modal;
+  if(!m || m.kind !== 'jericho' || m.phase !== 'play'){ stopJerichoMic(); return; }
+  const an = jerichoMic.analyser, data = jerichoMic.data;
+  if(an && data && currentView === 'team' && myTeamId === m.teamIdx){
+    try{ an.getByteTimeDomainData(data); }catch(e){}
+    let sum = 0;
+    for(let i = 0; i < data.length; i++){ const v = (data[i] - 128) / 128; sum += v * v; }
+    const rms = Math.sqrt(sum / data.length);
+    const lvl = Math.min(1, rms * 5);
+    const bars = document.querySelectorAll('#jeriMicLive .mic-bars i');
+    for(let i = 0; i < bars.length; i++){
+      bars[i].style.height = Math.round(5 + lvl * 17 * (0.55 + 0.45 * Math.abs(Math.sin(Date.now() / 90 + i)))) + 'px';
+    }
+    const now = Date.now();
+    if(rms > 0.06 && now - jerichoMic.lastAt > 110){
+      jerichoMic.lastAt = now;
+      jerichoTap();
+    }
+  }
+  jerichoMic.raf = requestAnimationFrame(jerichoMicLoop);
+}
+async function toggleJerichoMic(){
+  if(jerichoMic.on){ stopJerichoMic(); return; }
+  const m = S.modal;
+  if(!m || m.kind !== 'jericho' || m.phase !== 'play') return;
+  if(currentView !== 'team' || myTeamId !== m.teamIdx){ showToast('우리 진영 차례에만 마이크를 쓸 수 있어요.'); return; }
+  const md = navigator.mediaDevices;
+  if(!md || !md.getUserMedia){ showToast('이 기기에서는 마이크를 쓸 수 없어요. 연타 버튼으로 힘내요!'); return; }
+  try{
+    const stream = await md.getUserMedia({ audio:true });
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      showToast('마이크를 쓸 수 없어요. 연타 버튼으로 힘내요!');
+      return;
+    }
+    const ac = new AC();
+    const src = ac.createMediaStreamSource(stream);
+    const an = ac.createAnalyser(); an.fftSize = 256;
+    src.connect(an);
+    jerichoMic = { stream: stream, ctx: ac, analyser: an, data: new Uint8Array(an.fftSize), raf: 0, on: true, lastAt: 0 };
+    const btn = $('jeriMicBtn'); if(btn){ btn.classList.add('on'); btn.textContent = '⏹️ 마이크 끄기'; }
+    const live = $('jeriMicLive'); if(live) live.classList.add('on');
+    showToast('🎤 마이크로 응원을 시작했어요!');
+    jerichoMicLoop();
+  }catch(e){
+    showToast('마이크 권한이 없어요. 연타 버튼으로 힘내요!');
+  }
+}
+
+// 만나 아이템 배치(같은 미션 인스턴스는 모든 기기에서 동일하게 보이도록 시드로 고정)
+function mannaItems(m){
+  const key = m.instance || ('m' + m.startAt + '_' + m.seed);
+  if(mannaCache.key === key) return mannaCache.items;
+  let a = ((m.seed || 1) >>> 0) || 1;
+  function rng(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  const N = m.count || MANNA_COUNT;
+  const dur = m.duration || 12000;
+  const span = Math.max(1000, dur - 2400);
+  const items = [];
+  for(let i = 0; i < N; i++){
+    const slot = span / N;
+    items.push({
+      at: Math.round(220 + slot * i + rng() * slot * 0.6),
+      fall: Math.round(MANNA_FALL_MS - 250 + rng() * 500),
+      x: Math.round(8 + rng() * 84),
+      rot: Math.round(rng() * 40 - 20),
+      spin: Math.round(rng() * 90 - 45),
+    });
+  }
+  mannaCache = { key: key, items: items };
+  return items;
 }
 function renderPodiumBody(){
   const ranked = S.teams.map(function(t, i){ return { id:i, name:t.name, score:t.score, meta:teamMeta(i) }; })
@@ -1738,11 +3042,12 @@ function renderHostReveal(){
   }
   if(m.kind === 'quiz'){
     const isOx = m.qkind === 'ox';
-    const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+    const q = quizPool(m.qkind)[m.qIdx];
     if(!q){ box.innerHTML = ''; return; }
     const opts = isOx ? OX_OPTS : q.opts;
     const ansLabel = isOx ? (q.ans === 0 ? '⭕ 맞다 (O)' : '❌ 아니다 (X)') : ((q.ans + 1) + '. ' + esc(opts[q.ans]));
-    box.innerHTML = '<div class="reveal-box"><b>정답:</b> ' + ansLabel + '<br><b>해설:</b> ' + esc(q.exp) + '<br><span class="muted">' + esc(q.ref) + '</span></div>';
+    box.innerHTML = '<div class="reveal-box"><b>정답:</b> ' + ansLabel + '<br><b>해설:</b> ' + esc(q.exp) + '<br><span class="muted">' + esc(q.ref) + '</span>' +
+      (m.qkind === 'cho' ? '<br><span class="muted">초성: ' + esc(q.ini) + ' · 힌트: ' + esc(q.hint) + '</span>' : '') + '</div>';
   } else {
     box.innerHTML = '<div class="reveal-box"><b>정답 순서:</b> ' + m.seq.map(function(id, i){
       return (i + 1) + '. ' + MEM_ITEMS[id].ico + ' ' + esc(MEM_ITEMS[id].label);
@@ -1809,11 +3114,11 @@ function openHelp(){
     '<div class="modal-head"><span class="modal-tag">진행 안내</span><button type="button" class="btn-soft sm" onclick="closeLocal()">닫기</button></div>' +
     '<h2>⛺ 약속의 땅으로 진행 방법</h2>' +
     '<p><b>1. 세 가지 화면</b><br>상단 탭에서 <b>📺 말판(LED) · 🎤 사회자 · 📱 팀장</b>을 오가거나, 사회자 화면의 <b>다른 화면으로 열기</b>로 새 창/새 탭을 띄우면 <b>같은 기기에서는 저절로 실시간 동기화</b>돼요. 웹 주소로 열면 이 게임 전용 실시간 서버에 <b>자동 연결</b>되고, 🌐 멀티 기기 설정의 <b>QR/링크</b>를 팀장 스마트폰으로 찍으면 바로 들어와요.</p>' +
-    '<p><b>2. 말판 20칸</b><br>0번 고센 땅(출발)에서 시작해 <b>아래 줄 → 오른쪽 → 위쪽 → 왼쪽</b> 순서로 한 바퀴 돌아요. 주사위 두 개의 합만큼 한 칸씩 이동하고, <b>출발점을 지나거나 도착하면 +100달란트</b>. 같은 숫자(더블)가 나오면 한 번 더 굴려요.</p>' +
-    '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 퀴즈(32문항)</b>·<b>OX 퀴즈(12문항)</b>: 정답을 맞히면 그 칸에 적힌 달란트를 받아요. OX 칸에는 OX 문제만 나와요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>7초 순서 기억하기</b>: 4개 아이콘 순서를 7초 동안 외우고 순서대로 누르면 +200.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
-    '<p><b>4. 사회자 안전장치</b><br>사회자 화면에서 <b>정답 보기(힌트)</b>, <b>정답 통과·오답 처리·다른 문제로 재출제·건너뛰기</b>, 팀별 <b>−50/+50/+100</b> 점수 보정, <b>팀 이름</b>·<b>총 라운드(2~12)</b> 변경, <b>소리 켜기/끄기</b>, <b>처음부터 다시</b>가 가능해요.</p>' +
-    '<p><b>5. 되돌리기(Undo)</b><br>주사위·퀴즈·찬스·기억하기·점수 보정·다음 차례까지 <b>매 단계를 스냅샷(최대 30단계)</b>으로 저장해 한 번 누를 때마다 정확히 한 단계씩 뒤로 돌아가요.</p>' +
-    '<p><b>6. 팀장 스마트폰</b><br>진행 중인 퀴즈·OX·찬스·기억하기가 팀장 폰에도 똑같이 뜨고, 자기 차례일 때 정답 선택·찬스 확인·순서 터치까지 직접 할 수 있어요. 다른 팀 차례에는 구경만 해요.</p>'
+    '<p><b>2. 말판 20칸</b><br>0번 고센 땅(출발)에서 시작해 <b>아래 줄 → 오른쪽 → 위쪽 → 왼쪽</b> 순서로 한 바퀴 돌아요. 주사위 두 개의 합만큼 한 칸씩 이동하고, <b>출발점을 지나거나 도착하면 +100달란트</b>. 같은 숫자(더블)가 나오면 한 번 더 굴려요. 게임·미션 칸에 도착하면 <b>🎬 3·2·1·짠! 인트로</b>가 큰 화면에 울려 퍼진 뒤에 문제가 열려요. (사회자 화면·설정에서 끌 수 있어요.)</p>' +
+    '<p><b>3. 칸 미션 (표시된 보상 그대로 지급)</b><br>· <b>객관식 성경 퀴즈(32문항 · 10초)</b>·<b>OX 퀴즈(12문항 · 5초)</b>·<b>성경 초성 퀴즈(24문항 · 10초)</b>: 제한 시간 안에 맞히면 그 칸에 적힌 달란트를 받아요. 마지막 5초 이하부터는 점점 높아지는 째깍 소리가 나고, 0초가 되면 <b>“땡!”</b>과 함께 시간 초과로 정답·해설·성구가 공개돼요. (사회자 화면 · 🌐 설정에서 켜기/끄기와 시간을 바꿀 수 있어요.)<br>· <b>🙋 도전! 스틸 찬스</b>(기본 켜짐): 객관식·초성 퀴즈에서 원래 진영이 오답이나 시간 초과가 나면 <b>5초 동안 다른 3개 진영이 [🙋 도전!] 버튼을 먼저 눌러</b> 같은 제한 시간으로 다시 도전해요. 스틸 성공 시 그 진영이 보상을 받고, 턴은 원래 순서대로 다음 팀으로 넘어가요. OX는 2지선다라 스틸 없이 바로 공개해요.<br>· <b>찬스 카드(9종)</b>: 점수·이동·추가 턴. 이동 카드는 출발점 통과 보너스와 <b>도착한 칸의 미션</b>까지 이어서 처리돼요.<br>· <b>🍞 만나 받기</b>: 12초 동안 떨어지는 만나를 팀장 폰에서 톡톡 눌러 10개를 모으면 +180.<br>· <b>📣 여리고 함성</b>: 10초 동안 연타 버튼(또는 선택 마이크)으로 성벽 게이지를 100%로 채우면 +200.<br>· <b>🧠 5초 순서 기억하기</b>: 4개 아이콘 순서를 5초 동안 외우고 순서대로 누르면 +200.<br>· <b>💣 가나안 입성 폭탄</b>: 터지기 전에 옆 진영으로 [넘기기!]를 눌러 넘겨요. 폭탄을 터뜨린 진영은 0, 나머지 세 진영은 +100.<br>· 퀴즈는 문제 덱을 섞어 쓰기 때문에 <b>한 바퀴 다 돌기 전에는 같은 문제가 다시 나오지 않아요.</b></p>' +
+    '<p><b>4. 사회자 안전장치</b><br>사회자 화면에서 <b>정답 보기(힌트)</b>, <b>정답 통과·오답 처리·다른 문제로 재출제·건너뛰기</b>, 미니게임 <b>성공·실패 처리</b>, 스틸 중 <b>바로 정답 공개·건너뛰기</b>, 팀별 <b>−50/+50/+100</b> 점수 보정, <b>팀 이름</b>·<b>총 라운드(2~12)</b>·<b>퀴즈 제한시간·스틸 찬스</b> 켜고 끄기, <b>소리 켜기/끄기</b>, <b>처음부터 다시</b>가 가능해요.</p>' +
+    '<p><b>5. 되돌리기(Undo)</b><br>주사위·퀴즈·찬스·미니게임·점수 보정·다음 차례까지 <b>매 단계를 스냅샷(최대 30단계)</b>으로 저장해 한 번 누를 때마다 정확히 한 단계씩 뒤로 돌아가요.</p>' +
+    '<p><b>6. 팀장 스마트폰</b><br>진행 중인 퀴즈·스틸 버저·찬스·기억하기·만나 받기·여리고 함성·폭탄 넘기기가 팀장 폰에도 똑같이 뜨고, 자기 차례일 때 직접 조작할 수 있어요.</p>'
   );
 }
 
@@ -1848,6 +3153,17 @@ function openSettings(){
       '<button type="button" class="btn-danger" onclick="disconnectFromSettings()">연결 해제 (로컬)</button>' +
     '</div>' +
     '<div class="settings-msg" id="setMsg"></div>' +
+    '<div class="timer-settings"><b>⏱️ 퀴즈 제한시간 · 🙋 스틸 찬스</b>' +
+      '<div class="row">' +
+        '<button type="button" class="timer-chip" id="setTimerToggle" onclick="toggleQuizTimer()">⏱️ 켜짐</button>' +
+        '<button type="button" class="timer-chip" onclick="cycleQuizTime(\'mc\')">객관식 <b id="setTValMc">' + S.timer.mc + '</b>초</button>' +
+        '<button type="button" class="timer-chip" onclick="cycleQuizTime(\'ox\')">OX <b id="setTValOx">' + S.timer.ox + '</b>초</button>' +
+        '<button type="button" class="timer-chip" onclick="cycleQuizTime(\'cho\')">초성 <b id="setTValCho">' + S.timer.cho + '</b>초</button>' +
+        '<button type="button" class="timer-chip" id="setStealToggle" onclick="toggleSteal()">🙋 스틸 찬스</button>' +
+        '<button type="button" class="timer-chip" id="setIntroToggle" onclick="toggleIntro()">🎬 인트로 3·2·1</button>' +
+      '</div>' +
+      '<div class="muted small" style="margin-top:6px">객관식·초성 퀴즈에서 오답이나 시간 초과가 나면, 다른 3개 진영이 5초 안에 [🙋 도전!] 버튼을 먼저 눌러 같은 제한 시간으로 다시 도전해요. (OX는 바로 정답 공개)</div>' +
+    '</div>' +
     '<div class="link-box"><b>📱 기기별 접속 링크 · QR</b>' +
       (CFG.db ? '' : '<div class="muted small" style="margin:2px 0 6px">지금은 로컬 모드예요. 다른 기기도 이 링크로 들어오게 하려면 위의 <b>🔗 연결하고 동기화</b>를 먼저 눌러 주세요.</div>') +
       '<div class="link-grid" id="linkGrid"></div>' +
@@ -1858,6 +3174,7 @@ function openSettings(){
   );
   renderLinkList();
   updateConnPill();
+  updateTimerUI();
 }
 function genRoomCode(){
   const el = $('setRoom');
@@ -2430,6 +3747,18 @@ function resolveTile(teamIdx, pos, chain, noHistory){
     startMemoryGame(teamIdx, { tileIdx: pos, reward: t.amount, chain: chain, noHistory: noHistory });
     return;
   }
+  if(t.type === 'manna'){
+    startMannaGame(teamIdx, { tileIdx: pos, reward: t.amount, chain: chain, noHistory: noHistory });
+    return;
+  }
+  if(t.type === 'jericho'){
+    startJericho(teamIdx, { tileIdx: pos, reward: t.amount, chain: chain, noHistory: noHistory });
+    return;
+  }
+  if(t.type === 'bomb'){
+    startBomb(teamIdx, { tileIdx: pos, chain: chain, noHistory: noHistory });
+    return;
+  }
   if(t.type === 'bonus' && t.move != null){
     if(!noHistory) pushHistory();
     addLog('☁️ ' + nm + ' 진영 ' + t.name + '! ' + (t.move > 0 ? '+' : '') + t.move + '칸 앞으로 이동');
@@ -2485,9 +3814,9 @@ function openRestModal(teamIdx, pos, msg, noHistory){
   saveState();
 }
 
-/* ---------- 16. 퀴즈 ---------- */
+/* ---------- 16. 퀴즈 (제한시간 · 스틸 찬스) ---------- */
 function drawQuestion(kind){
-  const pool = (kind === 'ox') ? QUIZ_OX : QUIZ_MC;
+  const pool = quizPool(kind);
   let deck = (S.deck && Array.isArray(S.deck[kind])) ? S.deck[kind].slice() : [];
   if(deck.length === 0){
     deck = shuffle(pool.map(function(_, i){ return i; }));
@@ -2501,81 +3830,240 @@ function drawQuestion(kind){
   S.lastQ[kind] = idx;
   return idx;
 }
+function inIntro(m){ return !!(m && m.introOn && m.introEndsAt && nowTs() < m.introEndsAt); }
+function quizDurationFor(qkind){
+  const t = S.timer || QUIZ_TIMER_DEFAULT;
+  if(qkind === 'ox') return (t.ox || QUIZ_TIMER_DEFAULT.ox) * 1000;
+  if(qkind === 'cho') return (t.cho || QUIZ_TIMER_DEFAULT.cho) * 1000;
+  return (t.mc || QUIZ_TIMER_DEFAULT.mc) * 1000;
+}
 function openQuiz(teamIdx, qkind, opts){
   opts = opts || {};
   if(!opts.noHistory) pushHistory();
   const qIdx = drawQuestion(qkind);
-  const reward = (opts.reward != null) ? opts.reward : (qkind === 'ox' ? TILES[9].amount : TILES[2].amount);
+  const reward = (opts.reward != null) ? opts.reward : (qkind === 'ox' ? TILES[9].amount : (qkind === 'cho' ? TILES[2].amount : TILES[14].amount));
+  const t = S.timer || QUIZ_TIMER_DEFAULT;
+  const timed = (t.on !== false);
+  const duration = quizDurationFor(qkind);
+  const now = nowTs();
+  const useIntro = (S.intro !== false);
+  const playStart = useIntro ? (now + INTRO_MS) : now;
   S.modal = {
-    kind:'quiz', qkind: qkind, teamIdx: teamIdx, qIdx: qIdx, reward: reward,
+    kind:'quiz', instance:newInst(), qkind: qkind, teamIdx: teamIdx, qIdx: qIdx, reward: reward,
     tileIdx: (opts.tileIdx != null ? opts.tileIdx : null),
-    answered:false, chosen:null, correct:null, chain: opts.chain || 0
+    phase:'ask', answered:false, chosen:null, correct:null, timedOut:false,
+    introOn: useIntro, introEndsAt: useIntro ? playStart : 0,
+    timed: timed, duration: duration, endsAt: timed ? (playStart + duration) : 0,
+    stealAllowed: (qkind !== 'ox') && (S.steal !== false), origChosen:null, origTimedOut:false,
+    stealTeam:null, stealDeadline:0, stealNobody:false, hostRevealOnly:false, stealWin:false,
+    chain: opts.chain || 0
   };
-  addLog((qkind === 'ox' ? '⭕ ' : '📖 ') + teamName(teamIdx) + ' 진영 ' + (qkind === 'ox' ? 'OX ' : '') + '퀴즈! (+' + reward + '달란트)');
+  addLog((qkind === 'ox' ? '⭕ ' : (qkind === 'cho' ? '🔠 ' : '📖 ')) + teamName(teamIdx) + ' 진영 ' + quizKindLabel(qkind) + '! (+' + reward + '달란트' + (timed ? ' · ' + Math.round(duration / 1000) + '초 제한' : '') + ')');
   lastActorActionAt = Date.now();
   saveState();
 }
 function openManualQuiz(kind){
   if(isAnimating) return;
   if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
-  const isOx = (kind === 'ox');
-  openQuiz(S.turn, isOx ? 'ox' : 'mc', {
-    reward: isOx ? TILES[9].amount : TILES[2].amount,
+  const qk = (kind === 'ox') ? 'ox' : (kind === 'cho' ? 'cho' : 'mc');
+  openQuiz(S.turn, qk, {
+    reward: qk === 'ox' ? TILES[9].amount : (qk === 'cho' ? TILES[2].amount : TILES[14].amount),
     tileIdx: null, chain: 0
   });
+}
+function finishQuiz(ok, chosenIdx, timedOut){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz') return;
+  const active = quizActiveTeam(m);
+  const isSteal = (m.stealTeam != null);
+  m.phase = 'done'; m.answered = true;
+  m.chosen = (chosenIdx == null ? null : chosenIdx);
+  m.correct = !!ok; m.timedOut = !!timedOut;
+  m.endsAt = 0; m.stealDeadline = 0;
+  const tag = (m.qkind === 'ox' ? '⭕ ' : (m.qkind === 'cho' ? '🔠 ' : '📖 '));
+  if(ok){
+    S.teams[active].score += m.reward;
+    m.stealWin = isSteal;
+    addLog((isSteal ? '⚡ ' : tag) + teamName(active) + ' 진영 ' + quizKindLabel(m.qkind) + (isSteal ? ' 스틸 성공! ' : ' 정답! ') + '+' + m.reward + '달란트');
+    if(isSteal){ sfxFanfare(); burstConfetti(110); } else { sfxGood(); burstConfetti(60); }
+  } else {
+    addLog(tag + teamName(active) + ' 진영 ' + quizKindLabel(m.qkind) + (timedOut ? ' 시간 초과!' : ' 아쉬운 오답!'));
+    if(timedOut) sfxTimeUp(); else sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function enterSteal(chosenIdx, timedOut){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz') return;
+  m.phase = 'steal_wait';
+  m.answered = false;
+  m.origChosen = (chosenIdx == null ? null : chosenIdx);
+  m.origTimedOut = !!timedOut;
+  m.chosen = null; m.correct = null; m.timedOut = false;
+  m.stealTeam = null;
+  m.stealDeadline = nowTs() + STEAL_WAIT_MS;
+  m.endsAt = 0;
+  addLog('⚡ ' + teamName(m.teamIdx) + ' 진영 ' + (timedOut ? '시간 초과' : '오답') + '! 다른 진영에 도전 찬스! 5초 안에 [🙋 도전!]을 먼저 누르세요!');
+  if(timedOut) sfxTimeUp(); else sfxBad();
+  lastActorActionAt = Date.now();
+  saveState();
 }
 function answerQuiz(idx){
   if(isAnimating) return;
   const m = S.modal;
-  if(!m || m.kind !== 'quiz' || m.answered) return;
-  if(currentView === 'team' && myTeamId !== m.teamIdx){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
-  const isOx = m.qkind === 'ox';
-  const q = (isOx ? QUIZ_OX : QUIZ_MC)[m.qIdx];
+  if(!m || m.kind !== 'quiz') return;
+  const phase = m.phase || 'ask';
+  if(phase === 'done' || phase === 'steal_wait' || inIntro(m)) return;
+  const activeTeam = quizActiveTeam(m);
+  if(currentView === 'team' && myTeamId !== activeTeam){ showToast('지금은 ' + teamName(activeTeam) + ' 진영 차례예요!'); return; }
+  if(phase === 'steal_try' && idx === m.origChosen){ showToast('이미 틀린 보기예요! 다른 보기를 골라 주세요.'); return; }
+  const q = quizPool(m.qkind)[m.qIdx];
   if(!q) return;
+  if(m.timed && m.endsAt && nowTs() > m.endsAt + 80){ quizTimeout(); return; }
   const ok = (idx === q.ans);
   pushHistory();
-  m.chosen = idx; m.answered = true; m.correct = ok;
-  const nm = teamName(m.teamIdx);
-  if(ok){
-    S.teams[m.teamIdx].score += m.reward;
-    addLog('📖 ' + nm + ' 진영 ' + (isOx ? 'OX ' : '') + '퀴즈 정답! +' + m.reward + '달란트');
-    sfxGood(); burstConfetti(60);
-  } else {
-    addLog('📖 ' + nm + ' 진영 ' + (isOx ? 'OX ' : '') + '퀴즈 아쉬운 오답!');
-    sfxBad();
+  if(ok) finishQuiz(true, idx, false);
+  else if(phase === 'steal_try') finishQuiz(false, idx, false);
+  else if(stealAvailable(m)) enterSteal(idx, false);
+  else finishQuiz(false, idx, false);
+}
+function quizTimeout(){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz') return;
+  const phase = m.phase || 'ask';
+  if(phase !== 'ask' && phase !== 'steal_try') return;
+  if(inIntro(m)) return;
+  pushHistory();
+  if(phase === 'ask' && stealAvailable(m)){
+    enterSteal(null, true);
+    return;
   }
+  finishQuiz(false, null, true);
+}
+function quizStealNobody(){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz' || m.phase !== 'steal_wait') return;
+  pushHistory();
+  m.phase = 'done'; m.answered = true; m.correct = false; m.chosen = null; m.timedOut = false;
+  m.stealNobody = true; m.stealDeadline = 0;
+  addLog('⏱️ 도전 찬스 5초 종료! 아무도 버저를 누르지 않았어요.');
+  sfxTimeUp();
   lastActorActionAt = Date.now();
   saveState();
+}
+// Firebase RTDB ETag 조건부 쓰기로 "먼저 도착한 팀" 1팀만 확정 (지원 안 되면 undefined → 로컬 순서대로 처리)
+async function claimStealRemote(teamId){
+  const url = roomUrl() + '/modal/stealTeam.json';
+  let g;
+  try{ g = await fetch(url, { cache:'no-store', headers:{ 'X-Firebase-ETag':'true' } }); }catch(e){ return undefined; }
+  if(!g || !g.ok) return undefined;
+  let cur = null;
+  try{ cur = await g.json(); }catch(e){ cur = null; }
+  if(cur != null) return +cur;
+  const etag = g.headers ? (g.headers.get('ETag') || g.headers.get('etag')) : null;
+  if(!etag) return undefined;
+  try{
+    const p = await fetch(url, { method:'PUT', headers:{ 'Content-Type':'application/json', 'If-Match': etag }, body: JSON.stringify(teamId) });
+    if(p.ok) return teamId;
+    if(p.status === 412){
+      try{
+        const g2 = await fetch(url, { cache:'no-store' });
+        const cur2 = await g2.json();
+        if(cur2 != null) return +cur2;
+      }catch(e){}
+    }
+  }catch(e){}
+  return undefined;
+}
+function applyStealBuzz(teamId){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz' || m.phase !== 'steal_wait') return;
+  if(teamId === m.teamIdx || teamId == null) return;
+  pushHistory();
+  m.phase = 'steal_try';
+  m.stealTeam = teamId;
+  m.chosen = null; m.correct = null; m.timedOut = false; m.answered = false;
+  // 원래 팀과 똑같은 제한 시간을 새로 부여 (endsAt 갱신)
+  m.endsAt = m.timed ? (nowTs() + (m.duration || quizDurationFor(m.qkind))) : 0;
+  m.stealDeadline = 0;
+  addLog('⚡ ' + teamName(teamId) + ' 진영 도전! ' + (m.timed ? '같은 제한 시간 ' + Math.round((m.duration || 0) / 1000) + '초가 ' : '') + '주어졌어요!');
+  sfxBuzzer();
+  lastActorActionAt = Date.now();
+  saveState();
+}
+async function stealBuzz(){
+  const m = S.modal;
+  if(!m || m.kind !== 'quiz' || m.phase !== 'steal_wait') return;
+  if(currentView !== 'team') return;
+  if(myTeamId === m.teamIdx){ showToast('우리 진영은 이미 도전했어요!'); return; }
+  if(nowTs() >= m.stealDeadline){
+    if(isClockLeader()) quizStealNobody(); else showToast('도전 시간이 끝났어요!');
+    return;
+  }
+  if(stealClaimBusy) return;
+  stealClaimBusy = true;
+  let claimed;
+  if(CFG.db && CFG.room && conn.kind === 'connected'){
+    try{ claimed = await claimStealRemote(myTeamId); }catch(e){ claimed = undefined; }
+  }
+  stealClaimBusy = false;
+  if(typeof claimed === 'number' && claimed !== myTeamId){
+    showToast('다른 진영이 먼저 눌렀어요!');
+    return;
+  }
+  const cur = S.modal;
+  if(!cur || cur.kind !== 'quiz' || cur.phase !== 'steal_wait') return;
+  if(myTeamId === cur.teamIdx) return;
+  if(nowTs() >= cur.stealDeadline){ if(isClockLeader()) quizStealNobody(); return; }
+  applyStealBuzz(myTeamId);
 }
 function hostForceQuiz(res){
   const m = S.modal;
   if(!m || m.kind !== 'quiz') return;
   if(isAnimating) return;
+  const phase = m.phase || 'ask';
   if(res === 'redraw'){
     pushHistory();
     m.qIdx = drawQuestion(m.qkind);
-    m.answered = false; m.chosen = null; m.correct = null;
+    m.phase = 'ask'; m.answered = false; m.chosen = null; m.correct = null; m.timedOut = false;
+    m.origChosen = null; m.origTimedOut = false; m.stealTeam = null; m.stealDeadline = 0;
+    m.stealNobody = false; m.hostRevealOnly = false; m.stealWin = false;
+    m.introOn = false; m.introEndsAt = 0;
+    m.endsAt = m.timed ? (nowTs() + (m.duration || quizDurationFor(m.qkind))) : 0;
     addLog('🔁 ' + teamName(m.teamIdx) + ' 진영 퀴즈를 다른 문제로 다시 냈어요.');
     lastActorActionAt = Date.now();
     saveState();
     showToast('새 문제로 다시 냈어요.');
     return;
   }
-  if(m.answered) return;
-  if(res !== 'correct' && res !== 'wrong') return;
-  pushHistory();
-  const nm = teamName(m.teamIdx);
-  m.answered = true; m.chosen = null; m.correct = (res === 'correct');
-  if(res === 'correct'){
-    S.teams[m.teamIdx].score += m.reward;
-    addLog('📖 ' + nm + ' 진영 퀴즈 사회자 정답 처리 +' + m.reward + '달란트');
-    sfxGood(); burstConfetti(50);
-  } else {
-    addLog('📖 ' + nm + ' 진영 퀴즈 사회자 오답 처리');
-    sfxBad();
+  if(res === 'reveal'){
+    if(phase === 'done') return;
+    pushHistory();
+    m.phase = 'done'; m.answered = true; m.correct = false; m.chosen = null; m.timedOut = false;
+    m.hostRevealOnly = true; m.stealDeadline = 0; m.endsAt = 0;
+    addLog('🔍 사회자가 정답을 공개했어요.');
+    lastActorActionAt = Date.now();
+    saveState();
+    return;
   }
-  lastActorActionAt = Date.now();
-  saveState();
+  if(phase === 'done' || phase === 'steal_wait') return;
+  if(res !== 'correct' && res !== 'wrong') return;
+  if(phase === 'steal_try'){
+    pushHistory();
+    if(res === 'correct') finishQuiz(true, null, false);
+    else finishQuiz(false, null, false);
+    return;
+  }
+  // phase 'ask'
+  if(res === 'correct'){
+    pushHistory();
+    finishQuiz(true, null, false);
+    return;
+  }
+  pushHistory();
+  if(stealAvailable(m)) enterSteal(null, false);
+  else finishQuiz(false, null, false);
 }
 function hostSkipMission(){
   if(!S.modal) return;
@@ -2661,7 +4149,7 @@ function confirmChance(){
   }
 }
 
-/* ---------- 18. 7초 순서 기억하기 ---------- */
+/* ---------- 18. 5초 순서 기억하기 ---------- */
 function startMemoryGame(teamIdx, opts){
   opts = opts || {};
   if(isAnimating) return;
@@ -2670,33 +4158,34 @@ function startMemoryGame(teamIdx, opts){
   const pool = shuffle(MEM_ITEMS.map(function(_, i){ return i; })).slice(0, 4);
   const shuffled = shuffle(pool);
   const reward = (opts.reward != null) ? opts.reward : TILES[11].amount;
+  const now = nowTs();
+  const useIntro = (S.intro !== false);
+  const playStart = useIntro ? (now + INTRO_MS) : now;
   S.modal = {
-    kind:'memory', teamIdx: teamIdx, seq: pool, shuffled: shuffled, picked: [], phase:'show',
-    deadline: Date.now() + QUIZ_TIME_MS, duration: QUIZ_TIME_MS, reward: reward, result: null,
+    kind:'memory', instance:newInst(), teamIdx: teamIdx, seq: pool, shuffled: shuffled, picked: [], phase:'show',
+    introOn: useIntro, introEndsAt: useIntro ? playStart : 0,
+    deadline: playStart + MEM_TIME_MS, duration: MEM_TIME_MS, reward: reward, result: null,
     tileIdx: (opts.tileIdx != null ? opts.tileIdx : null), chain: opts.chain || 0
   };
-  addLog('🧠 ' + teamName(teamIdx) + ' 진영 7초 순서 기억하기! (성공 +' + reward + '달란트)');
+  addLog('🧠 ' + teamName(teamIdx) + ' 진영 5초 순서 기억하기! (성공 +' + reward + '달란트)');
   lastMemSec = null;
   lastActorActionAt = Date.now();
   saveState();
 }
 function memTick(){
+  // (호환용) 5초 기억하기 — 화면 갱신과 자동 전환은 gameTick이 함께 처리한다
   const m = S.modal;
   if(!m || m.kind !== 'memory' || m.phase !== 'show'){ lastMemSec = null; return; }
-  const rem = Math.max(0, m.deadline - Date.now());
+  const rem = Math.max(0, m.deadline - nowTs());
   const fill = $('memFill');
-  if(fill) fill.style.width = Math.max(0, Math.min(100, (rem / (m.duration || QUIZ_TIME_MS)) * 100)) + '%';
-  const sec = Math.ceil(rem / 1000);
-  if(sec !== lastMemSec){
-    if(sec <= 3 && sec > 0) sfxTick();
-    lastMemSec = sec;
-  }
-  if(rem <= 0) memBeginPick();
+  if(fill) fill.style.width = Math.max(0, Math.min(100, (rem / (m.duration || MEM_TIME_MS)) * 100)) + '%';
+  if(rem <= 0 && isClockLeader()) memBeginPick();
 }
 function memBeginPick(){
   const m = S.modal;
   if(!m || m.kind !== 'memory' || m.phase !== 'show') return;
-  if(m.deadline && Date.now() < m.deadline - 5) return;
+  if(inIntro(m)) return;
+  if(m.deadline && nowTs() < m.deadline - 5) return;
   m.phase = 'pick'; m.deadline = 0;
   lastActorActionAt = Date.now();
   saveState();
@@ -2704,13 +4193,14 @@ function memBeginPick(){
 function memSkipWait(){
   const m = S.modal;
   if(m && m.kind === 'memory' && m.phase === 'show'){
+    if(inIntro(m)) return;
     m.deadline = 0;
     memBeginPick();
   }
 }
 function pickMem(shuffledIdx){
   const m = S.modal;
-  if(!m || m.kind !== 'memory' || m.phase !== 'pick') return;
+  if(!m || m.kind !== 'memory' || m.phase !== 'pick' || inIntro(m)) return;
   if(currentView === 'team' && myTeamId !== m.teamIdx){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
   if(m.picked.indexOf(shuffledIdx) >= 0) return;
   pushHistory();
@@ -2722,10 +4212,10 @@ function pickMem(shuffledIdx){
     const nm = teamName(m.teamIdx);
     if(ok){
       S.teams[m.teamIdx].score += m.reward;
-      addLog('🧠 ' + nm + ' 진영 7초 기억하기 대성공! +' + m.reward + '달란트');
+      addLog('🧠 ' + nm + ' 진영 5초 기억하기 대성공! +' + m.reward + '달란트');
       sfxFanfare(); burstConfetti(95);
     } else {
-      addLog('🧠 ' + nm + ' 진영 7초 기억하기 아쉽게 실패!');
+      addLog('🧠 ' + nm + ' 진영 5초 기억하기 아쉽게 실패!');
       sfxBad();
     }
   }
@@ -2748,6 +4238,268 @@ function hostForceMemory(ok){
   }
   lastActorActionAt = Date.now();
   saveState();
+}
+
+/* ---------- 18b. 🍞 만나 받기 미니게임 ---------- */
+function startMannaGame(teamIdx, opts){
+  opts = opts || {};
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  if(!opts.noHistory) pushHistory();
+  const t = TILES[8];
+  const reward = (opts.reward != null) ? opts.reward : t.amount;
+  const duration = t.duration || 12000;
+  const target = t.target || 10;
+  const now = nowTs();
+  const useIntro = (S.intro !== false);
+  const playStart = useIntro ? (now + INTRO_MS) : now;
+  S.modal = {
+    kind:'manna', instance:newInst(), teamIdx: teamIdx, tileIdx: (opts.tileIdx != null ? opts.tileIdx : null),
+    introOn: useIntro, introEndsAt: useIntro ? playStart : 0,
+    reward: reward, target: target, duration: duration, startAt: playStart, endsAt: playStart + duration,
+    seed: 1 + randInt(2147483000), count: MANNA_COUNT, collected: [], phase:'play', result:null, chain: opts.chain || 0
+  };
+  addLog('🍞 ' + teamName(teamIdx) + ' 진영 만나 받기! (' + Math.round(duration / 1000) + '초 · 목표 ' + target + '개 · +' + reward + '달란트)');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function finishManna(forceResult){
+  const m = S.modal;
+  if(!m || m.kind !== 'manna' || m.phase !== 'play') return;
+  const ok = (forceResult === true) || (m.collected.length >= m.target);
+  m.phase = 'done'; m.result = ok ? 'ok' : 'no';
+  if(ok){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('🍞 ' + teamName(m.teamIdx) + ' 진영 만나 받기 성공! (' + m.collected.length + '개) +' + m.reward + '달란트');
+    sfxFanfare(); burstConfetti(110);
+  } else {
+    addLog('🍞 ' + teamName(m.teamIdx) + ' 진영 만나 받기 (' + m.collected.length + '/' + m.target + '개) 아쉬워요!');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function catchManna(id, ev){
+  const m = S.modal;
+  if(!m || m.kind !== 'manna' || m.phase !== 'play' || inIntro(m)) return;
+  if(currentView !== 'team' || myTeamId !== m.teamIdx) return;
+  if(m.collected.indexOf(id) >= 0) return;
+  if(nowTs() > m.endsAt + 500) return;
+  m.collected.push(id);
+  if(!playSfx('pop')) sfxPop(760 + (m.collected.length % 6) * 80);
+  if(ev && ev.clientX != null) mannaPopFx(ev.clientX, ev.clientY);
+  const el = $('mf-' + id); if(el) el.style.display = 'none';
+  const basket = $('mannaBasket'); if(basket){ basket.classList.remove('bump'); void basket.offsetWidth; basket.classList.add('bump'); }
+  lastActorActionAt = Date.now();
+  if(m.collected.length >= m.target){ finishManna(true); return; }
+  saveState();
+}
+function mannaPopFx(x, y){
+  try{
+    const p = document.createElement('span');
+    p.className = 'pop-fx';
+    p.textContent = '+1';
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    document.body.appendChild(p);
+    setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 650);
+  }catch(e){}
+}
+function hostForceManna(ok){
+  const m = S.modal;
+  if(!m || m.kind !== 'manna' || m.phase === 'done') return;
+  pushHistory();
+  if(ok && m.collected.length < m.target){
+    // 사회자 성공 처리: 목표 개수를 채운 것으로 기록
+    for(let i = m.collected.length; i < m.target; i++) m.collected.push(1000 + i);
+  }
+  m.phase = 'done'; m.result = ok ? 'ok' : 'no';
+  if(ok){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('🍞 ' + teamName(m.teamIdx) + ' 진영 만나 받기 사회자 성공 처리 +' + m.reward + '달란트');
+    sfxFanfare(); burstConfetti(90);
+  } else {
+    addLog('🍞 ' + teamName(m.teamIdx) + ' 진영 만나 받기 사회자 실패 처리');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+
+/* ---------- 18c. 📣 여리고 함성 미니게임 ---------- */
+function startJericho(teamIdx, opts){
+  opts = opts || {};
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  if(!opts.noHistory) pushHistory();
+  const t = TILES[18];
+  const reward = (opts.reward != null) ? opts.reward : t.amount;
+  const duration = t.duration || 10000;
+  const target = t.target || JERICHO_TARGET;
+  const now = nowTs();
+  const useIntro = (S.intro !== false);
+  const playStart = useIntro ? (now + INTRO_MS) : now;
+  S.modal = {
+    kind:'jericho', instance:newInst(), teamIdx: teamIdx, tileIdx: (opts.tileIdx != null ? opts.tileIdx : null),
+    introOn: useIntro, introEndsAt: useIntro ? playStart : 0,
+    reward: reward, duration: duration, startAt: playStart, endsAt: playStart + duration, hits: 0, target: target,
+    phase:'play', result:null, chain: opts.chain || 0
+  };
+  addLog('📣 ' + teamName(teamIdx) + ' 진영 여리고 함성! (' + Math.round(duration / 1000) + '초 동안 성벽 100% · +' + reward + '달란트)');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function finishJericho(forceOk){
+  const m = S.modal;
+  if(!m || m.kind !== 'jericho' || m.phase !== 'play') return;
+  stopJerichoMic();
+  const ok = (forceOk === true) || (forceOk !== false && m.hits >= m.target);
+  m.phase = 'done'; m.result = ok ? 'ok' : 'no';
+  if(ok){
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('📣 ' + teamName(m.teamIdx) + ' 진영 여리고 함성 성공! 성벽 붕괴! +' + m.reward + '달란트');
+    sfxFanfare(); burstConfetti(120);
+  } else {
+    addLog('📣 ' + teamName(m.teamIdx) + ' 진영 여리고 함성 (' + Math.min(100, Math.round(m.hits / m.target * 100)) + '%) 아쉬워요!');
+    sfxBad();
+  }
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function jerichoTap(ev){
+  const m = S.modal;
+  if(!m || m.kind !== 'jericho' || m.phase !== 'play' || inIntro(m)) return;
+  if(currentView !== 'team' || myTeamId !== m.teamIdx) return;
+  if(nowTs() > m.endsAt + 300) return;
+  if(m.hits >= m.target) return;
+  m.hits++;
+  sfxPop(520 + (m.hits % 8) * 45);
+  if(ev && ev.preventDefault) ev.preventDefault();
+  const btn = $('jeriTapBtn');
+  if(btn){ btn.classList.remove('tapped'); void btn.offsetWidth; btn.classList.add('tapped'); }
+  lastActorActionAt = Date.now();
+  if(m.hits >= m.target){ finishJericho(true); return; }
+  saveState();
+}
+function hostForceJericho(ok){
+  const m = S.modal;
+  if(!m || m.kind !== 'jericho' || m.phase === 'done') return;
+  pushHistory();
+  finishJericho(!!ok);
+}
+
+/* ---------- 18d. 💣 가나안 입성 폭탄 돌리기 ---------- */
+function startBomb(teamIdx, opts){
+  opts = opts || {};
+  if(isAnimating) return;
+  if(S.modal && S.modal.kind === 'podium'){ showToast('시상식 중이에요. 먼저 닫아 주세요.'); return; }
+  if(!opts.noHistory) pushHistory();
+  const t = TILES[19];
+  const reward = t.amount || 100;
+  const now = nowTs();
+  const useIntro = (S.intro !== false);
+  const playStart = useIntro ? (now + INTRO_MS) : now;
+  const duration = BOMB_MIN_MS + randInt(BOMB_MAX_MS - BOMB_MIN_MS + 1);
+  S.modal = {
+    kind:'bomb', instance:newInst(), teamIdx: teamIdx, tileIdx: (opts.tileIdx != null ? opts.tileIdx : null),
+    introOn: useIntro, introEndsAt: useIntro ? playStart : 0,
+    reward: reward, holder: teamIdx, passes: 0, startAt: playStart, endsAt: playStart + duration, duration: duration,
+    phase:'play', result:null, explodedTeam:null, chain: opts.chain || 0
+  };
+  addLog('💣 ' + teamName(teamIdx) + ' 진영 가나안 입성 폭탄! 터지기 전에 옆 진영으로 넘겨요!');
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function bombPass(){
+  const m = S.modal;
+  if(!m || m.kind !== 'bomb' || m.phase !== 'play' || inIntro(m)) return;
+  if(currentView !== 'team' || myTeamId !== m.holder){ showToast('지금 폭탄을 들고 있는 진영만 넘길 수 있어요!'); return; }
+  if(nowTs() >= m.endsAt){ if(isClockLeader()) bombExplode(); return; }
+  m.holder = (m.holder + 1) % 4;
+  m.passes = (m.passes || 0) + 1;
+  sfxPop(680);
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function bombExplode(noPush){
+  const m = S.modal;
+  if(!m || m.kind !== 'bomb' || m.phase !== 'play') return;
+  if(!noPush) pushHistory();
+  m.phase = 'done'; m.result = 'boom'; m.explodedTeam = m.holder;
+  let others = 0;
+  S.teams.forEach(function(t, i){ if(i !== m.explodedTeam){ t.score += m.reward; others++; } });
+  addLog('💣 펑!! ' + teamName(m.explodedTeam) + ' 진영이 폭탄을 터뜨렸어요! 나머지 ' + others + '개 진영 +' + m.reward + '달란트!');
+  sfxBoom(); burstConfetti(80);
+  lastActorActionAt = Date.now();
+  saveState();
+}
+function hostForceBomb(mode){
+  const m = S.modal;
+  if(!m || m.kind !== 'bomb' || m.phase === 'done') return;
+  if(mode === 'fail'){ bombExplode(); return; }
+  if(mode === 'success'){
+    pushHistory();
+    m.phase = 'done'; m.result = 'ok';
+    S.teams[m.teamIdx].score += m.reward;
+    addLog('💣 ' + teamName(m.teamIdx) + ' 진영 폭탄 해체 성공! +' + m.reward + '달란트');
+    sfxFanfare(); burstConfetti(90);
+    lastActorActionAt = Date.now();
+    saveState();
+  }
+}
+
+/* ---------- 18e. 50ms 공통 틱 (타이머 · 미니게임 자동 전환) ---------- */
+function isClockLeader(){ return currentView === 'board'; }
+function gameTick(){
+  if(!S) return;
+  syncDynamicModal();
+  const mc = S.modal;
+  if(!mc) return;
+  // 인트로 종료는 시간(introEndsAt)으로만 판단한다 — 상태를 다시 쓰지 않아 다른 기기와 seq 충돌이 없다.
+  if(mc.introOn && mc.introEndsAt && nowTs() >= mc.introEndsAt){
+    const curSig = currentView + '|' + modalSig(mc, currentView === 'host');
+    if(lastModalSig !== curSig) renderSharedModal();
+  }
+  if(!isClockLeader()) return;
+  const m = mc;
+  const now = nowTs();
+  if(m.kind === 'quiz'){
+    const phase = m.phase || 'ask';
+    if(phase === 'ask' || phase === 'steal_try'){
+      if(!m.answered && m.timed && m.endsAt && now >= m.endsAt) quizTimeout();
+    } else if(phase === 'steal_wait'){
+      if(m.stealDeadline && now >= m.stealDeadline) quizStealNobody();
+    }
+  } else if(m.kind === 'memory'){
+    if(m.phase === 'show' && m.deadline && now >= m.deadline) memBeginPick();
+  } else if(m.kind === 'manna'){
+    if(m.phase === 'play' && m.endsAt && now >= m.endsAt) finishManna();
+  } else if(m.kind === 'jericho'){
+    if(m.phase === 'play' && m.endsAt && now >= m.endsAt) finishJericho();
+  } else if(m.kind === 'bomb'){
+    if(m.phase === 'play' && m.endsAt && now >= m.endsAt) bombExplode();
+  }
+}
+function reviveTimersAfterUndo(){
+  const m = S.modal;
+  if(!m) return;
+  const now = nowTs();
+  if(m.kind === 'quiz'){
+    const phase = m.phase || 'ask';
+    if((phase === 'ask' || phase === 'steal_try') && m.timed && !m.answered && (!m.endsAt || m.endsAt <= now + 100)){
+      m.endsAt = now + 5000;
+    }
+    if(phase === 'steal_wait' && (!m.stealDeadline || m.stealDeadline <= now + 100)){
+      m.stealDeadline = now + STEAL_WAIT_MS;
+    }
+  } else if(m.kind === 'memory' && m.phase === 'show' && (!m.deadline || m.deadline <= now + 100)){
+    m.deadline = now + 2000;
+  } else if(m.kind === 'manna' && m.phase === 'play' && (!m.endsAt || m.endsAt <= now + 100)){
+    m.startAt = now; m.endsAt = now + (m.duration || 12000);
+  } else if(m.kind === 'jericho' && m.phase === 'play' && (!m.endsAt || m.endsAt <= now + 100)){
+    m.startAt = now; m.endsAt = now + 3000;
+  } else if(m.kind === 'bomb' && m.phase === 'play' && (!m.endsAt || m.endsAt <= now + 100)){
+    m.startAt = now; m.endsAt = now + 6000; m.duration = 6000;
+  }
 }
 
 /* ---------- 19. 차례·되돌리기·점수·라운드 ---------- */
@@ -2773,7 +4525,8 @@ function nextTurn(){
   if(isAnimating) return;
   if(currentView === 'team'){
     const m = S.modal;
-    if(m && m.teamIdx != null && m.teamIdx !== myTeamId){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
+    const stealOk = !!(m && m.kind === 'quiz' && m.phase === 'done' && m.stealTeam != null && m.stealTeam === myTeamId);
+    if(m && m.teamIdx != null && m.teamIdx !== myTeamId && !stealOk){ showToast('지금은 ' + teamName(m.teamIdx) + ' 진영 차례예요!'); return; }
     if(!m && S.turn !== myTeamId){ showToast('지금은 우리 팀 차례가 아니에요!'); return; }
   }
   pushHistory();
@@ -2792,6 +4545,7 @@ function undoLast(){
   S = normalizeState(prev);
   S.history = hist;
   S.seq = keepSeq;
+  reviveTimersAfterUndo();
   lastActorActionAt = Date.now();
   showToast('↩️ 한 단계 되돌렸어요. (남은 되돌리기 ' + hist.length + '단계)');
   saveState();
@@ -2850,7 +4604,13 @@ function doReset(){
   const keepRoom = (CFG.db && CFG.room) ? CFG.room : (S.roomCode || '7421');
   const keepMax = S.maxRounds || 6;
   const keepSeq = S.seq || 0;
+  const keepTimer = S.timer ? { on:S.timer.on, mc:S.timer.mc, ox:S.timer.ox, cho:S.timer.cho } : null;
+  const keepSteal = S.steal !== false;
+  const keepIntro = S.intro !== false;
   S = defaultState({ roomCode: keepRoom, maxRounds: keepMax, seq: keepSeq });
+  if(keepTimer) S.timer = keepTimer;
+  S.steal = keepSteal;
+  S.intro = keepIntro;
   lastActorActionAt = Date.now();
   saveState();
   showToast('🔄 새 게임을 시작했어요!');
@@ -2917,7 +4677,8 @@ function onHashChange(){
   } else {
     setConn('local');
   }
-  setInterval(memTick, 100);
+  setInterval(gameTick, 50);
+  setTimeout(preloadSfx, 250);
 })();
 
 </script>
