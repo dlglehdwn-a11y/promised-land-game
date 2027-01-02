@@ -818,6 +818,11 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
   .intro-num.go{font-size:68px}
 }
 /* ===== 1월 성경 골든벨 추가 스타일 ===== */
+.think-card{background:linear-gradient(180deg,#fff1f7 0%,#fce7f3 100%);border:3px solid #f472b6;border-radius:18px;padding:12px 16px;margin:8px 0;text-align:center}
+.think-lesson{font-size:clamp(12px,1vw,16px);font-weight:900;color:#9d174d;margin-bottom:4px}
+.think-card h2{font-size:clamp(20px,2.1vw,34px);line-height:1.3;color:#831843;margin:4px 0 8px}
+.think-hint{font-size:clamp(12.5px,1.05vw,17px);font-weight:800;color:#9d174d}
+.think-done-btn{background:linear-gradient(135deg,#ec4899,#be185d)!important}
 .tile.type-think{background:linear-gradient(180deg,#fdf2f8 0%,#fbcfe8 100%);border-color:#ec4899}
 .bell-stage{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(210px,23vw,270px);border-radius:16px;background:radial-gradient(circle at 50% 42%,#fff7d6 0%,#fde68a 42%,#f59e0b 100%);box-shadow:inset 0 4px 12px rgba(120,53,15,.28),0 8px 18px rgba(146,64,14,.25);overflow:hidden}
 .bell-svg{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 12px rgba(120,53,15,.35))}
@@ -951,7 +956,7 @@ code{background:#f1f5f9;border-radius:6px;padding:1px 5px;font-size:.92em}
       <button type="button" class="btn-primary big-btn" id="btnRollHost" onclick="rollDice()">🎲 현재 팀 주사위 굴리기</button>
       <div class="host-row">
         <button type="button" class="btn-navy" onclick="nextTurn()">⏭️ 다음 팀으로</button>
-        <button type="button" class="btn-soft" onclick="openManualQuiz('mc')">📖 객관식 퀴즈</button>
+        <button type="button" class="btn-soft" onclick="openManualQuiz('mc')">📖 객관식</button>
         <button type="button" class="btn-soft" onclick="openManualQuiz('ox')">⭕ OX 퀴즈</button>
         <button type="button" class="btn-soft" onclick="openManualThink()">💭 생각 질문</button>
       </div>
